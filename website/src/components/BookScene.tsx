@@ -1,32 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import data from "@/data/book-frames.json";
+import { memo, useEffect, useRef, useState } from "react";
+import data from "@/data/book-layers.json";
 
 /**
- * The Book page's scenes, pre-rendered (scripts/build-book-frames.mjs): one finished picture per guest count,
- * composited from the slot maps exactly as Codex's proofs. +1 / −1 crossfades to the next picture (220ms,
- * the new one rising 6px). Only the frames either side of the current one are preloaded.
- *   table 0–8 · function 0–18, then "+N more" · catering: a 12-person queue, a box on the counter every
- *   5 people (to 40), "+N more" for the people not shown.
+ * The Book page's scenes, on Le Bon's model: the painted room (the base) stays mounted and never changes;
+ * on top, one full-canvas transparent layer per guest (Codex's painted layers, scripts/build-book-layers.mjs),
+ * all rendered once, hidden, and loaded right after the base. The count only switches layers on and off:
+ * +1 fades the next one in (260ms, a 6px rise), −1 fades the last one out (200ms). Nothing remounts, no src
+ * changes, so nothing flashes.
+ *   table 1–8 · function to 18, then "+N more" · catering: the queue to 12, a prop on the counter every
+ *   5 people (8 at most), "+N more" for the people not shown.
+ * Switching tab mounts the other scene (that is the only time the base changes). Reduced motion: instant.
  */
 export type SceneKind = "table" | "function" | "catering";
-const F = data.frames as Record<SceneKind, { file: string; min: number; max: number }>;
-const CAPS = data.caps as Record<SceneKind, number>;
+type Scene = { base: string; people: string[]; props: string[] };
+const SCENES = data.scenes as Record<SceneKind, Scene>;
 const [SMALL, LARGE] = data.widths;
+const SIZES = "(max-width: 899px) 100vw, 50vw";
+const set = (file: string, ext: string) => `${file}-${SMALL}.${ext} ${SMALL}w, ${file}-${LARGE}.${ext} ${LARGE}w`;
 
-const frameOf = (kind: SceneKind, count: number) => Math.max(F[kind].min, Math.min(F[kind].max, count));
-const src = (kind: SceneKind, n: number, ext: string) => `${F[kind].file}-${n}-${SMALL}.${ext} ${SMALL}w, ${F[kind].file}-${n}-${LARGE}.${ext} ${LARGE}w`;
-
-function Frame({ kind, n, eager }: { kind: SceneKind; n: number; eager?: boolean }) {
+/** one picture, the same size as the stage; memoised so a count change never touches it */
+const Layer = memo(function Layer({ file, eager, onLoad }: { file: string; eager?: boolean; onLoad?: () => void }) {
   return (
     <picture>
-      <source type="image/avif" srcSet={src(kind, n, "avif")} sizes="(max-width: 899px) 100vw, 50vw" />
-      <source type="image/webp" srcSet={src(kind, n, "webp")} sizes="(max-width: 899px) 100vw, 50vw" />
-      <img src={`${F[kind].file}-${n}-${LARGE}.webp`} width={data.canvas.width} height={data.canvas.height} alt="" loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} />
+      <source type="image/avif" srcSet={set(file, "avif")} sizes={SIZES} />
+      <source type="image/webp" srcSet={set(file, "webp")} sizes={SIZES} />
+      <img src={`${file}-${LARGE}.webp`} width={data.canvas.width} height={data.canvas.height} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "low"} decoding="async" draggable={false} onLoad={onLoad} />
     </picture>
   );
-}
+});
 
 export function BookScene({
   kind,
@@ -47,40 +50,45 @@ export function BookScene({
   label: string;
   testId?: string;
 }) {
-  const n = frameOf(kind, count);
-  // the picture going out sits under the one coming in until the crossfade is done
-  const [prev, setPrev] = useState<{ kind: SceneKind; n: number } | null>(null);
-  const [shown, setShown] = useState({ kind, n });
-  if (shown.kind !== kind || shown.n !== n) {
-    setPrev(shown.kind === kind ? shown : null);
-    setShown({ kind, n });
-  }
+  const scene = SCENES[kind];
+  const cap = scene.people.length;
+  const people = Math.max(kind === "table" ? 1 : 0, Math.min(cap, count));
+  const props = kind === "catering" ? Math.min(scene.props.length, Math.floor(count / 5)) : 0;
+  const more = kind === "table" ? 0 : Math.max(0, count - cap);
+
+  // the layers load once the base has: the room first, then everyone, hidden
+  const baseRef = useRef<HTMLDivElement>(null);
+  const [armed, setArmed] = useState(false);
   useEffect(() => {
-    if (!prev) return;
-    const id = window.setTimeout(() => setPrev(null), 240);
-    return () => window.clearTimeout(id);
-  }, [prev]);
-  // preload the next and the previous picture
-  useEffect(() => {
-    for (const m of [n - 1, n + 1]) {
-      if (m < F[kind].min || m > F[kind].max) continue;
-      const img = new Image();
-      img.src = `${F[kind].file}-${m}-${window.innerWidth < 900 ? SMALL : LARGE}.webp`;
-    }
-  }, [kind, n]);
-  const people = kind === "catering" ? Math.min(count, CAPS.catering) : n;
-  const more = Math.max(0, count - (kind === "catering" ? CAPS.catering : F[kind].max));
+    if (baseRef.current?.querySelector("img")?.complete) setArmed(true);
+  }, []);
+
   return (
-    <figure className="pscene pscene--frames" role="img" aria-label={label} data-testid={testId} data-kind={kind} data-shown={people} data-frame={n} data-done={done || undefined} data-bump={bump ? (bump % 2 ? "a" : "b") : undefined}>
+    <figure
+      className="pscene pscene--layers"
+      role="img"
+      aria-label={label}
+      data-testid={testId}
+      data-kind={kind}
+      data-shown={people}
+      data-props={props}
+      data-done={done || undefined}
+      data-bump={bump ? (bump % 2 ? "a" : "b") : undefined}
+    >
       <div className="pscene-stage">
-        {prev && (
-          <div key={`p${prev.n}`} className="pscene-frame pscene-frame--out">
-            <Frame kind={prev.kind} n={prev.n} />
-          </div>
-        )}
-        <div key={`f${kind}-${n}`} className={`pscene-frame${prev ? " pscene-frame--in" : ""}`}>
-          <Frame kind={kind} n={n} eager />
+        <div ref={baseRef} className="pscene-base-layer">
+          <Layer file={scene.base} eager onLoad={() => setArmed(true)} />
         </div>
+        {scene.props.map((file, i) => (
+          <div key={file} className="pscene-l pscene-l--prop" data-on={i < props || undefined}>
+            {armed && <Layer file={file} />}
+          </div>
+        ))}
+        {scene.people.map((file, i) => (
+          <div key={file} className="pscene-l" data-on={i < people || undefined} data-person={i < people || undefined} data-slot={i}>
+            {armed && <Layer file={file} />}
+          </div>
+        ))}
       </div>
       {more > 0 && (
         <p className="pscene-more" data-testid="scene-more">

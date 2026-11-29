@@ -1,0 +1,77 @@
+{
+ "canvas": {
+  "width": 1600,
+  "height": 1066
+ },
+ "widths": [
+  800,
+  1600
+ ],
+ "scenes": {
+  "table": {
+   "base": "/book/scenes/table",
+   "people": [
+    "/book/layers/table/L01",
+    "/book/layers/table/L02",
+    "/book/layers/table/L03",
+    "/book/layers/table/L04",
+    "/book/layers/table/L05",
+    "/book/layers/table/L06",
+    "/book/layers/table/L07",
+    "/book/layers/table/L08"
+   ],
+   "props": []
+  },
+  "function": {
+   "base": "/book/scenes/function",
+   "people": [
+    "/book/layers/function/L01",
+    "/book/layers/function/L02",
+    "/book/layers/function/L03",
+    "/book/layers/function/L04",
+    "/book/layers/function/L05",
+    "/book/layers/function/L06",
+    "/book/layers/function/L07",
+    "/book/layers/function/L08",
+    "/book/layers/function/L09",
+    "/book/layers/function/L10",
+    "/book/layers/function/L11",
+    "/book/layers/function/L12",
+    "/book/layers/function/L13",
+    "/book/layers/function/L14",
+    "/book/layers/function/L15",
+    "/book/layers/function/L16",
+    "/book/layers/function/L17",
+    "/book/layers/function/L18"
+   ],
+   "props": []
+  },
+  "catering": {
+   "base": "/book/scenes/catering",
+   "people": [
+    "/book/layers/catering/L01",
+    "/book/layers/catering/L02",
+    "/book/layers/catering/L03",
+    "/book/layers/catering/L04",
+    "/book/layers/catering/L05",
+    "/book/layers/catering/L06",
+    "/book/layers/catering/L07",
+    "/book/layers/catering/L08",
+    "/book/layers/catering/L09",
+    "/book/layers/catering/L10",
+    "/book/layers/catering/L11",
+    "/book/layers/catering/L12"
+   ],
+   "props": [
+    "/book/layers/catering/P01",
+    "/book/layers/catering/P02",
+    "/book/layers/catering/P03",
+    "/book/layers/catering/P04",
+    "/book/layers/catering/P05",
+    "/book/layers/catering/P06",
+    "/book/layers/catering/P07",
+    "/book/layers/catering/P08"
+   ]
+  }
+ }
+}

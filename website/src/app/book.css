@@ -1170,37 +1170,51 @@
   padding-top: 0;
 }
 
-/* ── round 14: the scene is one pre-rendered picture per count, crossfading ── */
-.pscene--frames .pscene-stage {
+/* ── the scene in layers (after Le Bon): the base never changes; each guest a full-canvas layer on top ── */
+.pscene--layers .pscene-stage {
+  position: relative;
   aspect-ratio: 1600 / 1066;
+  background: #ead8c8;
 }
-.pscene-frame {
+.pscene-base-layer,
+.pscene-l {
   position: absolute;
   inset: 0;
 }
-.pscene-frame picture,
-.pscene-frame img {
+.pscene-base-layer picture,
+.pscene-base-layer img,
+.pscene-l picture,
+.pscene-l img {
   display: block;
   width: 100%;
   height: 100%;
 }
-.pscene-frame--in {
-  animation: ps-frame-in 0.22s ease-out both;
+.pscene-l {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 0.2s ease-in,
+    transform 0.2s ease-in;
+  pointer-events: none;
 }
-.pscene-frame--out {
-  z-index: 0;
-}
-.pscene-frame--in {
-  z-index: 1;
-}
-@keyframes ps-frame-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
-  }
+.pscene-l[data-on] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.26s ease-out,
+    transform 0.26s ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pscene-frame--in {
-    animation: none;
+  .pscene-l,
+  .pscene-l[data-on] {
+    transition: none;
   }
+}
+/* the tabs stay clear of the header: under the full header at the top, and pinned just below the glass bar when scrolled */
+.bkpage .bk-tabs {
+  position: sticky;
+  top: 76px;
+  z-index: 20;
+  padding-block: 8px;
+  background: #f6efe6;
 }
