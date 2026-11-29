@@ -1,0 +1,87 @@
+{
+  "_note": "DEMO MENU. ŚOLE has not published a menu yet. Categories follow what the venue itself says it serves (Instagram bio: Coffee, Brunch, Deli, Cocktails; post: breakfasts, artisan focaccias, little treats; in-store board: Açaí). Every item is a placeholder (demo: true) with typical Adelaide prices so the layout looks real. Replace the whole file (or edit it in the CMS) when the client sends the menu.",
+  "_images": "\"image\" is an id in src/data/images.json (built by `npm run images`; the niche photos come from _reference/v2-images). Items with image null get the typographic niche. To add a real photo: drop src/data/photos/<id>.jpg, run `npm run images`, set \"image\": \"<id>\".",
+  "_tabs": "\"tab\" is the menu page tab a section sits under (see site.json menu.tabs). Little Treats sit under Deli.",
+  "currency": "AUD",
+  "demo": true,
+  "signatures": [
+    "Cappuccino",
+    "Iced Latte",
+    "Aperol Spritz"
+  ],
+  "sections": [
+    {
+      "id": "coffee",
+      "tab": "coffee",
+      "name": "Coffee & Tea",
+      "items": [
+        { "name": "Espresso", "description": "A short, rich single or double shot.", "price": 4.5, "image": "niche-espresso", "demo": true },
+        { "name": "Cappuccino", "description": "Velvety milk, a dusting of cocoa.", "price": 5.5, "image": "niche-cappuccino", "demo": true },
+        { "name": "Flat White", "description": "Double ristretto, silky milk.", "price": 5.5, "image": null, "demo": true },
+        { "name": "Iced Latte", "description": "Espresso over cold milk and ice.", "price": 7, "image": "niche-iced-latte", "demo": true },
+        { "name": "Iced Matcha", "description": "Ceremonial-grade matcha, milk of choice.", "price": 7.5, "image": null, "demo": true },
+        { "name": "Hot Chocolate", "description": "Rich chocolate, marshmallows on top.", "price": 6, "image": null, "demo": true },
+        { "name": "Pot of Tea", "description": "English breakfast, earl grey, peppermint or chamomile.", "price": 5.5, "image": null, "demo": true }
+      ]
+    },
+    {
+      "id": "brunch",
+      "tab": "brunch",
+      "name": "Brunch",
+      "items": [
+        { "name": "Eggs on Toast", "description": "Soft eggs, roast cherry tomatoes, toasted sourdough.", "price": 19, "image": "niche-eggs-on-toast", "demo": true },
+        { "name": "Smashed Avocado", "description": "Avocado, feta, dukkah, poached egg, sourdough.", "price": 22, "image": "niche-smashed-avocado", "demo": true },
+        { "name": "Chilli Eggs", "description": "Scrambled eggs, chilli oil, herbs, toasted bread.", "price": 23, "image": null, "demo": true },
+        { "name": "Brunch Bagel", "description": "Bacon, egg, cheese and relish on a toasted bagel.", "price": 18, "image": "niche-brunch-bagel", "demo": true },
+        { "name": "Mediterranean Omelette", "description": "Tomato, olives, feta, spinach.", "price": 21, "image": "niche-mediterranean-omelette", "demo": true },
+        { "name": "Caesar Salad", "description": "Cos, parmesan, croutons, soft egg, house dressing.", "price": 21, "image": null, "demo": true }
+      ]
+    },
+    {
+      "id": "deli",
+      "tab": "deli",
+      "name": "Focaccia & Deli",
+      "items": [
+        { "name": "Mezze Board", "description": "Hummus, beetroot dip, olives, warm flatbread — to share.", "price": 26, "image": "niche-mezze-board", "demo": true },
+        { "name": "Mortadella Focaccia", "description": "House focaccia, mortadella, stracciatella, pistachio.", "price": 17, "image": "niche-mortadella-focaccia", "demo": true },
+        { "name": "Caprese Focaccia", "description": "Tomato, fior di latte, basil, olive oil.", "price": 15, "image": "niche-caprese-focaccia", "demo": true },
+        { "name": "Steak Sandwich", "description": "Grilled steak, cheese, tomato, rocket, aioli.", "price": 26, "image": null, "demo": true },
+        { "name": "Bruschetta", "description": "Tomato, basil, garlic, balsamic on toasted bread.", "price": 16, "image": null, "demo": true },
+        { "name": "Mediterranean Melt", "description": "Toasted with cheese, roast vegetables and pesto.", "price": 18, "image": null, "demo": true }
+      ]
+    },
+    {
+      "id": "treats",
+      "tab": "deli",
+      "name": "Little Treats",
+      "items": [
+        { "name": "Pistachio Croissant", "description": "Baked fresh each morning.", "price": 7.5, "image": null, "demo": true },
+        { "name": "Cannoli", "description": "Ricotta cream, citrus, chocolate.", "price": 6, "image": null, "demo": true },
+        { "name": "Basque Cheesecake", "description": "Burnt top, soft centre.", "price": 9, "image": null, "demo": true },
+        { "name": "Biscotti", "description": "Almond biscotti, for your coffee.", "price": 3.5, "image": null, "demo": true }
+      ]
+    },
+    {
+      "id": "bar",
+      "tab": "bar",
+      "name": "Spritz & Cocktails",
+      "note": "Bar items — 18+, served with food. Licensing to be confirmed by the client.",
+      "items": [
+        { "name": "Aperol Spritz", "description": "Aperol, prosecco, soda, orange.", "price": 16, "image": "niche-aperol-spritz", "demo": true },
+        { "name": "Espresso Martini", "description": "Vodka, coffee liqueur, fresh espresso.", "price": 19, "image": "niche-espresso-martini", "demo": true },
+        { "name": "Limoncello Spritz", "description": "Limoncello, prosecco, soda, lemon.", "price": 16, "image": null, "demo": true },
+        { "name": "Glass of Prosecco", "description": "Italian sparkling.", "price": 12, "image": null, "demo": true }
+      ]
+    },
+    {
+      "id": "acai",
+      "tab": "acai",
+      "name": "Açaí & Bowls",
+      "items": [
+        { "name": "Classic Açaí Bowl", "description": "Açaí, granola, banana, berries, honey.", "price": 16, "image": null, "demo": true },
+        { "name": "Berry Bliss Smoothie", "description": "Mixed berries, banana, yoghurt.", "price": 10, "image": null, "demo": true },
+        { "name": "Peanut Butter Banana", "description": "Peanut butter, banana, oats, milk.", "price": 10, "image": null, "demo": true }
+      ]
+    }
+  ]
+}

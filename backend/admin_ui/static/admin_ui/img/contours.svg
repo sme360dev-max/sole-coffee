@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none" stroke="#D4C2A3" stroke-width="1.5">
+  <!-- The lit arches of the ŚOLE wall: a thin warm LED edge-line, drawn once, set behind the
+       overview banner and the sign-in panel (placed at low opacity by sole.css). -->
+  <path d="M60 320V150a90 90 0 0 1 180 0v170"/>
+  <path d="M280 320V110a110 110 0 0 1 220 0v210"/>
+  <path d="M76 320V152a74 74 0 0 1 148 0v168" stroke-opacity=".45"/>
+  <path d="M296 320V112a94 94 0 0 1 188 0v208" stroke-opacity=".45"/>
+</svg>

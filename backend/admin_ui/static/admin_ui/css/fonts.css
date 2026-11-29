@@ -1,0 +1,10 @@
+/* ŚOLE brand type, self-hosted (the same faces as the website, with Latin Extended-A so every
+   member's name sets): Jost for text and controls, Cormorant Garamond for titles.
+   SIL Open Font License 1.1: see ../fonts/sole/OFL-*.txt. */
+
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/sole/jost-400.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/sole/jost-500.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 600 700; font-display: swap; src: url("../fonts/sole/jost-600.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/sole/cormorant-500.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600 700; font-display: swap; src: url("../fonts/sole/cormorant-600.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url("../fonts/sole/cormorant-600-italic.woff2") format("woff2"); }
