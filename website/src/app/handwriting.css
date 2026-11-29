@@ -1,0 +1,63 @@
+/* ───────────────────────── handwriting in marker (components/Handwriting) ───────────────────────── */
+
+.hand {
+  display: inline-block;
+  min-height: 1.15em;
+  font-family: var(--font-hand);
+  font-size: var(--hand-fs, 1.3em);
+  line-height: 1.1;
+  white-space: pre;
+  color: #1c1414;
+}
+.hand-w {
+  display: inline-block;
+  white-space: pre;
+}
+.hand-g {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(-20% 100% -20% 0);
+  animation: hand-write 0.16s cubic-bezier(0.3, 0.6, 0.4, 1) var(--w, 0ms) forwards;
+}
+@keyframes hand-write {
+  to {
+    clip-path: inset(-20% -10% -20% 0);
+  }
+}
+/* the marker tip, along the newest letter, then lifted off */
+.hand-g:last-child::after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1c1414;
+  opacity: 0;
+  animation: hand-tip 0.36s ease-out var(--w, 0ms) forwards;
+}
+@keyframes hand-tip {
+  0% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translate3d(calc(var(--tip, 0.6em)), -2px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--tip, 0.6em) + 4px), -8px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand-g {
+    animation: none;
+    clip-path: none;
+  }
+  .hand-g:last-child::after {
+    display: none;
+  }
+}

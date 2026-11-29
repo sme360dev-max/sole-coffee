@@ -1,0 +1,786 @@
+/* ───────────────────────── The ŚOLE Society: the card on the counter, under the spotlight ───────────────────────── */
+
+.socpage {
+  --cone-a: 12deg;
+  --cone-h: 120svh;
+  --cone-o: 0.55;
+  margin-top: calc(-1 * var(--nav-h));
+  /* the giant title (with the accent on the Ś) clear of the nav */
+  padding-top: calc(var(--nav-h) + clamp(1rem, 3vw, 2.4rem));
+}
+.socpage > .spot-pool {
+  display: none;
+}
+.soc-title-line {
+  display: block;
+  white-space: nowrap;
+}
+.soc {
+  display: grid;
+  justify-items: center;
+}
+.soc-status {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-cond);
+  font-weight: 500;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+/* ── the scene: a marble counter, a pool of light, two props in the shadows ── */
+.soc-scene {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: clamp(2rem, 5vw, 3.6rem) 0 clamp(3rem, 6vw, 4.6rem);
+}
+/* the counter: a white marble top seen from just above, its far edge in shadow */
+.soc-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(1100px, 100vw);
+  height: 58%;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(118deg, rgb(120 110 104 / 0) 0 30%, rgb(120 110 104 / 0.14) 31%, rgb(120 110 104 / 0) 33% 62%, rgb(120 110 104 / 0.1) 63.5%, rgb(120 110 104 / 0) 65%),
+    linear-gradient(160deg, rgb(120 110 104 / 0) 0 48%, rgb(120 110 104 / 0.12) 49%, rgb(120 110 104 / 0) 51%),
+    linear-gradient(180deg, #8e8780 0%, #c9c2b9 22%, #ddd7cf 100%);
+  /* fading out at the sides and into the dark at its far edge */
+  -webkit-mask-image: radial-gradient(50% 100% at 50% 100%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(50% 100% at 50% 100%, #000 35%, transparent 100%);
+  opacity: 0.32;
+}
+/* where the spotlight lands on the marble */
+.soc-pool {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: min(820px, 92vw);
+  aspect-ratio: 3.4;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(246 240 230 / 0.3), rgb(246 240 230 / 0.1) 55%, rgb(246 240 230 / 0));
+  pointer-events: none;
+}
+.soc-prop {
+  position: absolute;
+  bottom: 14%;
+  z-index: 1;
+  opacity: 0.42;
+  pointer-events: none;
+}
+.soc-prop img {
+  width: 100%;
+  height: auto;
+}
+.soc-prop--cup {
+  left: max(2%, calc(50% - 560px));
+  width: clamp(90px, 11vw, 150px);
+  rotate: -6deg;
+}
+.soc-prop--moka {
+  right: max(3%, calc(50% - 540px));
+  width: clamp(80px, 9vw, 124px);
+  rotate: 8deg;
+}
+
+/* ── the card ── */
+.soc-stage {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 600px);
+  perspective: 1600px;
+  transform: perspective(1600px) rotateX(calc(var(--rx, 0deg) + 6deg)) rotateY(var(--ry, 0deg));
+}
+/* the soft contact shadow under it */
+.soc-contact {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -14px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(10 2 4 / 0.7), rgb(10 2 4 / 0));
+  pointer-events: none;
+}
+.soc-flip {
+  position: relative;
+  aspect-ratio: 600 / 370;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ease-in-out);
+}
+.soc-stage[data-turned] .soc-flip {
+  transform: rotateY(180deg);
+}
+/* a seal pressed into it: the card gives 3px */
+.soc-flip[data-press] .soc-front {
+  animation: soc-dip 0.46s var(--ease) both;
+}
+@keyframes soc-dip {
+  35% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+.soc-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 30px 44px -24px rgb(0 0 0 / 0.75),
+    0 2px 6px rgb(0 0 0 / 0.4);
+}
+/* the front: burgundy card, the floral pattern pressed in at about 6%, a gold double rule */
+.soc-front {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(0.4rem, 2vw, 0.9rem);
+  padding: clamp(1.4rem, 5vw, 2.2rem) clamp(1.4rem, 6vw, 2.6rem) clamp(1.2rem, 4vw, 1.8rem);
+  background-color: var(--burgundy);
+  background-image:
+    radial-gradient(120% 90% at 30% 0%, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0) 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f6f0e6' stroke-width='1.1' opacity='.06'%3E%3Cpath d='M28 14c3 4 3 8 0 12-3-4-3-8 0-12zM28 42c-3-4-3-8 0-12 3 4 3 8 0 12zM14 28c4-3 8-3 12 0-4 3-8 3-12 0zM42 28c-4 3-8 3-12 0 4-3 8-3 12 0z'/%3E%3Ccircle cx='28' cy='28' r='2.2'/%3E%3Cpath d='M0 0c3 3 3 6 0 9M56 56c-3-3-3-6 0-9M56 0c-3 3-6 3-9 0M0 56c3-3 6-3 9 0'/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--ivory);
+}
+.soc-front::before,
+.soc-front::after {
+  content: "";
+  position: absolute;
+  border-radius: 10px;
+  pointer-events: none;
+}
+.soc-front::before {
+  inset: 9px;
+  border: 1.5px solid var(--gold);
+}
+.soc-front::after {
+  inset: 14px;
+  border: 1px solid rgb(176 141 87 / 0.55);
+}
+/* gold foil on the lettering: the bright band follows the pointer across it */
+.soc-foil {
+  background: linear-gradient(105deg, #a8834d 0%, #c9a56b calc(var(--sx, 0.5) * 100% - 22%), #f6e2b4 calc(var(--sx, 0.5) * 100%), #c9a56b calc(var(--sx, 0.5) * 100% + 22%), #a8834d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.soc-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.soc-mark {
+  flex: none;
+  color: var(--gold);
+}
+.soc-name {
+  font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+  line-height: 1;
+}
+.spot--stage .soc-name.cond {
+  color: transparent;
+}
+.soc-kicker {
+  margin-top: 0.25rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c9a56b;
+}
+.soc-spots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(0.3rem, 1.4vw, 0.7rem);
+}
+.soc-spot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+/* an empty place: pressed into the card, waiting for the wax */
+.soc-spot-empty {
+  display: grid;
+  place-items: center;
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    inset 1.5px 2px 3px rgb(0 0 0 / 0.45),
+    inset -1px -1px 0 rgb(255 255 255 / 0.1);
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c9a56b;
+}
+.soc-seal-wrap {
+  position: absolute;
+  inset: -6%;
+}
+.soc-seal {
+  position: absolute;
+  inset: 0;
+}
+.soc-meta {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: clamp(0.4rem, 1.6vw, 0.7rem);
+  border-top: 1px solid rgb(176 141 87 / 0.4);
+}
+.soc-meta dt {
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c9a56b;
+}
+.soc-meta div:last-child {
+  text-align: right;
+}
+.soc-meta dd {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.8rem, 2.3vw, 0.95rem);
+  color: rgb(246 240 230 / 0.86);
+}
+.soc-holder {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 4vw, 1.8rem) !important;
+  line-height: 1.1;
+}
+/* the back: the reward */
+.soc-back {
+  transform: rotateY(180deg);
+  background: var(--ivory);
+  color: var(--burgundy);
+}
+.soc-back::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1.5px solid var(--gold-deep);
+  border-radius: 10px;
+}
+.soc-ticket {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.5rem, 2vw, 0.9rem);
+  height: 100%;
+  padding: clamp(1.6rem, 6vw, 2.4rem);
+  text-align: center;
+}
+.soc-back .soc-kicker {
+  color: var(--gold-deep);
+}
+.soc-ticket-title {
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  line-height: 1;
+}
+.spot--stage .soc-ticket-title.cond {
+  color: transparent;
+}
+.soc-back .soc-foil {
+  background-image: linear-gradient(105deg, #5b1220 0%, #84643a calc(var(--sx, 0.5) * 100% - 20%), #b08d57 calc(var(--sx, 0.5) * 100%), #84643a calc(var(--sx, 0.5) * 100% + 20%), #5b1220 100%);
+}
+.soc-ticket-line {
+  font-size: clamp(0.82rem, 2.6vw, 0.98rem);
+  color: rgb(31 26 26 / 0.75);
+}
+.soc-back .btn-primary {
+  --btn-bg: var(--burgundy);
+  --btn-fg: var(--ivory);
+  --btn-sweep: var(--burgundy-deep);
+}
+.soc-enjoy {
+  margin-top: 1.2rem;
+  font-family: var(--font-cond);
+  font-weight: 500;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+/* ── the wallets ── */
+.wallet-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  /* the clear space the guidelines ask for, between and round the badges */
+  gap: 16px;
+  padding: 8px;
+  margin-top: 1.4rem;
+}
+.wallet-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0 1.2rem;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 48px;
+  color: #fff;
+}
+/* the official badge: 48px tall, its own clear space around it */
+.wallet-badge {
+  display: block;
+  padding: 0;
+  border-radius: 24px;
+  line-height: 0;
+}
+.wallet-badge--apple {
+  border-radius: 8px;
+}
+.wallet-badge img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+.wallet-badge:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 4px;
+}
+@media (max-width: 519px) {
+  .wallet-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+/* the demo row: small buttons under the card */
+.soc-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 1.2rem;
+}
+.soc-quick-label {
+  margin-right: 4px;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(246 240 230 / 0.6);
+}
+.soc-quick-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.35);
+  font-size: 0.85rem;
+  color: var(--ivory);
+  transition: background-color 0.2s var(--ease), transform 0.15s var(--ease);
+}
+.soc-quick-btn:hover:not(:disabled) {
+  background: rgb(246 240 230 / 0.1);
+}
+.soc-quick-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.soc-quick-btn:disabled {
+  opacity: 0.45;
+}
+.soc-quick-btn:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 2px;
+}
+.wallet-btn-small {
+  font-size: 0.72rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.wpass-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  overflow: visible;
+}
+.wpass-dialog::backdrop {
+  background: rgb(10 2 4 / 0.72);
+}
+.wpass-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: min(92vw, 340px);
+}
+.wpass-dialog[open] .wpass-wrap {
+  animation: wpass-in 0.4s var(--ease-out) both;
+}
+@keyframes wpass-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.97);
+  }
+}
+.wpass {
+  display: grid;
+  gap: 1.1rem;
+  width: 100%;
+  padding: 1.1rem 1.2rem 1.4rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #6a1627 0%, var(--burgundy) 100%);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8);
+}
+.wpass-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold);
+}
+.wpass-brand {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  color: var(--ivory);
+}
+.wpass-kind {
+  margin-left: auto;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c9a56b;
+}
+.wpass-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.wpass-right {
+  text-align: right;
+}
+.wpass-label {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c9a56b;
+}
+.wpass-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.wpass-stamps {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.wpass-code {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--charcoal);
+}
+.wpass-qr {
+  width: 150px;
+  height: 150px;
+}
+.wpass-number {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.wpass-note {
+  max-width: 34ch;
+  font-size: 0.82rem;
+  text-align: center;
+  color: rgb(246 240 230 / 0.75);
+}
+.wpass-close {
+  min-height: 44px;
+}
+
+/* ── demo tools: a small toggle in the corner ── */
+.soc-demo {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  justify-items: end;
+  gap: 0.6rem;
+}
+.soc-demo-toggle {
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: rgb(26 6 9 / 0.92);
+  box-shadow: inset 0 0 0 1px rgb(217 181 122 / 0.5);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+.soc-demo-panel {
+  width: min(88vw, 340px);
+  padding: 1rem;
+  border-radius: 12px;
+  background: #22080d;
+  box-shadow:
+    inset 0 0 0 1px rgb(246 240 230 / 0.12),
+    0 20px 40px -16px rgb(0 0 0 / 0.7);
+}
+.soc-demo-panel[hidden] {
+  display: none;
+}
+.soc-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.soc-tools .btn {
+  min-height: 44px;
+  padding-inline: 0.6rem;
+}
+.soc-tools-note {
+  margin-top: 0.8rem;
+  font-size: 0.76rem;
+}
+@media (max-width: 519px) {
+  .soc-flip {
+    aspect-ratio: 10 / 9.4;
+  }
+  .soc-spots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-inline: 6%;
+  }
+  .soc-prop {
+    bottom: 4%;
+  }
+}
+
+/* ── tiers: the card's material follows lifetime visits ── */
+/* Gold: brushed metal, the lettering pressed in in burgundy; the sheen follows the tilt, strongly */
+.soc-front[data-tier="gold"],
+.soc-sweep[data-tier="gold"] {
+  background-color: #b6915a;
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.07) 0 1px, rgb(0 0 0 / 0.05) 1px 2px, rgb(255 255 255 / 0) 2px 3px),
+    linear-gradient(105deg, #a17c47 0%, #c9a56b calc(var(--sx, 0.5) * 100% - 26%), #f3dfae calc(var(--sx, 0.5) * 100%), #c9a56b calc(var(--sx, 0.5) * 100% + 26%), #9c7744 100%);
+  color: var(--burgundy);
+}
+.soc-front[data-tier="gold"]::before {
+  border-color: rgb(91 18 32 / 0.55);
+}
+.soc-front[data-tier="gold"]::after {
+  border-color: rgb(91 18 32 / 0.3);
+}
+.soc-front[data-tier="gold"] .soc-foil,
+.soc-front[data-tier="gold"] .soc-name.cond {
+  background: none;
+  color: var(--burgundy);
+  text-shadow:
+    0 1px 0 rgb(255 240 210 / 0.55),
+    0 -1px 0 rgb(60 30 10 / 0.35);
+}
+.soc-front[data-tier="gold"] :is(.soc-kicker, .soc-meta dt, .soc-spot-empty) {
+  color: rgb(91 18 32 / 0.8);
+}
+.soc-front[data-tier="gold"] .soc-meta dd {
+  color: var(--burgundy);
+}
+.soc-front[data-tier="gold"] .soc-mark {
+  color: var(--burgundy);
+}
+.soc-front[data-tier="gold"] .soc-meta {
+  border-top-color: rgb(91 18 32 / 0.3);
+}
+.soc-front[data-tier="gold"] .soc-spot-empty {
+  box-shadow:
+    inset 1.5px 2px 3px rgb(70 40 10 / 0.45),
+    inset -1px -1px 0 rgb(255 245 220 / 0.5);
+}
+/* Noir: black, gold foil lettering and border, the floral pattern pressed in */
+.soc-front[data-tier="noir"],
+.soc-sweep[data-tier="noir"] {
+  background-color: #141012;
+  background-image:
+    radial-gradient(120% 90% at 30% 0%, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c9a56b' stroke-width='1.1' opacity='.09'%3E%3Cpath d='M28 14c3 4 3 8 0 12-3-4-3-8 0-12zM28 42c-3-4-3-8 0-12 3 4 3 8 0 12zM14 28c4-3 8-3 12 0-4 3-8 3-12 0zM42 28c-4 3-8 3-12 0 4-3 8-3 12 0z'/%3E%3Ccircle cx='28' cy='28' r='2.2'/%3E%3Cpath d='M0 0c3 3 3 6 0 9M56 56c-3-3-3-6 0-9M56 0c-3 3-6 3-9 0M0 56c3-3 6-3 9 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+.soc-front[data-tier="noir"]::before {
+  border-color: var(--gold);
+}
+/* the new material sweeping across the face, left to right, under the lettering */
+.soc-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(90deg, #000 0 45%, transparent 55%);
+  mask-image: linear-gradient(90deg, #000 0 45%, transparent 55%);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: soc-sweep 0.9s cubic-bezier(0.45, 0, 0.3, 1) 0.95s forwards;
+}
+.soc-sweep[data-tier="member"] {
+  background-color: var(--burgundy);
+}
+@keyframes soc-sweep {
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+.soc-front > :not(.soc-sweep) {
+  position: relative;
+  z-index: 1;
+}
+/* the tier-up: one full turn of the card */
+.soc-flip[data-upgrade] {
+  animation: soc-spin 0.95s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+@keyframes soc-spin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+/* the light lifts once */
+.soc-scene[data-flash] .soc-pool {
+  animation: soc-flash 1.8s ease-in-out both;
+}
+@keyframes soc-flash {
+  45% {
+    opacity: 1.6;
+    transform: translateX(-50%) scale(1.12);
+    filter: brightness(1.6);
+  }
+}
+.soc-welcome {
+  min-height: 1.5em;
+  margin-bottom: -0.4rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  color: var(--sand);
+}
+.soc-welcome:not(:empty) {
+  animation: bks-in 0.6s var(--ease-out) both;
+}
+/* under the card: a thin progress bar to the next tier, and the perks */
+.soc-tier {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  width: min(100%, 460px);
+  margin-top: 1.4rem;
+  text-align: center;
+}
+.soc-tier-bar {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(246 240 230 / 0.14);
+}
+.soc-tier-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--sand);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.soc-tier-line {
+  font-family: var(--font-cond);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.soc-tier-perk {
+  font-size: 0.86rem;
+  color: rgb(246 240 230 / 0.7);
+}
+.soc-tier-perk span {
+  color: var(--sand);
+}
+.soc-tier-perk i {
+  font-style: normal;
+  opacity: 0.6;
+}
+/* the wallet pass in the tier's colours */
+.wpass[data-tier="gold"] {
+  background: linear-gradient(105deg, #a17c47, #e8cf98 45%, #b08d57);
+  color: var(--burgundy);
+}
+.wpass[data-tier="gold"] :is(.wpass-brand, .wpass-name, .wpass-stamps) {
+  color: var(--burgundy);
+}
+.wpass[data-tier="gold"] :is(.wpass-kind, .wpass-label, .wpass-top) {
+  color: rgb(91 18 32 / 0.8);
+}
+.wpass[data-tier="noir"] {
+  background: linear-gradient(180deg, #221b1e, #121012);
+  box-shadow:
+    inset 0 0 0 1px rgb(176 141 87 / 0.6),
+    0 30px 60px -20px rgb(0 0 0 / 0.8);
+}
+.wpass[data-tier="noir"] :is(.wpass-brand, .wpass-stamps) {
+  color: #e3c68f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .soc-flip[data-upgrade],
+  .soc-sweep,
+  .soc-scene[data-flash] .soc-pool {
+    animation: none;
+  }
+}
+
+/* ── how it works: three short numbered lines ── */
+.soc-more {
+  padding-block: var(--rhythm);
+}
+.soc-more > .h2 {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+@media (prefers-reduced-motion: reduce) {
+  .soc-flip,
+  .soc-flip[data-press] .soc-front,
+  .wpass-dialog[open] .wpass-wrap {
+    animation: none;
+    transition: none;
+  }
+}

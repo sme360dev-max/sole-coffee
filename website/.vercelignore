@@ -1,0 +1,11 @@
+_reference
+qa
+test-results
+playwright-report
+node_modules
+.next
+out
+*.log
+.env*
+cms
+tests

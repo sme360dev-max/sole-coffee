@@ -1,0 +1,80 @@
+{
+  "_note": "Functions & catering (demo). Built ONLY from items in menu.json, referenced as \"<section id>/<Name>\". A package's per-person price is the sum of its cheapest choice in each course; a platter's per-person price is the sum of its serve (item price x share per person). Both are rounded to the nearest $0.50 and shown as 'from $X pp'. Demo pricing: confirm with ŚOLE before launch.",
+  "demo": true,
+  "occasions": ["birthday", "baby shower", "work event", "long lunch", "other"],
+  "functionGuests": { "min": 9, "max": 40 },
+  "cateringPeople": { "min": 10, "max": 200 },
+  "packages": [
+    {
+      "id": "morning-coffee",
+      "name": "Morning Coffee",
+      "line": "A little treat and a coffee each.",
+      "courses": [
+        { "label": "Little treat", "choices": ["treats/Pistachio Croissant", "treats/Cannoli", "treats/Biscotti"] },
+        { "label": "Coffee", "choices": ["coffee/Cappuccino", "coffee/Flat White", "coffee/Pot of Tea"] }
+      ]
+    },
+    {
+      "id": "brunch-table",
+      "name": "Brunch Table",
+      "line": "One brunch plate and one drink each.",
+      "courses": [
+        { "label": "Brunch", "choices": ["brunch/Eggs on Toast", "brunch/Smashed Avocado", "brunch/Chilli Eggs", "brunch/Brunch Bagel"] },
+        { "label": "Drink", "choices": ["coffee/Cappuccino", "coffee/Flat White", "coffee/Iced Latte"] }
+      ]
+    },
+    {
+      "id": "long-lunch",
+      "name": "Long Lunch",
+      "line": "Focaccia or a deli plate, a drink and something sweet each.",
+      "courses": [
+        { "label": "From the deli", "choices": ["deli/Mortadella Focaccia", "deli/Caprese Focaccia", "deli/Steak Sandwich", "brunch/Caesar Salad"] },
+        { "label": "Drink", "choices": ["coffee/Flat White", "coffee/Iced Latte", "bar/Aperol Spritz"] },
+        { "label": "Sweet", "choices": ["treats/Cannoli", "treats/Basque Cheesecake"] }
+      ]
+    }
+  ],
+  "platters": [
+    {
+      "id": "focaccia",
+      "name": "Focaccia Tray",
+      "line": "Mortadella and caprese focaccia, cut to share.",
+      "serves": 10,
+      "serve": [
+        { "item": "deli/Mortadella Focaccia", "share": 0.5 },
+        { "item": "deli/Caprese Focaccia", "share": 0.5 }
+      ]
+    },
+    {
+      "id": "mezze",
+      "name": "Mezze & Bruschetta",
+      "line": "Mezze boards and bruschetta for the table.",
+      "serves": 10,
+      "serve": [
+        { "item": "deli/Mezze Board", "share": 0.25 },
+        { "item": "deli/Bruschetta", "share": 0.25 }
+      ]
+    },
+    {
+      "id": "treats",
+      "name": "Little Treats",
+      "line": "Cannoli and almond biscotti.",
+      "serves": 10,
+      "serve": [
+        { "item": "treats/Cannoli", "share": 0.5 },
+        { "item": "treats/Biscotti", "share": 1 }
+      ]
+    },
+    {
+      "id": "mixed",
+      "name": "Mixed",
+      "line": "A bit of everything: focaccia, bruschetta and cannoli.",
+      "serves": 10,
+      "serve": [
+        { "item": "deli/Mortadella Focaccia", "share": 0.34 },
+        { "item": "deli/Bruschetta", "share": 0.33 },
+        { "item": "treats/Cannoli", "share": 0.33 }
+      ]
+    }
+  ]
+}

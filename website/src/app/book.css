@@ -1,0 +1,1037 @@
+/* ───────────────────────── /book: one question at a time, and one object under the light ───────────────────────── */
+
+.bkpage {
+  --cone-a: 13deg;
+  --cone-h: 90svh;
+  --cone-o: 0.55;
+  margin-top: calc(-1 * var(--nav-h));
+  padding: calc(var(--nav-h) + clamp(1.6rem, 4vw, 3rem)) 0 clamp(4rem, 8vw, 6rem);
+}
+.bkpage > .spot-pool,
+.bkpage > .spot-cone {
+  display: none;
+}
+.bk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* ── the tabs: At ŚOLE (Table · Function), At your place (Catering) ── */
+.bk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.4rem;
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+.bk-group {
+  display: grid;
+  gap: 0.35rem;
+}
+.bk-group-label {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(246 240 230 / 0.55);
+}
+.bk-group-tabs {
+  display: flex;
+  gap: 0.4rem;
+}
+.bk-tabs [role="tab"] {
+  min-height: 46px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.25);
+  font-family: var(--font-cond);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(246 240 230 / 0.82);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.bk-tabs [role="tab"]:hover {
+  box-shadow: inset 0 0 0 1px var(--sand);
+}
+.bk-tabs [role="tab"][aria-selected="true"] {
+  background: var(--ivory);
+  color: var(--burgundy-deep);
+  box-shadow: none;
+}
+.bk-panel[data-enter] {
+  animation: bk-in 0.4s var(--ease-out) backwards;
+}
+@keyframes bk-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+/* ── the head ── */
+.rv-head {
+  display: grid;
+  gap: 0.5rem;
+}
+.rv-head .caps {
+  color: var(--sand);
+}
+.rv-title {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 4.4vw, 4rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--ivory);
+}
+.rv-sub {
+  max-width: 44ch;
+  color: rgb(246 240 230 / 0.7);
+}
+.rv-head .diamond-rule {
+  display: none;
+}
+
+/* ── the stepper ── */
+.bks {
+  position: relative;
+}
+.bks-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: clamp(1.4rem, 3vw, 2rem);
+}
+.bks-bars li {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(246 240 230 / 0.16);
+}
+.bks-bars li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.bks-bars li[data-done]::after,
+.bks-bars li[data-now]::after {
+  transform: scaleX(1);
+}
+.bks-bars li[data-now]::after {
+  opacity: 0.6;
+}
+.bks-step {
+  min-width: 0;
+
+  margin-top: clamp(1.4rem, 3vw, 2rem);
+  animation: bks-in 0.42s var(--ease-out) both;
+}
+.bks-step[data-dir="-1"] {
+  animation-name: bks-back;
+}
+@keyframes bks-in {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+}
+@keyframes bks-back {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+}
+.bks-q {
+  margin-bottom: clamp(1rem, 2.4vw, 1.6rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  color: var(--sand);
+}
+
+/* how many: a huge number that flips like a counter */
+.bks-count {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 3vw, 2rem);
+}
+.bks-pm {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(217 181 122 / 0.6);
+  color: var(--ivory);
+  transition:
+    background-color 0.2s,
+    opacity 0.2s;
+}
+.bks-pm:hover:not(:disabled) {
+  background: rgb(217 181 122 / 0.14);
+}
+.bks-pm:disabled {
+  opacity: 0.3;
+}
+/* a fixed box for two digits (tabular figures), so − and + never move; the label clear below */
+.bks-num {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 1.3em;
+  font-size: min(14vw, 132px);
+  perspective: 600px;
+}
+.bks-digits {
+  display: block;
+  width: 100%;
+  font-size: 1em;
+  line-height: 0.82;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory);
+  transform-origin: 50% 50%;
+  animation: count-flip 0.38s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.bks-digits[data-dir="-1"] {
+  animation-name: count-flip-down;
+}
+@keyframes count-flip {
+  from {
+    opacity: 0;
+    transform: rotateX(-80deg) translate3d(0, -12%, 0);
+  }
+}
+@keyframes count-flip-down {
+  from {
+    opacity: 0;
+    transform: rotateX(80deg) translate3d(0, 12%, 0);
+  }
+}
+.bks-unit {
+  display: block;
+  padding-top: 0.15em;
+  font-size: 0.72rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgb(246 240 230 / 0.6);
+}
+.bks-calm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 1.2rem;
+  color: rgb(246 240 230 / 0.85);
+}
+.bks-switch {
+  min-height: 44px;
+}
+.bks-method {
+  margin-top: 1.4rem;
+}
+
+/* when: the next seven days as tall thin cards, then the times */
+.bks-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  outline: none;
+}
+.bks-day {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.9rem 0 0.8rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.2);
+  color: var(--ivory);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.bks-day:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--sand);
+}
+.bks-day[aria-pressed="true"] {
+  background: var(--sand);
+  box-shadow: none;
+  color: var(--burgundy-deep);
+}
+.bks-day:disabled {
+  opacity: 0.3;
+}
+.bks-day-wd,
+.bks-day-m {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.bks-day-n {
+  font-size: 1.9rem;
+  line-height: 1;
+  color: inherit;
+}
+.spot--stage .bks-day-n {
+  color: inherit;
+}
+.bks-times {
+  margin-top: 1.4rem;
+  outline: none;
+}
+.bks-hint {
+  color: rgb(246 240 230 / 0.55);
+}
+.bks-slot-group + .bks-slot-group {
+  margin-top: 1rem;
+}
+.bks-slot-label {
+  margin-bottom: 0.5rem;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(246 240 230 / 0.55);
+}
+.bks-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bks-chip {
+  min-width: 76px;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.2);
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.bks-chip:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--sand);
+}
+.bks-chip[aria-pressed="true"] {
+  background: var(--sand);
+  box-shadow: none;
+  color: var(--burgundy-deep);
+}
+.bks-chip:disabled {
+  opacity: 0.28;
+  text-decoration: line-through;
+}
+
+/* who's coming: plain underlined lines */
+.bks-lines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem clamp(1.4rem, 3vw, 2.4rem);
+}
+.bks-line:last-child {
+  grid-column: 1 / -1;
+}
+.bks-line .field > span i {
+  font-style: normal;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.7;
+}
+
+/* confirm: one line */
+.bks-summary {
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  line-height: 1.3;
+  color: var(--ivory);
+}
+
+.bks-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: clamp(1.8rem, 4vw, 2.4rem);
+}
+.bks-next {
+  min-height: 54px;
+}
+.bks-back {
+  min-height: 54px;
+}
+.bks-demo {
+  margin-top: 0.8rem;
+}
+
+/* ── an occasion or a package: a plain select; pick-up or delivery ── */
+.rv-line {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 1.4rem;
+}
+.rv-line--wide {
+  grid-column: 1 / -1;
+}
+.rv-label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(246 240 230 / 0.7);
+}
+.rv-select {
+  position: relative;
+  display: block;
+  max-width: 420px;
+}
+.rv-select select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.3rem 1.8rem 0.25rem 0;
+  border-bottom: 1px solid rgb(246 240 230 / 0.3);
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--ivory);
+  appearance: none;
+  cursor: pointer;
+}
+.rv-select option {
+  color: var(--ink);
+}
+.rv-select::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -6px;
+  border-right: 1.5px solid var(--sand);
+  border-bottom: 1.5px solid var(--sand);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.rv-select select:focus-visible {
+  outline: none;
+  border-color: var(--sand);
+  box-shadow: 0 1px 0 var(--sand);
+}
+.rv-toggle {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.3rem;
+}
+.rv-toggle button {
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.25);
+  font-family: var(--font-cond);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.rv-toggle button[aria-checked="true"] {
+  background: var(--sand);
+  box-shadow: none;
+  color: var(--burgundy-deep);
+}
+
+/* ── packages and platters ── */
+.rv-list {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgb(246 240 230 / 0.12);
+  color: rgb(246 240 230 / 0.8);
+}
+.rv-list-name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--ivory);
+}
+.rv-price {
+  margin-left: 0.35rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sand);
+}
+.rv-list-line {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  color: rgb(246 240 230 / 0.66);
+}
+.rv-courses {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+}
+.rv-courses b {
+  font-weight: 500;
+  color: var(--sand);
+}
+.rv-platter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid rgb(246 240 230 / 0.12);
+}
+.rv-list-note {
+  margin-top: 0.8rem;
+  font-size: 0.92rem;
+  color: var(--sand);
+}
+.bkpage .qty {
+  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.25);
+}
+.bkpage .qty button {
+  color: var(--ivory);
+}
+
+/* ── the cup crew on a stage under the light ── */
+.bko {
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  /* the stage starts level with the page title */
+  padding-top: clamp(1rem, 7vw, 6.5rem);
+}
+/* the stage: a floor under the spotlight; every guest has a fixed place on it (set in CupCrew) */
+.crew {
+  --cone-a: 34deg;
+  --cone-o: 0.85;
+  --pool-y: 14%;
+  --pool-w: 96%;
+  --pool-o: 0.9;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* no edges: the light and the floor fade out at the sides and the bottom */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to top, transparent, #000 6%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to top, transparent, #000 6%);
+  mask-composite: intersect;
+}
+/* the floor: a soft lit ellipse, no edges */
+.crew-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(246 240 230 / 0.12), rgb(246 240 230 / 0.05) 55%, rgb(246 240 230 / 0) 98%);
+}
+/* the tables, drawn: a round café table (marble top, brass pedestal); a long party table under a cream cloth */
+.crew-table,
+.crew-long {
+  position: absolute;
+  z-index: 4;
+  translate: -50% 0;
+  overflow: visible;
+}
+.crew-table-shadow {
+  fill: rgb(0 0 0 / 0.45);
+}
+.crew-table-leg {
+  fill: #9a7a4a;
+}
+.crew-table-foot {
+  fill: #84643a;
+}
+.crew-table-top {
+  fill: #c9c1b6;
+}
+.crew-table-rim {
+  fill: #ece6dd;
+}
+.crew-cloth-top {
+  fill: #fbf6ec;
+}
+.crew-cloth {
+  fill: #efe6d6;
+}
+.crew-cloth-fold {
+  fill: none;
+  stroke: rgb(120 90 60 / 0.16);
+  stroke-width: 2;
+}
+/* one guest, in its place: feet on the floor line of its row */
+.crew-m {
+  position: absolute;
+  aspect-ratio: 720 / 940;
+  translate: -50% 0;
+  z-index: 6;
+}
+/* the back rows: behind the tables and the front row, a little darker */
+.crew-m[data-row="1"] {
+  z-index: 3;
+  filter: brightness(0.85);
+}
+.crew-m[data-row="2"] {
+  z-index: 2;
+  filter: brightness(0.78);
+}
+.crew-cake {
+  z-index: 5;
+  filter: none;
+}
+/* a soft contact shadow under the feet */
+.crew-m::before {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -2.5%;
+  height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0));
+}
+.crew-fig {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: crew-bob 2.6s ease-in-out var(--d, 0s) infinite alternate;
+}
+.crew-img,
+.crew-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.crew-m[data-side="r"] .crew-img {
+  transform: scaleX(-1);
+}
+@keyframes crew-bob {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+/* catering: a box in the stack is just the box (its arms and legs tucked away); the box on top shows them */
+.crew--catering .crew-m {
+  z-index: 6;
+}
+.crew--catering .crew-m[data-clip] .crew-img {
+  clip-path: inset(30% 23% 20.5% 16%);
+}
+.crew--catering .crew-m[data-side] .crew-img {
+  transform: none;
+}
+.crew--catering .crew-m::before {
+  display: none;
+}
+.crew--catering .crew-fig {
+  animation: none;
+}
+/* arriving: a cup walks in from its side to its place (two steps, 450ms) */
+.crew-wb {
+  opacity: 0;
+}
+.crew-m[data-phase="in"] .crew-wa {
+  animation: crew-step-a 0.225s steps(1) 2;
+}
+.crew-m[data-phase="in"] .crew-wb {
+  animation: crew-step-b 0.225s steps(1) 2;
+}
+@keyframes crew-step-a {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  50% {
+    opacity: 0;
+    translate: 0 -2px;
+  }
+}
+@keyframes crew-step-b {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 -2px;
+  }
+}
+.crew-m[data-phase="in"] {
+  animation: crew-in 0.45s cubic-bezier(0.3, 0.6, 0.4, 1) both;
+}
+.crew-m[data-phase="in"][data-side="r"] {
+  animation-name: crew-in-r;
+}
+@keyframes crew-in {
+  from {
+    transform: translate3d(-140%, 0, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes crew-in-r {
+  from {
+    transform: translate3d(140%, 0, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+/* a box drops onto the stack with a tiny squash */
+.crew--catering .crew-m[data-phase="in"] {
+  animation: crew-drop 0.22s cubic-bezier(0.5, 0, 0.75, 0.2) both;
+}
+@keyframes crew-drop {
+  0% {
+    transform: translate3d(0, -60%, 0);
+    opacity: 0;
+  }
+  80% {
+    transform: translate3d(0, 0, 0) scale(1.04, 0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+/* leaving: a wave, and off the same way */
+.crew-m[data-phase="out"] {
+  animation: crew-out 0.45s cubic-bezier(0.5, 0, 0.7, 0.4) both;
+}
+.crew-m[data-phase="out"][data-side="r"] {
+  animation-name: crew-out-r;
+}
+.crew--catering .crew-m[data-phase="out"] {
+  animation: crew-lift 0.22s ease-in both;
+}
+@keyframes crew-out {
+  to {
+    transform: translate3d(-140%, 0, 0);
+    opacity: 0;
+  }
+}
+@keyframes crew-out-r {
+  to {
+    transform: translate3d(140%, 0, 0);
+    opacity: 0;
+  }
+}
+@keyframes crew-lift {
+  to {
+    transform: translate3d(0, -50%, 0);
+    opacity: 0;
+  }
+}
+/* everyone jumps once on a request */
+.crew[data-jump] .crew-fig {
+  animation: crew-jump 0.9s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+@keyframes crew-jump {
+  45% {
+    transform: translate3d(0, -16%, 0);
+  }
+  80% {
+    transform: translate3d(0, 0, 0) scale(1.04, 0.96);
+  }
+}
+/* the first guest holds the sign: its stick in the hand (the hand is 85% across, 34% up the figure) */
+.crew-sign {
+  position: absolute;
+  left: 55%;
+  bottom: 30%;
+  width: 60%;
+  aspect-ratio: 386 / 455;
+  z-index: 2;
+  rotate: 4deg;
+  transform-origin: 50% 100%;
+}
+.crew-sign picture,
+.crew-sign img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.crew-sign-name {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 9%;
+  overflow: hidden;
+  text-align: center;
+  --hand-fs: clamp(0.62rem, 1.1vw, 0.95rem);
+}
+/* above the visible cap: under the floor, in the caption style */
+.crew-more {
+  margin-top: -0.4rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(217 181 122 / 0.5);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--sand);
+}
+.bko-line {
+  min-height: 1.6em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  text-align: center;
+  color: var(--sand);
+}
+.bko[data-done] .bko-line {
+  animation: bks-in 0.6s var(--ease-out) 0.9s both;
+}
+.crew[data-reduced] *,
+.crew[data-reduced] .crew-m,
+.crew[data-reduced] .crew-img {
+  animation: none !important;
+}
+
+/* ── the ticket that prints when a request is made ── */
+.tk {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+.tk-ticket {
+  position: relative;
+  max-width: 460px;
+  padding: 1.6rem 1.5rem 1.8rem;
+  background: var(--ivory);
+  border-radius: 4px;
+  box-shadow: 0 18px 30px -20px rgb(0 0 0 / 0.7);
+  font-family: var(--font-cond);
+  text-transform: uppercase;
+  animation: tk-print 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+/* a perforated edge, top and bottom */
+.tk-ticket::before,
+.tk-ticket::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: radial-gradient(circle at 7px 50%, #1e070b 3.5px, transparent 4px) 0 0 / 14px 8px repeat-x;
+}
+.tk-ticket::before {
+  top: -4px;
+}
+.tk-ticket::after {
+  bottom: -4px;
+}
+@keyframes tk-print {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    clip-path: inset(-10px -10px -10px -10px);
+    transform: none;
+  }
+}
+.tk-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px dashed rgb(31 26 26 / 0.3);
+}
+.tk-brand {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--burgundy);
+}
+.tk-label {
+  align-self: end;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgb(31 26 26 / 0.6);
+}
+.tk-line {
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--charcoal);
+}
+.tk-line--small {
+  font-size: 0.95rem;
+  color: rgb(31 26 26 / 0.65);
+}
+.tk-message {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed rgb(31 26 26 / 0.3);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-transform: none;
+  color: var(--burgundy);
+}
+.tk-after {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 560px;
+}
+.rv-received {
+  color: rgb(246 240 230 / 0.75);
+}
+.rv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ── the opening list (before the doors open): plain lines ── */
+.rv-lines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem clamp(1.5rem, 4vw, 2.75rem);
+  margin-top: clamp(1.5rem, 3vw, 2.2rem);
+}
+.rv-write {
+  position: relative;
+  display: block;
+  border-bottom: 1px solid rgb(246 240 230 / 0.3);
+}
+.rv-write input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.3rem 0 0.25rem;
+  font-size: 1.1rem;
+  color: var(--ivory);
+}
+.rv-write input:focus {
+  outline: none;
+}
+.rv-ink--over {
+  display: none;
+}
+.rv-error {
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--error);
+}
+
+/* ── phones: the tabs, the crew small on top, then the question ── */
+@media (max-width: 899px) {
+  .bk {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .bk-main {
+    display: contents;
+  }
+  .bk-tabs {
+    order: 0;
+    margin-bottom: 0;
+  }
+  .bko {
+    position: relative;
+    top: auto;
+    order: 1;
+    padding-top: 0.4rem;
+    gap: 0.4rem;
+  }
+  .bk-panel {
+    order: 2;
+  }
+  .crew {
+    max-width: none;
+  }
+  .bko-line {
+    font-size: 1.15rem;
+  }
+}
+@media (max-width: 639px) {
+  .bks-lines,
+  .rv-lines {
+    grid-template-columns: 1fr;
+  }
+  .bks-days {
+    gap: 4px;
+  }
+  .bks-day-n {
+    font-size: 1.4rem;
+  }
+  .bks-day-wd,
+  .bks-day-m {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+  }
+  .bks-pm {
+    width: 52px;
+    height: 52px;
+  }
+  .bks-nav {
+    position: sticky;
+    bottom: 0;
+    padding-block: 0.7rem max(0.7rem, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgb(26 6 9 / 0), #1a0609 30%);
+  }
+  .bks-next {
+    flex: 1;
+  }
+  .bks-next .btn-hint {
+    display: none;
+  }
+  .rv-platter {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bks-step,
+  .bks-digits,
+  .bko[data-done] .bko-line,
+  .crew *,
+  .crew-m {
+    animation: none;
+  }
+}

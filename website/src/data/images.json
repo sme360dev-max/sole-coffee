@@ -1,0 +1,1377 @@
+{
+  "tear-lip-r": {
+    "file": "/img/tear-lip-r",
+    "widths": [
+      110,
+      170,
+      240
+    ],
+    "width": 240,
+    "height": 1084,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "tear-lip-l": {
+    "file": "/img/tear-lip-l",
+    "widths": [
+      110,
+      170,
+      240
+    ],
+    "width": 240,
+    "height": 1084,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "bean-l": {
+    "file": "/img/bean-l",
+    "widths": [
+      240,
+      360,
+      485
+    ],
+    "width": 485,
+    "height": 634,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "bean-r": {
+    "file": "/img/bean-r",
+    "widths": [
+      240,
+      360,
+      485
+    ],
+    "width": 485,
+    "height": 634,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "shard-1": {
+    "file": "/img/shard-1",
+    "widths": [
+      64,
+      128,
+      192
+    ],
+    "width": 192,
+    "height": 187,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "shard-2": {
+    "file": "/img/shard-2",
+    "widths": [
+      64,
+      128,
+      192
+    ],
+    "width": 192,
+    "height": 111,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "shard-3": {
+    "file": "/img/shard-3",
+    "widths": [
+      64,
+      128,
+      192
+    ],
+    "width": 192,
+    "height": 216,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "shard-4": {
+    "file": "/img/shard-4",
+    "widths": [
+      64,
+      128,
+      192
+    ],
+    "width": 192,
+    "height": 138,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "shard-5": {
+    "file": "/img/shard-5",
+    "widths": [
+      64,
+      128,
+      192
+    ],
+    "width": 192,
+    "height": 137,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "shard-6": {
+    "file": "/img/shard-6",
+    "widths": [
+      64,
+      128,
+      192
+    ],
+    "width": 192,
+    "height": 138,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "shard-7": {
+    "file": "/img/shard-7",
+    "widths": [
+      64,
+      128,
+      192
+    ],
+    "width": 192,
+    "height": 124,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-espresso-tile": {
+    "file": "/img/niche-espresso-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "An espresso on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-espresso": {
+    "file": "/img/niche-espresso",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "An espresso on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-cappuccino-tile": {
+    "file": "/img/niche-cappuccino-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "A cappuccino on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-cappuccino": {
+    "file": "/img/niche-cappuccino",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "A cappuccino on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-iced-latte-tile": {
+    "file": "/img/niche-iced-latte-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "An iced latte on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-iced-latte": {
+    "file": "/img/niche-iced-latte",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "An iced latte on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-eggs-on-toast-tile": {
+    "file": "/img/niche-eggs-on-toast-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "Eggs on toast on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-eggs-on-toast": {
+    "file": "/img/niche-eggs-on-toast",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "Eggs on toast on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-smashed-avocado-tile": {
+    "file": "/img/niche-smashed-avocado-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "Smashed avocado on toast on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-smashed-avocado": {
+    "file": "/img/niche-smashed-avocado",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "Smashed avocado on toast on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-brunch-bagel-tile": {
+    "file": "/img/niche-brunch-bagel-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "A brunch bagel on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-brunch-bagel": {
+    "file": "/img/niche-brunch-bagel",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "A brunch bagel on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-mediterranean-omelette-tile": {
+    "file": "/img/niche-mediterranean-omelette-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "A Mediterranean omelette on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-mediterranean-omelette": {
+    "file": "/img/niche-mediterranean-omelette",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "A Mediterranean omelette on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-mortadella-focaccia-tile": {
+    "file": "/img/niche-mortadella-focaccia-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "A mortadella focaccia on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-mortadella-focaccia": {
+    "file": "/img/niche-mortadella-focaccia",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "A mortadella focaccia on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-caprese-focaccia-tile": {
+    "file": "/img/niche-caprese-focaccia-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "A caprese focaccia on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-caprese-focaccia": {
+    "file": "/img/niche-caprese-focaccia",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "A caprese focaccia on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-mezze-board-tile": {
+    "file": "/img/niche-mezze-board-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "A mezze board on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-mezze-board": {
+    "file": "/img/niche-mezze-board",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "A mezze board on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-aperol-spritz-tile": {
+    "file": "/img/niche-aperol-spritz-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "An Aperol spritz on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-aperol-spritz": {
+    "file": "/img/niche-aperol-spritz",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "An Aperol spritz on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-espresso-martini-tile": {
+    "file": "/img/niche-espresso-martini-tile",
+    "widths": [
+      220,
+      330,
+      440,
+      600,
+      801
+    ],
+    "width": 801,
+    "height": 1216,
+    "alt": "An espresso martini on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "niche-espresso-martini": {
+    "file": "/img/niche-espresso-martini",
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "An espresso martini on a marble stand in a lit arched niche",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "about-hero-land": {
+    "file": "/img/about-hero-land",
+    "widths": [
+      960,
+      1440,
+      1536
+    ],
+    "width": 1536,
+    "height": 1024,
+    "alt": "The fluted counter at ŚOLE, the burgundy wall and its lit arches behind",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "about-detail-pendant": {
+    "file": "/img/about-detail-pendant",
+    "widths": [
+      400,
+      640,
+      1024
+    ],
+    "width": 1024,
+    "height": 1536,
+    "alt": "An amber ribbed-glass pendant glowing against the burgundy wall",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "about-detail-cups": {
+    "file": "/img/about-detail-cups",
+    "widths": [
+      400,
+      640,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024,
+    "alt": "A stack of patterned paper cups beside a brass tamper",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "about-detail-hands": {
+    "file": "/img/about-detail-hands",
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ],
+    "width": 1536,
+    "height": 1024,
+    "alt": "Hands pouring latte art into a cappuccino",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "about-detail-counter": {
+    "file": "/img/about-detail-counter",
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ],
+    "width": 1536,
+    "height": 1024,
+    "alt": "Along the white fluted counter, warm light",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "cup-burgundy": {
+    "file": "/img/cup-burgundy",
+    "widths": [
+      240,
+      360,
+      540,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1472,
+    "alt": "A burgundy ŚOLE takeaway cup",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "cup-sand": {
+    "file": "/img/cup-sand",
+    "widths": [
+      320,
+      480,
+      720,
+      960,
+      1240
+    ],
+    "width": 1240,
+    "height": 1821,
+    "alt": "A sand ŚOLE takeaway cup with a black lid",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "cup-charcoal": {
+    "file": "/img/cup-charcoal",
+    "widths": [
+      280,
+      420,
+      640,
+      860,
+      1100
+    ],
+    "width": 1100,
+    "height": 1766,
+    "alt": "A charcoal ŚOLE takeaway cup",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "cup-charcoal-front": {
+    "file": "/img/cup-charcoal-front",
+    "widths": [
+      360,
+      540,
+      760,
+      1000,
+      1200
+    ],
+    "width": 1200,
+    "height": 1909,
+    "alt": "A charcoal ŚOLE takeaway cup, straight on",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "cup-terracotta": {
+    "file": "/img/cup-terracotta",
+    "widths": [
+      240,
+      360,
+      540,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1456,
+    "alt": "A terracotta ŚOLE takeaway cup",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "sticker-moka": {
+    "file": "/img/sticker-moka",
+    "widths": [
+      120,
+      200,
+      320,
+      480
+    ],
+    "width": 480,
+    "height": 573,
+    "alt": "A moka pot sticker",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "sticker-croissant": {
+    "file": "/img/sticker-croissant",
+    "widths": [
+      120,
+      200,
+      320,
+      480
+    ],
+    "width": 480,
+    "height": 374,
+    "alt": "A croissant sticker",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "sticker-bean": {
+    "file": "/img/sticker-bean",
+    "widths": [
+      100,
+      160,
+      240,
+      360
+    ],
+    "width": 360,
+    "height": 358,
+    "alt": "A coffee bean sticker",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "sticker-spritz": {
+    "file": "/img/sticker-spritz",
+    "widths": [
+      100,
+      160,
+      240,
+      360
+    ],
+    "width": 360,
+    "height": 661,
+    "alt": "A spritz glass sticker",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "sticker-arch": {
+    "file": "/img/sticker-arch",
+    "widths": [
+      120,
+      200,
+      320,
+      480
+    ],
+    "width": 480,
+    "height": 519,
+    "alt": "A lit arch sticker",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "pill-beans": {
+    "file": "/img/pill-beans",
+    "widths": [
+      180,
+      300,
+      480,
+      720
+    ],
+    "width": 720,
+    "height": 240,
+    "alt": "Roasted coffee beans",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "pill-latte": {
+    "file": "/img/pill-latte",
+    "widths": [
+      180,
+      300,
+      480,
+      720
+    ],
+    "width": 720,
+    "height": 240,
+    "alt": "Latte art",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "pill-focaccia": {
+    "file": "/img/pill-focaccia",
+    "widths": [
+      180,
+      300,
+      480,
+      720
+    ],
+    "width": 720,
+    "height": 240,
+    "alt": "Focaccia",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-burgundy-walk-a": {
+    "file": "/img/crew-burgundy-walk-a",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-burgundy-walk-b": {
+    "file": "/img/crew-burgundy-walk-b",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-burgundy-stand": {
+    "file": "/img/crew-burgundy-stand",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-burgundy-wave": {
+    "file": "/img/crew-burgundy-wave",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-burgundy-cheers": {
+    "file": "/img/crew-burgundy-cheers",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-burgundy-jump": {
+    "file": "/img/crew-burgundy-jump",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-burgundy-peek": {
+    "file": "/img/crew-burgundy-peek",
+    "widths": [
+      90,
+      160,
+      240
+    ],
+    "width": 240,
+    "height": 176,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-sand-walk-a": {
+    "file": "/img/crew-sand-walk-a",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-sand-walk-b": {
+    "file": "/img/crew-sand-walk-b",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-sand-stand": {
+    "file": "/img/crew-sand-stand",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-sand-wave": {
+    "file": "/img/crew-sand-wave",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-sand-cheers": {
+    "file": "/img/crew-sand-cheers",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-sand-jump": {
+    "file": "/img/crew-sand-jump",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-sand-peek": {
+    "file": "/img/crew-sand-peek",
+    "widths": [
+      90,
+      160,
+      240
+    ],
+    "width": 240,
+    "height": 176,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-charcoal-walk-a": {
+    "file": "/img/crew-charcoal-walk-a",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-charcoal-walk-b": {
+    "file": "/img/crew-charcoal-walk-b",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-charcoal-stand": {
+    "file": "/img/crew-charcoal-stand",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-charcoal-wave": {
+    "file": "/img/crew-charcoal-wave",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-charcoal-cheers": {
+    "file": "/img/crew-charcoal-cheers",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-charcoal-jump": {
+    "file": "/img/crew-charcoal-jump",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-charcoal-peek": {
+    "file": "/img/crew-charcoal-peek",
+    "widths": [
+      90,
+      160,
+      240
+    ],
+    "width": 240,
+    "height": 176,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-terracotta-walk-a": {
+    "file": "/img/crew-terracotta-walk-a",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-terracotta-walk-b": {
+    "file": "/img/crew-terracotta-walk-b",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-terracotta-stand": {
+    "file": "/img/crew-terracotta-stand",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-terracotta-wave": {
+    "file": "/img/crew-terracotta-wave",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-terracotta-cheers": {
+    "file": "/img/crew-terracotta-cheers",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-terracotta-jump": {
+    "file": "/img/crew-terracotta-jump",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-terracotta-peek": {
+    "file": "/img/crew-terracotta-peek",
+    "widths": [
+      90,
+      160,
+      240
+    ],
+    "width": 240,
+    "height": 176,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-spritz-walk-a": {
+    "file": "/img/crew-spritz-walk-a",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-spritz-walk-b": {
+    "file": "/img/crew-spritz-walk-b",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-spritz-stand": {
+    "file": "/img/crew-spritz-stand",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-spritz-cheers": {
+    "file": "/img/crew-spritz-cheers",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-cake-walk-a": {
+    "file": "/img/crew-cake-walk-a",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-cake-walk-b": {
+    "file": "/img/crew-cake-walk-b",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-cake-stand": {
+    "file": "/img/crew-cake-stand",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-cake-cheers": {
+    "file": "/img/crew-cake-cheers",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-box-walk-a": {
+    "file": "/img/crew-box-walk-a",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-box-walk-b": {
+    "file": "/img/crew-box-walk-b",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-box-stand": {
+    "file": "/img/crew-box-stand",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-box-cheers": {
+    "file": "/img/crew-box-cheers",
+    "widths": [
+      90,
+      150,
+      230
+    ],
+    "width": 230,
+    "height": 300,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "crew-sign-board": {
+    "file": "/img/crew-sign-board",
+    "widths": [
+      80,
+      140,
+      210
+    ],
+    "width": 210,
+    "height": 248,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  },
+  "wax-seal": {
+    "file": "/img/wax-seal",
+    "widths": [
+      72,
+      144,
+      216,
+      320
+    ],
+    "width": 320,
+    "height": 313,
+    "alt": "",
+    "source": "ai-demo",
+    "demo": true,
+    "note": "AI-generated demo (Codex v2 set) — replace with a real photo when available"
+  }
+}

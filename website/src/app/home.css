@@ -1,0 +1,10 @@
+/* ───────────────────────── Home ─────────────────────────
+   The hero's pieces (bean halves, cup, shards) are placed with unitless numbers
+   (x in vw, y and sizes in svh) so the intro can fly them from the middle of the
+   screen to exactly where they rest, in CSS, with transforms only. */
+
+@property --open {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}

@@ -1,0 +1,228 @@
+{
+  "_note": "Site copy and wiring. Copy comes from the v2 build briefs and src/data/*.json; edit it here, not in components.",
+  "opening": {
+    "_note": "Shown by business.status (lib/status.ts). statusLine and the poster are verbatim from the v2 full brief (opening-soon reuses FIX-PROMPT-1's line); the opening-list microcopy is functional text written for the demo.",
+    "statusLine": {
+      "grand-opening": "Now open in St Clair · grand opening soon",
+      "opening-soon": "ŚOLE opens soon in St Clair.",
+      "open": "Now open in St Clair"
+    },
+    "list": {
+      "title": "Join the opening list",
+      "sub": "Your name and email. We'll let you know when the doors open.",
+      "submit": "Join the list",
+      "thanks": "You're on the list."
+    },
+    "menuPreview": "A preview of the menu. Ordering opens with the doors."
+  },
+  "kicker": "ŚOLE · COFFEE HOUSE & BAR · ST CLAIR",
+  "hero": {
+    "headline": "A little European charm, a lot of soul.",
+    "accent": "soul",
+    "ctas": [
+      {
+        "label": "See the menu",
+        "href": "/menu/"
+      },
+      {
+        "label": "Book a table",
+        "href": "/book/"
+      }
+    ]
+  },
+  "moments": [
+    {
+      "key": "coffee",
+      "label": "7 AM · COFFEE",
+      "line": "First light, first pour."
+    },
+    {
+      "key": "brunch",
+      "label": "10 AM · BRUNCH",
+      "line": "Long mornings, slow plates."
+    },
+    {
+      "key": "deli",
+      "label": "1 PM · DELI",
+      "line": "Focaccia, wrapped to go."
+    },
+    {
+      "key": "bar",
+      "label": "7 PM · BAR",
+      "line": "Evenings under the arches."
+    }
+  ],
+  "menu": {
+    "kicker": "THE MENU",
+    "title": "Coffee to cocktails.",
+    "sub": "Coffee · Brunch · Deli · Bar",
+    "demoNote": "Sample menu — our full menu is coming soon.",
+    "hostQuestion": "Hosting something?",
+    "hostAnswer": "Functions & catering",
+    "hostMarquee": "FUNCTIONS & CATERING · BIRTHDAYS · LONG LUNCHES · PLATTERS ·",
+    "tabs": [
+      {
+        "id": "coffee",
+        "label": "Coffee"
+      },
+      {
+        "id": "brunch",
+        "label": "Brunch"
+      },
+      {
+        "id": "deli",
+        "label": "Deli"
+      },
+      {
+        "id": "acai",
+        "label": "Açaí"
+      },
+      {
+        "id": "bar",
+        "label": "Bar"
+      }
+    ]
+  },
+  "cart": {
+    "demoNote": "Demo — no payment is taken"
+  },
+  "book": {
+    "table": "Save us a seat.",
+    "function": "Host it at ŚOLE.",
+    "catering": "Focaccia, by the tray.",
+    "requested": "Requested. We'll confirm by email.",
+    "quoted": "Quote requested",
+    "quote": "Thanks — we’ll call you within 24 hours with a quote."
+  },
+  "society": {
+    "title": "The ŚOLE Society.",
+    "sub": "One stamp for every visit. Eight stamps, a coffee on us.",
+    "steps": [
+      "Order",
+      "Get sealed",
+      "Eighth one's on us."
+    ],
+    "stepLines": [
+      "Order anything at the counter or online.",
+      "Every order earns a wax stamp.",
+      "Your 8th drink is free."
+    ],
+    "howTitle": "How it works",
+    "questionsTitle": "Questions",
+    "questionsSub": "Still curious? Ask us at the counter.",
+    "faq": [
+      { "q": "How do I earn a stamp?", "a": "One visit, one stamp. Any order counts." },
+      { "q": "What do eight stamps get me?", "a": "8 stamps, a coffee on us." },
+      { "q": "What happens when I redeem?", "a": "Redeeming the coffee resets the card to zero, and a fresh card is ready straight away." },
+      { "q": "Can I collect more than eight stamps?", "a": "A full card stays full until it is redeemed: extra visits don't spill over onto the next one." },
+      { "q": "Is the Society live?", "a": "Not yet. This is a working demo: stamps are saved in this browser only, and the programme is a proposal with terms to be confirmed with ŚOLE." }
+    ],
+    "stampsForReward": 8,
+    "reward": "coffee on us"
+  },
+  "auth": {
+    "login": "Welcome back.",
+    "signup": "Your first stamp is on us.",
+    "letter": { "dear": "Dear {name},", "line": "Your table at ŚOLE is waiting.", "invite": "You’re invited, {name}.", "signed": "Signed: " }
+  },
+  "about": {
+    "title": "The journey of ŚOLE.",
+    "quote": "The best moments happen around a table.",
+    "captions": [
+      "The pendants",
+      "The cups",
+      "The pour",
+      "The counter"
+    ],
+    "close": "Find us in St Clair.",
+    "signoff": "With love, ŚOLE"
+  },
+  "visit": {
+    "title": "St Clair, Adelaide",
+    "opening": "Grand opening — details on Instagram",
+    "findUs": {
+      "demo": true,
+      "_note": "Written from business.json's interior facts while the street address is unpublished; replace with real directions.",
+      "value": [
+        "In St Clair, Adelaide SA.",
+        "Look for the floor-to-ceiling windows and the deep burgundy wall.",
+        "Inside: the white fluted counter, under the lit arches."
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "COFFEE HOUSE & BAR",
+    "family": "Our family of cafés: Lumi Lane · Lightsview — Le Bon · Dernancourt",
+    "demoNote": "Demo website — menu, prices, hours and contact details are placeholders.",
+    "functions": "Functions & Catering",
+    "motto": "A little European charm. A lot of soul.",
+    "explore": [
+      {
+        "label": "Menu",
+        "href": "/menu/"
+      },
+      {
+        "label": "Book a table",
+        "href": "/book/"
+      },
+      {
+        "label": "The ŚOLE Society",
+        "href": "/society/"
+      },
+      {
+        "label": "Functions & Catering",
+        "href": "/book/?type=function"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Visit",
+        "href": "/visit/"
+      }
+    ],
+    "directions": "Get directions",
+    "copyright": "ŚOLE Coffee House & Bar",
+    "legal": ["Terms", "Privacy"],
+    "backToTop": "Back to top ↑",
+    "demo": "Demo: prices & details are placeholders"
+  },
+  "clip": {
+    "_note": "Home intro, hero and section 2, verbatim from the clip rebuild brief.",
+    "shop": "Shop now",
+    "book": "Book a table",
+    "openNow": "Open now",
+    "closedOpens": "Closed · opens {time}",
+    "stats": [
+      {
+        "value": "30+",
+        "label": "Dishes"
+      },
+      {
+        "value": "4",
+        "label": "Moments"
+      },
+      {
+        "value": "1",
+        "label": "St Clair"
+      }
+    ],
+    "sauce": {
+      "label": "Secret Sauce",
+      "question": "What's our secret?",
+      "left": [
+        "SLOW-POURED",
+        "FRESH BEANS"
+      ],
+      "right": [
+        "FRESHLY",
+        "BAKED DAILY"
+      ]
+    }
+  },
+  "nav": {
+    "menuButton": "Menu",
+    "lang": "EN"
+  }
+}

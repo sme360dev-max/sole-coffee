@@ -1,0 +1,965 @@
+/* ───────────────────────── Home: the clip stage (intro → hero → Secret Sauce) ─────────────────────────
+   One pinned stage. Every cup, sticker and line is placed with unitless numbers (x in vw, y and
+   heights in svh) and moved by transform/opacity from --p (0 = hero, 1 = Secret Sauce), which
+   ClipMotion writes from the scroll. */
+
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.clip {
+  position: relative;
+  /* the pin (100svh) + the move (95svh of scrolling) + a beat on Secret Sauce, then the page carries on */
+  height: 210svh;
+  margin-top: calc(-1 * var(--nav-h));
+}
+.clip-pin {
+  --p: 0;
+  --th: 100svh;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: var(--cream);
+  background-image: var(--shafts);
+}
+
+/* ── the cups ──
+   Four slots (A top left, B centre left and biggest, C centre right, D the right edge), each with
+   its own place, height, tilt and stacking. The cups turn through them for ever (B→A, A→D, D→C,
+   C→B): a 1.2s glide, then a 1.6s rest. Each cup's slot is four registered numbers (--sx --sy
+   --sh --sr) animated by one keyframe cycle, offset per cup; the stacking swaps at the middle of
+   each glide. A cup is laid out once at 100svh tall and only ever moved by its transform.
+   Scrolling pauses the turn where it is; the charcoal cup then mixes from wherever it is to the
+   middle of Secret Sauce (--pc), and the others fly out. */
+@property --sx {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 50;
+}
+@property --sy {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 50;
+}
+@property --sh {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 60;
+}
+@property --sr {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.clip-pin {
+  --a-x: 20;
+  --a-y: 9;
+  --a-h: 70;
+  --a-r: -4;
+  --b-x: 44;
+  --b-y: 50;
+  --b-h: 82;
+  --b-r: -8;
+  --c-x: 71;
+  --c-y: 72;
+  --c-h: 70;
+  --c-r: 6;
+  --d-x: 97;
+  --d-y: 48;
+  --d-h: 64;
+  --d-r: 4;
+  /* where the charcoal cup ends: the middle of Secret Sauce, upright, large */
+  --cx: 50;
+  --cy: 70;
+  --ch: 104;
+}
+.clip-cups {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cup {
+  --pc: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100svh;
+  aspect-ratio: var(--ar);
+  transform-origin: 0 0;
+  transform: translate3d(calc((var(--sx) + (var(--cx) - var(--sx)) * var(--pc)) * 1vw), calc((var(--sy) + (var(--cy) - var(--sy)) * var(--pc)) * 1svh), 0)
+    scale(calc((var(--sh) + (var(--ch) - var(--sh)) * var(--pc)) / 100)) rotate(calc(var(--sr) * (1 - var(--pc)) * 1deg)) translate(-50%, -50%);
+  animation:
+    cup-orbit 11.2s infinite,
+    cup-z 11.2s step-end infinite;
+  animation-delay: calc(var(--k) * -2.8s);
+  will-change: transform;
+}
+/* each cup starts resting in its own slot (and stays there without the animation) */
+.cup--sand {
+  --k: 0;
+  --sx: var(--b-x);
+  --sy: var(--b-y);
+  --sh: var(--b-h);
+  --sr: var(--b-r);
+  z-index: 4;
+}
+.cup--burgundy {
+  --k: 1;
+  --sx: var(--a-x);
+  --sy: var(--a-y);
+  --sh: var(--a-h);
+  --sr: var(--a-r);
+  z-index: 1;
+}
+.cup--terracotta {
+  --k: 2;
+  --sx: var(--d-x);
+  --sy: var(--d-y);
+  --sh: var(--d-h);
+  --sr: var(--d-r);
+  z-index: 2;
+}
+.cup--charcoal {
+  --k: 3;
+  --sx: var(--c-x);
+  --sy: var(--c-y);
+  --sh: var(--c-h);
+  --sr: var(--c-r);
+  --pc: var(--p);
+  z-index: 3;
+}
+@keyframes cup-orbit {
+  0%,
+  14.2857% {
+    --sx: var(--b-x);
+    --sy: var(--b-y);
+    --sh: var(--b-h);
+    --sr: var(--b-r);
+    animation-timing-function: cubic-bezier(0.62, 0, 0.32, 1);
+  }
+  25%,
+  39.2857% {
+    --sx: var(--a-x);
+    --sy: var(--a-y);
+    --sh: var(--a-h);
+    --sr: var(--a-r);
+    animation-timing-function: cubic-bezier(0.62, 0, 0.32, 1);
+  }
+  50%,
+  64.2857% {
+    --sx: var(--d-x);
+    --sy: var(--d-y);
+    --sh: var(--d-h);
+    --sr: var(--d-r);
+    animation-timing-function: cubic-bezier(0.62, 0, 0.32, 1);
+  }
+  75%,
+  89.2857% {
+    --sx: var(--c-x);
+    --sy: var(--c-y);
+    --sh: var(--c-h);
+    --sr: var(--c-r);
+    animation-timing-function: cubic-bezier(0.62, 0, 0.32, 1);
+  }
+  100% {
+    --sx: var(--b-x);
+    --sy: var(--b-y);
+    --sh: var(--b-h);
+    --sr: var(--b-r);
+  }
+}
+/* the stacking changes half-way through each glide: B on top, then C, D, A */
+@keyframes cup-z {
+  0% {
+    z-index: 4;
+  }
+  19.64% {
+    z-index: 1;
+  }
+  44.64% {
+    z-index: 2;
+  }
+  69.64% {
+    z-index: 3;
+  }
+  94.64% {
+    z-index: 4;
+  }
+}
+/* no turn during the intro (it starts from the resting composition once the intro is done) */
+html[data-intro="play"] .cup {
+  animation: none;
+}
+/* it waits off screen, and from the first scroll (it carries on back at the top) */
+.clip[data-offscreen] .cup,
+.clip-pin[data-scrolled] .cup {
+  animation-play-state: paused;
+}
+.clip[data-offscreen] .cup {
+  will-change: auto;
+}
+.cup-fly,
+.cup-in,
+.cup-float,
+.cup-tilt {
+  position: absolute;
+  inset: 0;
+}
+.cup-tilt picture,
+.cup-tilt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* the others fly out of frame as the hero scrolls away */
+.cup-fly {
+  transform: translate3d(calc(var(--p) * var(--fx, 0) * 1vw), calc(var(--p) * var(--fy, 0) * 1svh), 0) rotate(calc(var(--p) * var(--fr, 0) * 1deg));
+  opacity: clamp(0, calc(1.5 - var(--p) * 1.6), 1);
+}
+/* layers only while the stage is moving */
+.clip-pin[data-moving] .cup-fly,
+.clip-pin[data-moving] .sticker,
+.clip-pin[data-moving] .sauce-side {
+  will-change: transform, opacity;
+}
+/* a slow float, each on its own phase, and a drift with the pointer (10px at most, by depth) */
+.cup-float {
+  translate: calc(var(--mx, 0) * var(--d) * 10px) calc(var(--my, 0) * var(--d) * 10px);
+  animation: cup-float var(--t, 5s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes cup-float {
+  from {
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+.clip[data-offscreen] .cup-float,
+html[data-intro="play"] .cup-float {
+  animation-play-state: paused;
+}
+.cup--burgundy .cup-fly {
+  --fx: -12;
+  --fy: -75;
+  --fr: -12;
+}
+.cup--burgundy .cup-float {
+  --t: 5.6s;
+  --delay: -1.2s;
+}
+.cup--sand .cup-fly {
+  --fx: -62;
+  --fy: -8;
+  --fr: -16;
+}
+.cup--sand .cup-float {
+  --t: 4.8s;
+  --delay: -2.4s;
+}
+.cup--terracotta .cup-fly {
+  --fx: 40;
+  --fy: -24;
+  --fr: 14;
+}
+.cup--terracotta .cup-float {
+  --t: 5.2s;
+  --delay: -0.4s;
+}
+.cup--charcoal .cup-fly {
+  opacity: 1;
+  transform: none;
+}
+/* in Secret Sauce the charcoal cup is in front, whichever slot it left from */
+.clip-pin[data-sauce] .cup--charcoal {
+  z-index: 5;
+}
+.cup--charcoal .cup-float {
+  --t: 6s;
+  --delay: -3.1s;
+}
+/* the angled shot gives way to the straight-on one as it arrives */
+.cup--charcoal .cup-tilt > picture:first-child {
+  opacity: clamp(0, calc((0.98 - var(--p)) * 3.4), 1);
+}
+.cup--charcoal .cup-front {
+  opacity: clamp(0, calc((var(--p) - 0.7) * 3.4), 1);
+}
+
+/* ── the stickers: they pop in once the cups have settled, and fade as the hero leaves ── */
+.sticker {
+  position: absolute;
+  left: calc(var(--x) * 1vw);
+  top: calc(var(--y) * 1svh);
+  width: calc(var(--w) * 1vw);
+  aspect-ratio: var(--ar);
+  translate: -50% -50%;
+  rotate: calc(var(--r, 0) * 1deg);
+  z-index: 6;
+  pointer-events: none;
+}
+.clip-stickers .sticker {
+  opacity: clamp(0, calc(1 - var(--p) * 3), 1);
+}
+.sticker-pop,
+.sticker-pop picture,
+.sticker-pop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sticker-pop {
+  animation: sticker-pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) calc(0.35s + var(--i, 0) * 0.12s) both;
+}
+html[data-intro="play"] .clip-stickers .sticker-pop {
+  animation-play-state: paused;
+}
+@keyframes sticker-pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.sticker--croissant {
+  --x: 21;
+  --y: 62;
+  --w: 10.5;
+  --r: -8;
+}
+.sticker--moka {
+  --x: 75;
+  --y: 33;
+  --w: 6.4;
+  --r: 6;
+}
+.sticker--bean {
+  --x: 59;
+  --y: 86;
+  --w: 4;
+  --r: -12;
+}
+/* in Secret Sauce, the moka pops beside the right-hand words */
+.sticker--sauce {
+  --x: 89;
+  --y: 33;
+  --w: 6.6;
+  --r: 8;
+  opacity: clamp(0, calc((var(--p) - 0.75) * 4), 1);
+}
+.sticker--sauce .sticker-pop {
+  animation: none;
+  transform: scale(0.4);
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.clip-pin[data-sauce] .sticker--sauce .sticker-pop {
+  transform: scale(1);
+}
+
+/* ── the stats, top right ── */
+.clip-stats {
+  position: absolute;
+  top: calc(var(--nav-h) + 4.5svh);
+  right: max(var(--pad), calc((100vw - 1360px) / 2 + var(--pad)));
+  z-index: 7;
+  display: flex;
+  gap: 2.2rem;
+  opacity: clamp(0, calc(1 - var(--p) * 3), 1);
+}
+.clip-stats div {
+  display: grid;
+  justify-items: center;
+}
+.clip-stats dt {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--charcoal);
+}
+.clip-stats dd {
+  margin-top: 0.25rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: rgb(31 26 26 / 0.6);
+}
+
+/* ── the words, bottom left ── */
+.clip-copy {
+  position: absolute;
+  left: max(var(--pad), calc((100vw - 1360px) / 2 + var(--pad)));
+  bottom: 6svh;
+  z-index: 7;
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  opacity: clamp(0, calc(1 - var(--p) * 2.6), 1);
+  transform: translate3d(0, calc(var(--p) * -40px), 0);
+}
+/* the headline and the seal pressed over its top right, by "charm" */
+.clip-headline {
+  position: relative;
+}
+.clip-seal {
+  position: absolute;
+  top: -84px;
+  right: -64px;
+  width: 92px;
+  height: 92px;
+  rotate: -10deg;
+}
+/* a stamp pressed on paper: the mark on its own round of ivory, a soft shadow from the upper left */
+.clip-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 5%;
+  border-radius: 50%;
+  background: var(--ivory);
+  box-shadow: 2px 3px 8px rgb(30 26 24 / 0.22);
+  color: var(--burgundy);
+}
+/* the ring of words turns slowly (40s), and faster on hover (8s) */
+.round-mark-spin,
+.round-mark-spin2 {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.clip-seal .round-mark-spin {
+  animation: mark-spin 40s linear infinite;
+}
+.clip-seal .round-mark-spin2 {
+  animation: mark-spin 10s linear infinite paused;
+}
+.clip-seal:hover .round-mark-spin2 {
+  animation-play-state: running;
+}
+.clip-seal {
+  pointer-events: auto;
+}
+@keyframes mark-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* the words rise in, one after another, from under their own masks */
+.clip-w {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  padding-bottom: 0.08em;
+  vertical-align: top;
+}
+.clip-wi {
+  display: inline-block;
+  animation: clip-rise 0.7s var(--ease-out) calc(0.15s + var(--w) * 0.07s) both;
+}
+html[data-intro="play"] .clip-wi,
+html[data-intro="play"] .clip-soul-line path {
+  animation-play-state: paused;
+}
+@keyframes clip-rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+/* soul: the serif italic, burgundy, underlined by hand */
+.clip-soul {
+  position: relative;
+  display: inline-block;
+  padding-right: 0.06em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.14em;
+  line-height: 0.9;
+  text-transform: none;
+  color: var(--burgundy);
+}
+.clip-soul-line {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.1em;
+  width: 104%;
+  height: 0.28em;
+  overflow: visible;
+}
+.clip-soul-line path {
+  fill: none;
+  stroke: var(--burgundy);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  animation: soul-line 0.9s var(--ease-in-out) 1.05s both;
+}
+@keyframes soul-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.clip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 0.3rem;
+}
+/* Shop now: the primary pill in burgundy on the cream */
+.clip-shop {
+  --btn-bg: var(--burgundy);
+  --btn-fg: var(--ivory);
+  --btn-sweep: var(--burgundy-deep);
+}
+.clip-book {
+  color: var(--burgundy);
+}
+/* open or closed now */
+.clip-status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 1.4em;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: rgb(30 26 24 / 0.78);
+}
+.clip-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--burgundy);
+}
+.clip-status[data-open] .clip-status-dot {
+  background: #3f7a4a;
+  box-shadow: none;
+  animation: status-breathe 2.4s ease-in-out infinite;
+}
+@keyframes status-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip-wi,
+  .clip-soul-line path,
+  .clip-seal .round-mark-spin,
+  .clip-seal .round-mark-spin2,
+  .clip-status-dot {
+    animation: none !important;
+  }
+}
+.clip-title {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(2rem, 2.85vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.005em;
+  color: var(--charcoal);
+}
+.clip-line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ── Secret Sauce: the words split round the centred cup ── */
+.sauce {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: clamp(0, calc((var(--p) - 0.55) * 2.4), 1);
+  pointer-events: none;
+  --q: clamp(0, calc((var(--p) - 0.5) * 2), 1);
+}
+.sauce-label,
+.sauce-question {
+  position: absolute;
+  top: calc(var(--nav-h) + 5svh);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+.sauce-label {
+  left: max(var(--pad), calc((100vw - 1360px) / 2 + var(--pad)));
+}
+.sauce-question {
+  right: max(var(--pad), calc((100vw - 1360px) / 2 + var(--pad)));
+}
+.sauce-head {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(3rem, 8.2vw, 10rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.sauce-side {
+  position: absolute;
+  top: 41svh;
+  display: grid;
+  white-space: nowrap;
+}
+/* each side starts at its own edge and runs in under the cup, as in the clip */
+.sauce-side--l {
+  left: max(var(--pad), calc((100vw - 1360px) / 2 + var(--pad)));
+  justify-items: start;
+  transform: translate3d(calc((1 - var(--q)) * -60px), 0, 0);
+}
+.sauce-side--r {
+  right: max(var(--pad), calc((100vw - 1360px) / 2 + var(--pad)));
+  justify-items: end;
+  transform: translate3d(calc((1 - var(--q)) * 60px), 0, 0);
+}
+.sauce-pills {
+  margin-top: 0.14em;
+  font-size: 0.9em;
+}
+.sauce-side--l .sauce-pills {
+  justify-self: start;
+}
+.sauce-side--r .sauce-pills {
+  justify-self: end;
+}
+.sauce-side--l .sauce-line:first-child,
+.sauce-side--r .sauce-line:nth-child(2) {
+  color: var(--terracotta);
+}
+.sauce-side--l .sauce-line:nth-child(2),
+.sauce-side--r .sauce-line:first-child {
+  color: #c99a52;
+}
+.pill {
+  display: inline-block;
+  height: 0.7em;
+  aspect-ratio: 3;
+  margin: 0 0.06em;
+  overflow: hidden;
+  border-radius: 999px;
+  vertical-align: 0.06em;
+}
+.pill picture,
+.pill img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── the intro: a warm dark brown screen, the bean, the tear, the sand cup rising through it ── */
+.intro {
+  display: none;
+}
+html[data-intro="play"] {
+  overflow: hidden;
+}
+html[data-intro="play"] .clip-pin {
+  z-index: 70;
+}
+html[data-intro="play"] .intro {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: block;
+  cursor: pointer;
+  --th: 100svh;
+}
+html[data-intro="play"] .cup--sand {
+  z-index: 25;
+}
+.intro-half {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(30svh 30svh at 50% 50%, rgb(140 70 40 / 0.45), rgb(110 50 30 / 0.12) 60%, rgb(58 26 18 / 0) 100%),
+    radial-gradient(85% 75% at 50% 50%, #3a1a12 0%, #2a120d 100%);
+}
+/* the two halves overlap by 2px along the line, so nothing shows while it is shut */
+.intro-half--r {
+  left: -2px;
+  right: 2px;
+}
+.intro-half--l,
+.intro-lip--l,
+.ibean--l {
+  --side: -1;
+}
+.intro-half--r,
+.intro-lip--r,
+.ibean--r {
+  --side: 1;
+}
+.intro-half,
+.intro-lip {
+  animation: intro-part 1.75s both;
+}
+.intro-lip {
+  animation:
+    intro-part 1.75s both,
+    intro-lip 1.75s linear both;
+}
+@keyframes intro-part {
+  0%,
+  20% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.25, 0.7, 0.3, 1);
+  }
+  58% {
+    transform: translate3d(calc(var(--side) * 14vw), 0, 0);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.3);
+  }
+  100% {
+    transform: translate3d(calc(var(--side) * 76vw), 0, 0);
+  }
+}
+/* the thin jagged line appears just before it opens */
+@keyframes intro-lip {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  19%,
+  100% {
+    opacity: 1;
+  }
+}
+.ibean {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 50svh;
+  aspect-ratio: 485 / 634;
+  translate: -50% -50%;
+  z-index: 2;
+  animation: intro-bean 1.75s both;
+}
+.ibean picture,
+.ibean img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes intro-bean {
+  0% {
+    transform: scale(0.94);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  20% {
+    transform: scale(1);
+    animation-timing-function: cubic-bezier(0.25, 0.7, 0.3, 1);
+  }
+  58% {
+    transform: translate3d(calc(var(--side) * 12vw), 0, 0) scale(1.04);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.3);
+  }
+  100% {
+    transform: translate3d(calc(var(--side) * 74vw), 0, 0) scale(1.06);
+  }
+}
+.ishard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3.6svh;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  z-index: 3;
+  animation: intro-shard 1.75s both;
+}
+.ishard picture,
+.ishard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ishard:nth-of-type(1) {
+  --bx: -17vw;
+  --by: -24svh;
+}
+.ishard:nth-of-type(2) {
+  --bx: 15vw;
+  --by: -18svh;
+}
+.ishard:nth-of-type(3) {
+  --bx: -14vw;
+  --by: 22svh;
+}
+.ishard:nth-of-type(4) {
+  --bx: 19vw;
+  --by: 16svh;
+}
+@keyframes intro-shard {
+  0%,
+  20% {
+    opacity: 0;
+    transform: scale(0.3);
+    animation-timing-function: cubic-bezier(0.15, 0.8, 0.3, 1);
+  }
+  26% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(var(--bx), var(--by), 0) rotate(160deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--bx) * 1.6), calc(var(--by) * 1.4), 0) rotate(220deg) scale(0.9);
+  }
+}
+/* the sand cup rises through the gap, upright, then settles into its place in the hero */
+html[data-intro="play"] .cup--sand .cup-in {
+  animation: intro-cup 1.75s both;
+}
+@keyframes intro-cup {
+  0%,
+  28% {
+    transform: translate3d(calc((50 - var(--b-x)) * 100vw / var(--b-h)), calc(110svh * 100 / var(--b-h)), 0) rotate(calc(var(--b-r) * -1deg));
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  72% {
+    transform: translate3d(calc((50 - var(--b-x)) * 100vw / var(--b-h)), calc(4svh * 100 / var(--b-h)), 0) rotate(calc(var(--b-r) * -1deg)) scale(0.9);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ── phones: the same composition, scaled; the stats hidden; a shorter scroll ── */
+@media (max-width: 767px) {
+  .clip {
+    height: 165svh;
+  }
+  .clip-pin {
+    min-height: 0;
+  }
+  .clip-stats {
+    display: none;
+  }
+  .clip-pin {
+    --a-x: 15;
+    --a-y: 9;
+    --a-h: 34;
+    --b-x: 41;
+    --b-y: 32;
+    --b-h: 44;
+    --c-x: 73;
+    --c-y: 42;
+    --c-h: 34;
+    --d-x: 101;
+    --d-y: 26;
+    --d-h: 31;
+    --cx: 50;
+    --cy: 70;
+    --ch: 60;
+  }
+  .sticker--croissant {
+    --x: 15;
+    --y: 49;
+    --w: 20;
+  }
+  .sticker--moka {
+    --x: 82;
+    --y: 22;
+    --w: 12;
+  }
+  .sticker--bean {
+    --x: 58;
+    --y: 58;
+    --w: 8;
+  }
+  .sticker--sauce {
+    --x: 86;
+    --y: 17;
+    --w: 11;
+  }
+  .clip-copy {
+    bottom: 5svh;
+    gap: 0.7rem;
+  }
+  /* phones: the seal tucked at the headline's top right, the buttons full width, stacked */
+  .clip-copy {
+    right: var(--pad);
+    justify-items: stretch;
+  }
+  .clip-seal {
+    top: -82px;
+    right: 0;
+    width: 74px;
+    height: 74px;
+  }
+  .clip-actions {
+    flex-direction: column;
+  }
+  .clip-actions .btn {
+    width: 100%;
+  }
+  .clip-title {
+    font-size: clamp(1.7rem, 7.6vw, 2.4rem);
+  }
+
+  .sauce-head {
+    font-size: 10vw;
+  }
+  .sauce-side {
+    top: auto;
+  }
+  .sauce-side--l {
+    right: auto;
+    left: var(--pad);
+    top: calc(var(--nav-h) + 8svh);
+    justify-items: start;
+  }
+  .sauce-side--r {
+    left: auto;
+    right: var(--pad);
+    top: calc(var(--nav-h) + 21.5svh);
+    justify-items: end;
+  }
+  .sauce-label,
+  .sauce-question {
+    top: calc(var(--nav-h) + 2.5svh);
+    font-size: 0.78rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cup,
+  .cup-float,
+  .sticker-pop {
+    animation: none;
+  }
+}
+
+/* the croissant floats, slowly (±6px over 5s) */
+.sticker--croissant .sticker-pop picture {
+  animation: croissant-float 5s ease-in-out infinite;
+}
+@keyframes croissant-float {
+  0%,
+  100% {
+    transform: translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker--croissant .sticker-pop picture {
+    animation: none;
+  }
+}

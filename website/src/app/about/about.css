@@ -1,0 +1,182 @@
+/* ───────────────────────── /about: Lumi's calm structure, OMS's mosaic, the clip's type ───────────────────────── */
+
+.ab-line {
+  display: block;
+}
+.ab-title {
+  font-size: clamp(2.4rem, 6.4vw, 7rem);
+}
+@media (min-width: 768px) {
+  .ab-line {
+    white-space: nowrap;
+  }
+}
+.ab-lead {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--charcoal);
+}
+
+/* the mosaic: one big photo, one tall one, offset */
+.ab-mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2.4vw, 2rem);
+}
+.ab-mosaic figure {
+  overflow: hidden;
+  border-radius: 14px;
+}
+.ab-mosaic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ab-mosaic-big {
+  aspect-ratio: 3 / 2;
+}
+.ab-mosaic-tall {
+  aspect-ratio: 2 / 3;
+  margin-top: clamp(3rem, 9vw, 8rem);
+}
+
+/* the story: an editorial column, a pull quote */
+.ab-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: var(--rhythm);
+}
+.ab-story-title {
+  /* the tall Oswald accent on the Ś of the second line needs the room */
+  line-height: 1.26;
+  color: var(--charcoal);
+}
+.ab-text {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 60ch;
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.5vw, 1.32rem);
+  line-height: 1.6;
+  color: rgb(31 26 26 / 0.88);
+}
+.ab-quote {
+  margin: 0.8rem 0;
+  padding-left: 1.2rem;
+  border-left: 3px solid var(--sand);
+}
+.ab-quote p {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.ab-closing {
+  font-family: var(--font-cond);
+  font-weight: 500;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+.ab-signoff {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--burgundy);
+}
+
+/* the burgundy band: four columns */
+.ab-band {
+  background: var(--burgundy);
+  color: rgb(246 240 230 / 0.86);
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+.ab-band-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+.ab-band-col {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+.ab-band-sticker {
+  display: flex;
+  align-items: flex-end;
+  width: 58px;
+  height: 64px;
+}
+.ab-band-sticker img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+.ab-band-title {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  color: var(--sand);
+}
+@media (max-width: 767px) {
+  .ab-band-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* a row of details */
+.ab-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2rem);
+  padding-block: var(--rhythm) 0;
+}
+.ab-detail {
+  display: grid;
+  gap: 0.7rem;
+}
+.ab-detail picture {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+}
+.ab-detail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the close */
+.ab-close {
+  display: grid;
+  justify-items: start;
+  gap: 1.6rem;
+  padding-block: var(--rhythm);
+}
+.ab-close-title {
+  color: var(--charcoal);
+}
+.ab-close-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+@media (max-width: 767px) {
+  .ab-mosaic {
+    grid-template-columns: 1fr 0.7fr;
+  }
+  .ab-story {
+    grid-template-columns: 1fr;
+  }
+  .ab-details {
+    grid-template-columns: 1fr;
+  }
+  .ab-detail picture {
+    aspect-ratio: 3 / 2;
+  }
+}

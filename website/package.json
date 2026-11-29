@@ -1,0 +1,47 @@
+{
+  "name": "sole-coffee-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3220",
+    "build": "next build && node scripts/postbuild.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "images": "node scripts/build-images.mjs && node scripts/prune-webp.mjs",
+    "fonts": "node scripts/build-fonts.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "e2e": "playwright test",
+    "e2e:live": "playwright test -c playwright.live.config.ts",
+    "shots": "node scripts/qa-capture.mjs",
+    "perf": "node scripts/perf-audit.mjs",
+    "gate": "npm run typecheck && npm run lint && npm test && npm run build:demo && npm run e2e",
+    "footer-art": "node scripts/footer-sign-logo.mjs && node scripts/build-footer-art.mjs && node scripts/prune-webp.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "qrcode-generator": "^2.0.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/cormorant-garamond": "*",
+    "@expo-google-fonts/jost": "*",
+    "@expo-google-fonts/oswald": "^0.4.2",
+    "@expo-google-fonts/permanent-marker": "^0.4.0",
+    "@playwright/test": "1.65",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "serve": "^14.2.8",
+    "sharp": "^0.35.5",
+    "subset-font": "*",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

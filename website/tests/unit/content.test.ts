@@ -1,0 +1,126 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { business, clipImages, findUs, hasDemoContent, image, moments, menu, menuItems, menuTabs, signatures, site, slugify } from "@/lib/content";
+import { LIP_BAND, tearLeft, tearRight } from "@/lib/tear";
+import { memberNumber, stampDate, stampTilt } from "@/lib/society";
+
+const read = (file: string) => readFileSync(path.resolve(import.meta.dirname, "..", "..", file), "utf8");
+
+describe("the content layer", () => {
+  it("always writes ŚOLE with the accent", () => {
+    expect(business.name).toBe("ŚOLE");
+    expect(business.name.codePointAt(0)).toBe(0x015a);
+    expect(business.fullName).toBe("ŚOLE Coffee House & Bar");
+    expect(slugify("ŚOLE Society")).toBe("sole-society");
+    // no page or component spells it without the accent
+    const sources = ["src/data/site.json", "src/data/functions.json", "src/data/menu.json"].map(read).join("\n");
+    expect(sources).not.toMatch(/\bSOLE\b/);
+  });
+
+  it("carries the copy of the v2 brief, word for word", () => {
+    expect(site.kicker).toBe("ŚOLE · COFFEE HOUSE & BAR · ST CLAIR");
+    expect(site.hero.headline).toBe("A little European charm, a lot of soul.");
+    expect(site.hero.accent).toBe("soul");
+    expect(site.hero.ctas.map((cta) => cta.label)).toEqual(["See the menu", "Book a table"]);
+    expect(moments.map((m) => [m.label, m.line])).toEqual([
+      ["7 AM · COFFEE", "First light, first pour."],
+      ["10 AM · BRUNCH", "Long mornings, slow plates."],
+      ["1 PM · DELI", "Focaccia, wrapped to go."],
+      ["7 PM · BAR", "Evenings under the arches."],
+    ]);
+    expect(site.menu.kicker).toBe("THE MENU");
+    expect(site.menu.title).toBe("Coffee to cocktails.");
+    expect(site.menu.demoNote).toBe("Sample menu — our full menu is coming soon.");
+    expect(site.cart.demoNote).toBe("Demo — no payment is taken");
+    expect([site.book.table, site.book.function, site.book.catering]).toEqual(["Save us a seat.", "Host it at ŚOLE.", "Focaccia, by the tray."]);
+    expect(site.book.requested).toBe("Requested. We'll confirm by email.");
+    expect(site.book.quoted).toBe("Quote requested");
+    expect(site.society.steps).toEqual(["Order", "Get sealed", "Eighth one's on us."]);
+    expect(site.society.title).toBe("The ŚOLE Society.");
+    expect(site.auth).toMatchObject({ login: "Welcome back.", signup: "Your first stamp is on us." });
+    expect(site.auth.letter).toEqual({ dear: "Dear {name},", line: "Your table at ŚOLE is waiting.", invite: "You’re invited, {name}.", signed: "Signed: " });
+    expect(site.about.captions).toEqual(["The pendants", "The cups", "The pour", "The counter"]);
+    expect(site.about.close).toBe("Find us in St Clair.");
+    expect(site.about.quote).toBe("The best moments happen around a table.");
+    expect(business.story.paragraphs).toHaveLength(4);
+    expect(site.visit.title).toBe("St Clair, Adelaide");
+    expect(findUs.value).toHaveLength(3);
+    expect(findUs.demo).toBe(true);
+    expect(site.footer.family).toBe("Our family of cafés: Lumi Lane · Lightsview — Le Bon · Dernancourt");
+    expect(site.footer.demoNote).toBe("Demo website — menu, prices, hours and contact details are placeholders.");
+  });
+
+  it("flags every placeholder, and knows the site still has demo content", () => {
+    expect(business.address.demo).toBe(true);
+    expect(business.phone.demo).toBe(true);
+    expect(business.email.demo).toBe(true);
+    expect(business.hours.demo).toBe(true);
+    expect(business.orderUrl).toBeNull();
+    expect(menuItems.every((item) => item.demo)).toBe(true);
+    expect(hasDemoContent).toBe(true);
+    // only Instagram is real contact data
+    expect(business.instagramUrl).toBe("https://www.instagram.com/sole.coffee.house.bar/");
+  });
+
+  it("groups the menu under its tabs, with Little Treats under Deli", () => {
+    expect(menuTabs.map((tab) => tab.label)).toEqual(["Coffee", "Brunch", "Deli", "Açaí", "Bar"]);
+    expect(menu.map((group) => group.items.length)).toEqual([7, 6, 10, 3, 4]);
+    expect(menuItems).toHaveLength(30);
+    expect(menuItems.find((item) => item.name === "Cannoli")).toMatchObject({ tab: "deli", section: "Little Treats", id: "deli--cannoli" });
+    expect(signatures.map((item) => item.name)).toEqual(["Cappuccino", "Iced Latte", "Aperol Spritz"]);
+  });
+
+  it("gives the twelve niche photos to their items; the rest get the typographic niche", () => {
+    const withPhoto = menuItems.filter((item) => item.tile).map((item) => `${item.name}=${item.tile?.id}`);
+    expect(withPhoto).toHaveLength(12);
+    expect(withPhoto).toContain("Espresso Martini=niche-espresso-martini-tile");
+    expect(withPhoto).toContain("Mezze Board=niche-mezze-board-tile");
+    expect(menuItems.filter((item) => !item.tile)).toHaveLength(18);
+  });
+
+  it("uses only the approved image sets (v2 and the clip set), each logged with its source", () => {
+    for (const id of ["bean-l", "bean-r", "tear-lip-l", "tear-lip-r", "niche-cappuccino-tile", "about-hero-land"]) {
+      expect(image(id).source).toBe("ai-demo");
+    }
+    // the home journey and signature photos are gone with their sections
+    for (const id of ["m1-coffee-land", "sig-03-spritz"]) expect(() => image(id)).toThrow();
+    // the clip set: the cups, stickers and pills, each logged
+    for (const img of [...Object.values(clipImages.cups), ...Object.values(clipImages.stickers), ...Object.values(clipImages.pills)]) {
+      expect(img.source).toBe("ai-demo");
+      expect(img.widths.length).toBeGreaterThan(2);
+    }
+    expect(read("src/data/ai-manifest.md")).toContain("clip/cup-sand.png");
+    expect(read("src/data/ai-manifest.md")).toContain("intro-bean.png");
+  });
+});
+
+describe("the torn-paper line", () => {
+  it("is one line from top to bottom, the same on both halves", () => {
+    const points = (shape: string) => [...shape.matchAll(/calc\(50% \+ (-?[\d.e-]+) \* var\(--th\)\) ([\d.]+)%/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    const left = points(tearLeft);
+    expect(left.length).toBeGreaterThan(100);
+    // it wanders around the middle and never doubles back up
+    expect(left.every(([x]) => Math.abs(x) < 0.12)).toBe(true);
+    expect(left.every(([, y], i) => i === 0 || y > left[i - 1][1])).toBe(true);
+    // the right half is cut along the very same points
+    expect(points(tearRight)).toEqual(left);
+    // the paper lips are cut to the same line
+    expect(LIP_BAND).toBeGreaterThan(0.1);
+  });
+});
+
+describe("Society card details", () => {
+  it("makes a stable member number and short stamp dates", () => {
+    expect(memberNumber("Ada Lovell", "2026-11-27")).toMatch(/^SO-2711-\d{4}$/);
+    expect(memberNumber("Ada Lovell", "2026-11-27")).toBe(memberNumber(" ada lovell ", "2026-11-27"));
+    expect(stampDate("2026-11-27")).toBe("27 Nov");
+    expect(stampDate("")).toBe("");
+  });
+
+  it("tilts each seal a little, within seven degrees", () => {
+    const tilts = Array.from({ length: 8 }, (_, i) => stampTilt(i, 0));
+    expect(tilts.every((t) => Math.abs(t) <= 7)).toBe(true);
+    expect(new Set(tilts).size).toBeGreaterThan(4);
+  });
+});

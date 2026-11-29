@@ -1,0 +1,65 @@
+{
+  "_note": "Every field has a source. Fields with \"demo\": true are placeholders so the site looks finished; they MUST be replaced before launch (client sends info, or edits it in the CMS).",
+
+  "status": {
+    "value": "grand-opening",
+    "_options": ["grand-opening", "opening-soon", "open"],
+    "_why": "grand-opening (default): open, with the grand opening still to come: the hero's status line and the opening line on Visit. opening-soon: not open yet: the hero says so, Book becomes the opening list, no cart, the menu is a preview. open: no opening notices at all. Read through lib/status.ts."
+  },
+
+  "name": { "value": "ŚOLE", "full": "ŚOLE Coffee House & Bar", "source": "Instagram + counter signage", "note": "Always write ŚOLE with the acute accent on the S (U+015A). In URLs/slugs use 'sole'." },
+  "tagline": { "value": "A little European charm, a lot of soul.", "source": "Instagram bio" },
+  "offer": { "value": ["Coffee", "Brunch", "Deli", "Cocktails"], "source": "Instagram bio" },
+  "suburb": { "value": "St Clair, Adelaide SA", "source": "Instagram bio" },
+
+  "address": { "value": "Shop 0, St Clair, SA 5011", "demo": true, "note": "Real street address not published yet. Show as 'St Clair, Adelaide' + demo line." },
+  "maps_query": { "value": "St Clair SA 5011", "demo": true },
+  "location": { "value": null, "demo": true, "note": "Set { \"lat\": …, \"lng\": … } once the street address is confirmed: the Visit map then shows the ŚOLE pin there instead of the circle around St Clair." },
+  "phone": { "value": "08 0000 0000", "demo": true, "note": "Do not show a tel: link while demo." },
+  "email": { "value": "hello@sole.example", "demo": true },
+  "hours": {
+    "demo": true,
+    "source": "Grand-opening poster said 7am–5pm (one day only). Use as placeholder.",
+    "value": [
+      { "days": "Monday – Friday", "open": "7:00am", "close": "5:00pm" },
+      { "days": "Saturday – Sunday", "open": "7:00am", "close": "5:00pm" }
+    ]
+  },
+  "instagram": { "value": "https://www.instagram.com/sole.coffee.house.bar/", "handle": "@sole.coffee.house.bar", "source": "real" },
+  "order_online_url": { "value": null, "demo": true, "note": "Not on Uber Eats/DoorDash yet. Hide the 'Order online' button while null." },
+
+  "story": {
+    "source": "ŚOLE Instagram post 'The Journey of ŚOLE' (Oct 2026) — the venue's own words; light edits only.",
+    "headline": "The journey of ŚOLE",
+    "paragraphs": [
+      "Inspired by the charm of European cafés, the warmth of Mediterranean hospitality, and the love of bringing people together, ŚOLE was created to be more than just a place to eat.",
+      "From freshly brewed coffee and beautifully crafted breakfasts to artisan focaccias and indulgent little treats, everything at ŚOLE is made with passion, quality and a touch of something special.",
+      "We believe the best moments happen around a table — over good food, great coffee, and even better company.",
+      "Whether you're stopping by for your morning ritual, sharing a long lunch, or simply taking a moment for yourself, there's always a place for you at ŚOLE."
+    ],
+    "closing": "We have created a home away from home."
+  },
+
+  "interior": {
+    "source": "Instagram story 'Officially open' (see _reference/interior/)",
+    "facts": [
+      "Deep burgundy feature wall",
+      "Arched alcoves with warm LED edge lighting (one holds the Açaí menu board, one a back-bar shelf)",
+      "White fluted (ribbed) counter with the gold ŚOLE COFFEE HOUSE & BAR lettering",
+      "Pleated glass pendant lamps on brass rods",
+      "La Cimbali espresso machine",
+      "Floor-to-ceiling windows, timber bentwood chairs"
+    ]
+  },
+
+  "opening_offer": { "value": "Free small coffee all day + free cake when you follow us on Instagram", "source": "Grand-opening poster", "note": "Only show while status = opening-soon, phrased as 'Grand opening — details on Instagram'. Do not promise a date." },
+
+  "sister_venues": {
+    "value": [
+      { "name": "Lumi Lane Coffee House & Bar", "suburb": "Lightsview" },
+      { "name": "Le Bon Coffee House & Bar", "suburb": "Dernancourt" }
+    ],
+    "source": "same owners (client)",
+    "note": "Optional small 'Our family of cafés' line in the footer. No logos, no links until the client approves."
+  }
+}

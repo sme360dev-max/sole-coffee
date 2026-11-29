@@ -1,0 +1,70 @@
+/* ───────────────────────── /account ───────────────────────── */
+
+.acct {
+  padding-block: clamp(2rem, 5vw, 4rem) var(--rhythm);
+}
+.acct-signin {
+  margin-top: 1.5rem;
+}
+.acct-grid {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+@media (min-width: 900px) {
+  .acct-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+.acct-h2 {
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.8rem;
+  color: var(--burgundy);
+}
+.acct-form {
+  display: grid;
+  gap: 1.3rem;
+  margin-top: 1.5rem;
+}
+.acct-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.acct-empty {
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+.acct-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--hair);
+}
+.acct-kind {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.acct-what {
+  display: block;
+  margin-top: 0.15rem;
+}
+.acct-ref {
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.acct-note {
+  margin-top: 1rem;
+}
