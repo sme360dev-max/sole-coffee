@@ -91,6 +91,8 @@ Bảng của ŚOLE nằm trong schema riêng `sole` (`DB_SCHEMA=sole`), nên dù
 
 ### 2. Backend: Render (free)
 
+Database Supabase đã được khởi tạo ngày 29/11/2026 (schema `sole`): 20 bảng, 30 món trong 6 nhóm menu, vai trò **Café staff** và tài khoản admin `admin` (superuser). Mỗi lần deploy, Render chạy lại `migrate` và `bootstrap`, nhưng không đụng vào dữ liệu đã có.
+
 1. Đẩy repo lên GitHub. Render → New → **Blueprint** → chọn repo (Render đọc `backend/render.yaml`, `rootDir: backend`, service `sole-coffee`).
 2. Vào service `sole-coffee` → **Environment** → **Add from .env** → dán toàn bộ nội dung `backend/.env.prod` → **Save**.
 3. Nếu Render đặt tên khác `sole-coffee.onrender.com`, sửa `PUBLIC_BACKEND_URL`, `DJANGO_ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` trong `.env.prod` và `NEXT_PUBLIC_API_BASE_URL` trong `website/.env.production`.
