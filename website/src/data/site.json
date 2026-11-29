@@ -92,7 +92,14 @@
     "catering": "Focaccia, by the tray.",
     "requested": "Requested. We'll confirm by email.",
     "quoted": "Quote requested",
-    "quote": "Thanks — we’ll call you within 24 hours with a quote."
+    "quote": "Thanks — we’ll call you within 24 hours with a quote.",
+    "kicker": { "table": "Book a table", "function": "Functions", "catering": "Catering" },
+    "intro": {
+      "table": "Brunch, a long lunch or a spritz. We’ll call you to confirm.",
+      "function": "Birthdays, showers, long lunches. We’ll call you with a quote.",
+      "catering": "Pick-up or delivery, from the deli. We’ll call you with a quote."
+    },
+    "groups": { "here": "At ŚOLE", "away": "At your place" }
   },
   "society": {
     "title": "The ŚOLE Society.",
@@ -108,15 +115,6 @@
       "Your 8th drink is free."
     ],
     "howTitle": "How it works",
-    "questionsTitle": "Questions",
-    "questionsSub": "Still curious? Ask us at the counter.",
-    "faq": [
-      { "q": "How do I earn a stamp?", "a": "One visit, one stamp. Any order counts." },
-      { "q": "What do eight stamps get me?", "a": "8 stamps, a coffee on us." },
-      { "q": "What happens when I redeem?", "a": "Redeeming the coffee resets the card to zero, and a fresh card is ready straight away." },
-      { "q": "Can I collect more than eight stamps?", "a": "A full card stays full until it is redeemed: extra visits don't spill over onto the next one." },
-      { "q": "Is the Society live?", "a": "Not yet. This is a working demo: stamps are saved in this browser only, and the programme is a proposal with terms to be confirmed with ŚOLE." }
-    ],
     "stampsForReward": 8,
     "reward": "coffee on us"
   },
@@ -138,15 +136,24 @@
     "signoff": "With love, ŚOLE"
   },
   "visit": {
-    "title": "St Clair, Adelaide",
+    "title": "St Clair",
     "opening": "Grand opening — details on Instagram",
+    "kicker": "St Clair Village · South Australia",
+    "heading": ["Visit", "ŚOLE."],
+    "deck": "A little European charm, a lot of soul.",
+    "labels": { "address": "Address", "hours": "Hours", "follow": "Instagram", "now": "Right now" },
+    "photoCaption": "St Clair Village, Cheltenham Parade",
+    "mapTitle": "On the map",
+    "findTitle": ["How to find", "us."],
+    "touchTitle": ["Get in", "touch."],
+    "directions": "Get directions",
+    "mapsLink": "Open directions in Google Maps",
     "findUs": {
-      "demo": true,
-      "_note": "Written from business.json's interior facts while the street address is unpublished; replace with real directions.",
+      "_note": "From the client, round 11.",
       "value": [
-        "In St Clair, Adelaide SA.",
-        "Look for the floor-to-ceiling windows and the deep burgundy wall.",
-        "Inside: the white fluted counter, under the lit arches."
+        "Inside St Clair Village, 408 Cheltenham Parade.",
+        "Look for the burgundy ŚOLE sign under the timber awning.",
+        "Parking right outside in the village car park."
       ]
     }
   },
@@ -156,6 +163,8 @@
     "demoNote": "Demo website — menu, prices, hours and contact details are placeholders.",
     "functions": "Functions & Catering",
     "motto": "A little European charm. A lot of soul.",
+    "place": "St Clair Village · SA",
+    "addressLines": ["St Clair Village", "408 Cheltenham Parade", "St Clair SA 5011"],
     "explore": [
       {
         "label": "Menu",
@@ -223,6 +232,7 @@
   },
   "nav": {
     "menuButton": "Menu",
+    "book": "Book",
     "lang": "EN"
   }
 }

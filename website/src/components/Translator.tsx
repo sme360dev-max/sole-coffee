@@ -11,13 +11,19 @@ let titleEn = "";
 
 const skip = (el: Element | null) => !el || !!el.closest("script, style, [data-no-tr], textarea, input");
 
+/** a text node's Spanish, as this file writes it: the words translated, the spaces round them kept */
+const toEs = (en: string) => {
+  const core = en.trim();
+  return core ? en.replace(core, tr(core.replace(/\s+/g, " "), "es")) : en;
+};
+
 /** translate one text node, keeping its leading and trailing space */
 function doText(node: Text, lang: Lang) {
   if (skip(node.parentElement)) return;
   const shown = node.nodeValue ?? "";
   let en = textOf.get(node);
-  // React wrote something new since: that is the new English
-  if (en === undefined || (shown !== en && shown !== tr(en, "es"))) {
+  // React wrote something new since: that is the new English (our own Spanish of it, spaces kept, is not)
+  if (en === undefined || (shown !== en && shown !== toEs(en))) {
     en = shown;
     textOf.set(node, en);
   }

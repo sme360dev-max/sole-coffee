@@ -1,0 +1,32 @@
+{
+ "canvas": {
+  "width": 1600,
+  "height": 1066
+ },
+ "widths": [
+  800,
+  1600
+ ],
+ "frames": {
+  "table": {
+   "file": "/book/frames/table",
+   "min": 0,
+   "max": 8
+  },
+  "function": {
+   "file": "/book/frames/function",
+   "min": 0,
+   "max": 18
+  },
+  "catering": {
+   "file": "/book/frames/catering",
+   "min": 10,
+   "max": 40
+  }
+ },
+ "caps": {
+  "table": 8,
+  "function": 18,
+  "catering": 12
+ }
+}

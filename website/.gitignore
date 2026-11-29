@@ -24,3 +24,6 @@ _reference/
 scripts/ai-src/
 !.env.production
 !.env.development
+
+# from the front-end repo: local helper scripts
+scripts/_*.mjs

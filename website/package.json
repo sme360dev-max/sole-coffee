@@ -18,7 +18,8 @@
     "shots": "node scripts/qa-capture.mjs",
     "perf": "node scripts/perf-audit.mjs",
     "gate": "npm run typecheck && npm run lint && npm test && npm run build:demo && npm run e2e",
-    "footer-art": "node scripts/footer-sign-logo.mjs && node scripts/build-footer-art.mjs && node scripts/prune-webp.mjs"
+    "footer-art": "node scripts/build-footer-art.mjs && node scripts/prune-webp.mjs",
+    "book-frames": "node scripts/build-book-frames.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

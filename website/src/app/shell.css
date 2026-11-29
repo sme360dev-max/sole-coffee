@@ -18,77 +18,8 @@
   /* open: nothing clipped (the polaroid hangs below the bar) */
   clip-path: inset(0 0 -400px 0 round 0);
 }
-.nav[data-capsule] {
-  background-color: transparent !important;
-  box-shadow: none !important;
-  pointer-events: none;
-}
-.nav[data-capsule] .nav-inner {
-  opacity: 0;
-  clip-path: inset(12px 46% 12px 46% round 999px);
-}
 /* glass: translucent burgundy over a blur, so what passes under it reads as behind it */
-.nav-capsule {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 44px;
-  padding: 0 8px 0 2px;
-  border: 1px solid rgb(246 240 230 / 0.15);
-  border-radius: 999px;
-  background: var(--burgundy);
-  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.55);
-  color: var(--ivory);
-  opacity: 0;
-  transform: translate3d(-50%, -8px, 0) scale(0.9);
-  transition: opacity 0.3s var(--ease), transform 0.4s var(--ease-out);
-  pointer-events: none;
-}
-.nav[data-capsule] .nav-capsule {
-  opacity: 1;
-  transform: translate3d(-50%, 0, 0);
-  pointer-events: auto;
-}
 /* the footer's links at the top of the screen: the capsule steps aside */
-.nav[data-aside] .nav-capsule {
-  opacity: 0;
-  transform: translate3d(-50%, -14px, 0) scale(0.92);
-  pointer-events: none;
-}
-@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-  .nav-capsule {
-    background: rgb(91 18 32 / 0.62);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
-}
-.nav-capsule .cart-btn {
-  width: 40px;
-  height: 40px;
-}
-.nav-capsule-open {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  color: inherit;
-}
-.nav-capsule-mark {
-  width: 30px;
-  height: 30px;
-}
-.nav-capsule-open:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-.nav-capsule .nav-capsule-menu {
-  display: none;
-}
 /* on a page set on the dark spotlight stage: light type, and a dark bar once scrolled */
 html:has(main.spot--stage) .nav {
   color: var(--ivory);
@@ -399,9 +330,6 @@ html:has(main.spot--stage) .nav-links {
     display: none;
   }
   .nav-menu-btn {
-    display: block;
-  }
-  .nav-capsule .nav-capsule-menu {
     display: block;
   }
   .nav-pv {
@@ -1144,9 +1072,6 @@ html:has(main.spot--stage) .nav-links {
   .nav-pv,
   .nav-pv-face,
   .nav-inner,
-  .nav-capsule {
-    transition: none;
-  }
   .nav-links[data-lit="hover"] .nav-beam i {
     animation: none;
   }
@@ -1249,5 +1174,290 @@ html[data-lang-fade="out"] .nav-links {
   }
   .ft-handle svg {
     flex: none;
+  }
+}
+
+/* ── the footer's type, after Lumi Lane's: the same sizes, weights and spacing, in ŚOLE's faces and colours ── */
+.ft {
+  isolation: isolate;
+  overflow: clip;
+}
+/* a fine paper grain over the burgundy (SVG noise, about 5%) */
+.ft-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.94 0 0 0 0 0.86 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.ft-in {
+  padding-top: clamp(3.5rem, 6.5vw, 5.75rem);
+}
+.ft-motto {
+  max-width: 22ch;
+  margin-top: 1.5rem;
+  font: 500 clamp(1.4rem, 2.05vw, 1.85rem) / 1.25 var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.ft-place {
+  margin-top: 0.7rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: rgb(243 233 221 / 0.72);
+}
+.ft-h {
+  margin-bottom: 0.7rem;
+  font: 500 0.8125rem / 1.3 var(--font-sans);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--gold-light);
+}
+.ft-list {
+  gap: 0;
+}
+.ft-link,
+.ft-link.ft-totop {
+  min-height: 40px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: rgb(246 240 230 / 0.86);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 0.3s ease-out, text-decoration-color 0.3s ease-out;
+}
+.ft-link::after {
+  display: none;
+}
+.ft-link:is(:hover, :focus-visible) {
+  color: var(--ivory);
+  text-decoration-color: var(--gold-light);
+}
+.ft-col {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.ft-addr {
+  color: rgb(246 240 230 / 0.86);
+}
+.ft-hours {
+  max-width: 21rem;
+  margin: 0.9rem 0 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.ft-hours div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 0.42rem;
+  border-top: 1px solid rgb(246 240 230 / 0.14);
+}
+.ft-hours div:last-child {
+  border-bottom: 1px solid rgb(246 240 230 / 0.14);
+}
+.ft-hours dt {
+  color: rgb(243 233 221 / 0.72);
+}
+.ft-hours dd {
+  font-variant-numeric: tabular-nums;
+  color: rgb(246 240 230 / 0.86);
+}
+.ft-status {
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+}
+.ft-small,
+.ft-totop {
+  font-size: 0.8125rem;
+}
+.ft-in--bottom .ft-bottom {
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(246 240 230 / 0.14);
+}
+.ft-in.ft-in--bottom {
+  padding-top: 1.6rem;
+}
+@media (max-width: 767px) {
+  .ft-link {
+    min-height: 44px;
+  }
+}
+
+/* ── round 12: the Society join block in the footer's middle ── */
+.ft-top {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+.ft-place {
+  margin-top: 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.ft-addr {
+  display: grid;
+  font-style: normal;
+}
+.ft-addr span {
+  white-space: nowrap;
+}
+
+/* ───────────── round 13: past 120px the header becomes a slim floating glass bar ───────────── */
+.nav::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(calc(1360px + var(--pad) * 2), calc(100% - 24px));
+  height: 56px;
+  border: 1px solid rgb(246 240 230 / 0.12);
+  border-radius: 999px;
+  background: var(--burgundy);
+  box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  pointer-events: none;
+}
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .nav::before {
+    background: rgb(91 18 32 / 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+.nav[data-glass] {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--ivory);
+}
+.nav[data-glass]::before {
+  opacity: 1;
+  transform: none;
+}
+.nav .nav-inner {
+  position: relative;
+  transition: transform 0.3s var(--ease);
+}
+/* the content sits inside the glass: the row moves down to its middle, a little inset */
+.nav[data-glass] .nav-inner {
+  transform: translate3d(0, calc(40px - var(--nav-h) / 2), 0);
+  padding-inline: calc(var(--pad) + 18px);
+}
+.nav .nav-logo {
+  transform-origin: left center;
+  transition: transform 0.3s var(--ease);
+}
+.nav[data-glass] .nav-logo {
+  transform: scale(0.82);
+}
+.nav[data-glass] :is(.nav-logo, .nav-link, .nav-lang, .lang-btn, .cart-btn, .account, .account-signin, .nav-menu-btn) {
+  color: var(--ivory);
+}
+.nav[data-glass] .nav-links {
+  --beam: 255 226 184;
+}
+.nav[data-glass] .nav-pv {
+  top: calc(100% + 4px);
+}
+.nav-book {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy-deep);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  pointer-events: none;
+}
+.nav[data-glass] .nav-book {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.nav-book:hover {
+  background: var(--gold-light);
+}
+.nav-book:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+}
+@media (max-width: 899px) {
+  .nav-book {
+    display: none;
+  }
+  .nav[data-glass] .nav-inner {
+    padding-inline: calc(var(--pad) + 10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav::before,
+  .nav .nav-inner,
+  .nav .nav-logo,
+  .nav-book {
+    transition: none;
+  }
+}
+.nav-menu-btn .nav-burger {
+  display: block;
+}
+@media (max-width: 899px) {
+  .nav-menu-btn {
+    display: grid !important;
+    place-items: center;
+    width: 44px;
+    padding: 0;
+  }
+}
+@media (max-width: 1023px) {
+  .ft-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── round 14: the footer clean, on a 12-column grid; brass hairlines at the top and above the band ── */
+.ft-top {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(20px, 2.5vw, 40px);
+  align-items: start;
+}
+.ft-brand {
+  grid-column: span 5;
+}
+.ft-cols {
+  grid-column: span 7;
+  grid-template-columns: 3fr 4fr;
+  column-gap: clamp(20px, 2.5vw, 40px);
+}
+.ft-band {
+  border-top: 1px solid var(--gold);
+}
+@media (max-width: 1023px) {
+  .ft-brand,
+  .ft-cols {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  .ft-cols {
+    grid-template-columns: 1fr 1fr;
   }
 }

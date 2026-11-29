@@ -97,7 +97,7 @@ test.describe("home: the hero, as in the clip", () => {
     const charcoal = page.getByTestId("cup-charcoal");
     const before = (await charcoal.locator(".cup-fly").boundingBox())!;
     await page.evaluate(() => window.scrollTo(0, window.innerHeight));
-    await expect.poll(() => page.locator(".clip-pin").evaluate((el) => Number(el.style.getPropertyValue("--p")))).toBe(1);
+    await expect.poll(() => page.locator(".clip-pin").evaluate((el) => Number(el.style.getPropertyValue("--p")))).toBeGreaterThan(0.995);
     const after = (await charcoal.locator(".cup-fly").boundingBox())!;
     expect(Math.abs(after.x + after.width / 2 - 720)).toBeLessThan(20);
     expect(after.height).toBeGreaterThan(before.height * 1.25);

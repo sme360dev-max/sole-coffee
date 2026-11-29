@@ -12,17 +12,15 @@
   "offer": { "value": ["Coffee", "Brunch", "Deli", "Cocktails"], "source": "Instagram bio" },
   "suburb": { "value": "St Clair, Adelaide SA", "source": "Instagram bio" },
 
-  "address": { "value": "Shop 0, St Clair, SA 5011", "demo": true, "note": "Real street address not published yet. Show as 'St Clair, Adelaide' + demo line." },
-  "maps_query": { "value": "St Clair SA 5011", "demo": true },
-  "location": { "value": null, "demo": true, "note": "Set { \"lat\": …, \"lng\": … } once the street address is confirmed: the Visit map then shows the ŚOLE pin there instead of the circle around St Clair." },
+  "address": { "value": "St Clair Village, 408 Cheltenham Parade, St Clair SA 5011", "source": "client, round 11" },
+  "maps_query": { "value": "St Clair Village, 408 Cheltenham Parade, St Clair SA 5011", "source": "client, round 11" },
+  "location": { "value": { "lat": -34.8693, "lng": 138.5294 }, "source": "OpenStreetMap: Cheltenham Parade at St Clair Village (approximate; check the pin against the shopfront)" },
   "phone": { "value": "08 0000 0000", "demo": true, "note": "Do not show a tel: link while demo." },
   "email": { "value": "hello@sole.example", "demo": true },
   "hours": {
-    "demo": true,
-    "source": "Grand-opening poster said 7am–5pm (one day only). Use as placeholder.",
+    "source": "client, round 11: Mon–Sun 7:00am–5:00pm",
     "value": [
-      { "days": "Monday – Friday", "open": "7:00am", "close": "5:00pm" },
-      { "days": "Saturday – Sunday", "open": "7:00am", "close": "5:00pm" }
+      { "days": "Monday – Sunday", "open": "7:00am", "close": "5:00pm" }
     ]
   },
   "instagram": { "value": "https://www.instagram.com/sole.coffee.house.bar/", "handle": "@sole.coffee.house.bar", "source": "real" },

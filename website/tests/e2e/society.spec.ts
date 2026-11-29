@@ -172,7 +172,7 @@ test.describe("/society: The ŚOLE Society", () => {
     await expect(page.getByTestId("pass")).toContainText("Noir");
   });
 
-  test("how it works and the questions; the programme is flagged as a proposal", async ({ page }) => {
+  test("how it works (no questions section); the programme is flagged as a proposal", async ({ page }) => {
     // three steps, outlined 01 / 02 / 03, a line each; eight stamp circles, the eighth a free cup
     await expect(page.getByTestId("society-steps").locator(".sh-n")).toHaveText(["01", "02", "03"]);
     await expect(page.getByTestId("society-steps").locator(".sh-line")).toHaveText(["Order anything at the counter or online.", "Every order earns a wax stamp.", "Your 8th drink is free."]);
@@ -180,16 +180,9 @@ test.describe("/society: The ŚOLE Society", () => {
     await expect(page.getByTestId("society-stamps").locator("li[data-free]")).toHaveCount(1);
     await page.getByTestId("society-how").scrollIntoViewIfNeeded();
     await expect(page.getByTestId("society-how")).toHaveAttribute("data-in", "true");
-    // the questions: one open at a time, + into ×, a brass bar on the open one
-    await expect(page.getByTestId("faq-item")).toHaveCount(5);
-    const item = page.getByTestId("faq-item");
-    await item.nth(1).locator("button").click();
-    await expect(item.nth(1)).toHaveAttribute("data-open", "true");
-    await expect(item.nth(1)).toContainText("8 stamps, a coffee on us.");
-    await item.nth(2).locator("button").click();
-    await expect(item.nth(1)).not.toHaveAttribute("data-open");
-    await expect(item.nth(2).locator("button")).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator(".sq-side")).toHaveCSS("position", "sticky");
+    // the Questions section is gone; the programme note sits under How it works
+    await expect(page.getByTestId("faq-item")).toHaveCount(0);
+    await expect(page.getByText("Still curious?")).toHaveCount(0);
     await expect(page.locator(".soc-terms")).toContainText("Terms to be confirmed with ŚOLE");
   });
 

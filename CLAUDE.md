@@ -13,7 +13,7 @@
 - Copy comes from the build briefs (SOLE-V2-*.md) and `src/data/*.json` (read through `src/lib/content.ts`, zod-checked). Never invent headlines, slogans, facts, years, reviews, awards, staff names or opening dates. No hard-coded content in components beyond small interface words.
 - Demo values carry `demo: true`. `npm run check:content` lists them and exits 1 while any remain (the pre-launch gate).
 - Images: AVIF at every width plus one full-size WebP per image as the fallback (`scripts/prune-webp.mjs`, run by `npm run images`).
-- Commit locally in logical commits. No `git push`.
+- Commit locally in logical commits. Push only to `https://github.com/sme360dev-max/sole-coffee` main (fast-forward, never force); never to any other repo.
 - Gate before every commit of code: `make gate` (backend tests, then `npm run gate` in `website/`: typecheck, lint, unit, demo build, e2e).
 
 ## Brand

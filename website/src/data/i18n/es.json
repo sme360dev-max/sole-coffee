@@ -9,9 +9,7 @@
     "+1 stamp": "+1 sello",
     "+5": "+5",
     "8 stamps = 1 free": "8 sellos = 1 gratis",
-    "8 stamps, a coffee on us.": "8 sellos, un café invita la casa.",
     "8 stamps = 1 free · + a free size upgrade": "8 sellos = 1 gratis · + tamaño más grande gratis",
-    "A full card stays full until it is redeemed: extra visits don't spill over onto the next one.": "Una tarjeta llena sigue llena hasta que la canjeas: las visitas de más no pasan a la siguiente.",
     "A little European charm": "Un poco de encanto europeo",
     "A little European charm,": "Un poco de encanto europeo,",
     "A little European charm.": "Un poco de encanto europeo.",
@@ -85,7 +83,6 @@
     "COFFEE HOUSE & BAR": "COFFEE HOUSE & BAR",
     "COFFEE HOUSE & BAR · ST CLAIR ·": "COFFEE HOUSE & BAR · ST CLAIR ·",
     "Caesar Salad": "Ensalada César",
-    "Can I collect more than eight stamps?": "¿Puedo juntar más de ocho sellos?",
     "Cannoli and almond biscotti.": "Cannoli y biscotti de almendra.",
     "Catering": "Catering",
     "Catering enquiry": "Consulta de catering",
@@ -193,7 +190,6 @@
     "Hot Chocolate": "Chocolate caliente",
     "Hours": "Horario",
     "House focaccia, mortadella, stracciatella, pistachio.": "Focaccia de la casa, mortadela, stracciatella, pistacho.",
-    "How do I earn a stamp?": "¿Cómo consigo un sello?",
     "How it works": "Cómo funciona",
     "How many guests?": "¿Cuántos invitados?",
     "How many?": "¿Cuántos?",
@@ -204,7 +200,6 @@
     "In St Clair, Adelaide SA.": "En St Clair, Adelaide SA.",
     "Inside: the white fluted counter, under the lit arches.": "Dentro: la barra blanca acanalada, bajo los arcos iluminados.",
     "Inspired by the charm of European cafés, the warmth of Mediterranean hospitality, and the love of bringing people together, ŚOLE was created to be more than just a place to eat.": "Inspirado en el encanto de los cafés europeos, la calidez de la hospitalidad mediterránea y el gusto por reunir a la gente, ŚOLE nació para ser mucho más que un lugar para comer.",
-    "Is the Society live?": "¿La Society ya funciona?",
     "Italian sparkling.": "Espumoso italiano.",
     "Join the list": "Apúntate",
     "Join the opening list": "Apúntate a la lista de apertura",
@@ -270,7 +265,6 @@
     "Noir": "Noir",
     "Noir card": "Tarjeta Noir",
     "Not on the menu.": "No está en la carta.",
-    "Not yet. This is a working demo: stamps are saved in this browser only, and the programme is a proposal with terms to be confirmed with ŚOLE.": "Todavía no. Es una demo funcional: los sellos se guardan solo en este navegador y el programa es una propuesta con condiciones por confirmar con ŚOLE.",
     "Notes": "Notas",
     "Nothing here yet": "Aún no hay nada",
     "Nothing yet.": "Nada por ahora.",
@@ -283,7 +277,6 @@
     "One more": "Uno más",
     "One stamp for every visit": "Un sello por cada visita",
     "One stamp for every visit. Eight stamps, a coffee on us.": "Un sello por cada visita. Ocho sellos, un café invita la casa.",
-    "One visit, one stamp. Any order counts.": "Una visita, un sello. Cualquier pedido cuenta.",
     "Open now": "Abierto ahora",
     "Open the menu bar": "Abrir la barra de menú",
     "Order": "Pide",
@@ -317,11 +310,9 @@
     "Profile": "Perfil",
     "Proposed programme. Terms to be confirmed with ŚOLE. Placing a demo order from the": "Programa propuesto. Condiciones por confirmar con ŚOLE. Hacer un pedido demo desde la",
     "Quantity": "Cantidad",
-    "Questions": "Preguntas",
     "Quote requested": "Presupuesto solicitado",
     "Recommended": "Recomendado",
     "Redeem": "Canjear",
-    "Redeeming the coffee resets the card to zero, and a fresh card is ready straight away.": "Al canjear el café la tarjeta vuelve a cero y tienes una nueva al instante.",
     "Remove": "Quitar",
     "Request a quote": "Pedir presupuesto",
     "Request received": "Solicitud recibida",
@@ -419,8 +410,6 @@
     "Welcome back.": "Qué bueno verte de nuevo.",
     "Welcome to Gold.": "Bienvenido/a a Oro.",
     "Welcome to Noir.": "Bienvenido/a a Noir.",
-    "What do eight stamps get me?": "¿Qué consigo con ocho sellos?",
-    "What happens when I redeem?": "¿Qué pasa cuando canjeo?",
     "What would you like to book?": "¿Qué te gustaría reservar?",
     "What's our secret?": "¿Cuál es nuestro secreto?",
     "What's the occasion?": "¿Cuál es la ocasión?",
@@ -459,7 +448,6 @@
     "Book a table · ŚOLE Coffee House & Bar": "Reservar mesa · ŚOLE Coffee House & Bar",
     "Secret": "Secreto",
     "Sauce": "Salsa",
-    "Still curious? Ask us at the counter.": "¿Te queda alguna duda? Pregúntanos en la barra.",
     "Order anything at the counter or online.": "Pide lo que quieras en la barra o en línea.",
     "Every order earns a wax stamp.": "Cada pedido suma un sello de lacre.",
     "Your 8th drink is free.": "Tu 8.ª bebida es gratis.",
@@ -472,9 +460,122 @@
     "to": "a los",
     "Find us in": "Encuéntranos en",
     "ŚOLE Coffee House & Bar: home": "ŚOLE Coffee House & Bar: inicio",
-    "nav.menuButton": "Menú"
+    "nav.menuButton": "Menú",
+    "St Clair Village, 408 Cheltenham Parade, St Clair SA 5011": "St Clair Village, 408 Cheltenham Parade, St Clair SA 5011",
+    "Monday – Sunday": "Lunes – domingo",
+    "Inside St Clair Village, 408 Cheltenham Parade.": "Dentro de St Clair Village, 408 Cheltenham Parade.",
+    "Look for the burgundy ŚOLE sign under the timber awning.": "Busca el letrero burdeos de ŚOLE bajo el toldo de madera.",
+    "Parking right outside in the village car park.": "Estacionamiento justo enfrente, en el aparcamiento del village.",
+    "St Clair": "St Clair",
+    "A table for": "Una mesa para",
+    "on": "el",
+    "at": "a las",
+    "for": "para",
+    "a day": "un día",
+    "a time": "una hora",
+    "under the name": "a nombre de",
+    ", with the": ", con el paquete",
+    "package.": ".",
+    "Platters for": "Bandejas para",
+    ", on": ", el",
+    "platters": "bandejas",
+    "people.": "personas.",
+    "more": "más",
+    "A": "Un/a",
+    "Reserve this table": "Reservar esta mesa",
+    "High chair, outdoor table, allergies…": "Trona, mesa fuera, alergias…",
+    "Vegetarian, gluten free, a rough budget…": "Vegetariano, sin gluten, un presupuesto aproximado…",
+    "Bigger group or a celebration?": "¿Grupo grande o una celebración?",
+    "A function gets you the long table and a set menu.": "Con un evento tienes la mesa larga y un menú cerrado.",
+    "Make it a function": "Convertirlo en evento",
+    "Let’s make it a function.": "Mejor hagamos un evento.",
+    "Dismiss the suggestion": "Cerrar la sugerencia",
+    "Hosting at home instead?": "¿Lo celebras en casa?",
+    "Let us cater it": "Deja que lo preparemos nosotros",
+    "Choose a day": "Elige un día",
+    "Choose a time": "Elige una hora",
+    "One guest more": "Un invitado más",
+    "One guest fewer": "Un invitado menos",
+    "Talk to us:": "Habla con nosotros:",
+    "Eventos y catering": "Eventos y catering",
+    "8 stamps, a coffee on us": "8 sellos, un café invita la casa",
+    "St Clair Village · South Australia": "St Clair Village · Australia Meridional",
+    "Right now": "Ahora mismo",
+    "St Clair Village, Cheltenham Parade": "St Clair Village, Cheltenham Parade",
+    "On the map": "En el mapa",
+    "How to find": "Cómo",
+    "us.": "llegar.",
+    "Get in": "Escríbenos",
+    "touch.": "o síguenos.",
+    "Open directions in Google Maps": "Abrir la ruta en Google Maps",
+    "The ŚOLE shopfront at St Clair Village, painted": "La fachada de ŚOLE en St Clair Village, pintada",
+    "Sort ·": "Ordenar ·",
+    "Price ↑": "Precio ↑",
+    "Price ↓": "Precio ↓",
+    "A–Z": "A–Z",
+    "St Clair Village · SA": "St Clair Village · SA",
+    "St Clair Village": "St Clair Village",
+    "408 Cheltenham Parade": "408 Cheltenham Parade",
+    "St Clair SA 5011": "St Clair SA 5011",
+    "The Menu": "La carta"
   },
   "patterns": [
+    [
+      "One fewer (.+) platter",
+      "Una bandeja menos: $1"
+    ],
+    [
+      "One more (.+) platter",
+      "Una bandeja más: $1"
+    ],
+    [
+      "A table for (\\d+)(.*)",
+      "Una mesa para $1$2"
+    ],
+    [
+      "A party of (\\d+) around a long table",
+      "Un grupo de $1 alrededor de una mesa larga"
+    ],
+    [
+      "We cook, you host: platters for (\\d+) people, from our kitchen to your place",
+      "Nosotros cocinamos, tú recibes: bandejas para $1 personas, de nuestra cocina a tu casa"
+    ],
+    [
+      "(\\d+) guests",
+      "$1 invitados"
+    ],
+    [
+      "(\\d+) people",
+      "$1 personas"
+    ],
+    [
+      "Fewer than (\\d+)\\?",
+      "¿Menos de $1?"
+    ],
+    [
+      "Over (\\d+)\\?",
+      "¿Más de $1?"
+    ],
+    [
+      "(Functions|Catering) start at (\\d+) (guests|people)\\.",
+      "$1: desde $2 $3."
+    ],
+    [
+      "from \\$(.+) pp",
+      "desde $$1 por persona"
+    ],
+    [
+      "How to find us\\. · Get in touch\\.",
+      "Cómo llegar · Escríbenos"
+    ],
+    [
+      "Demo only: (.*)",
+      "Solo demo: $1"
+    ],
+    [
+      "Open now · St Clair",
+      "Abierto ahora · St Clair"
+    ],
     [
       "Add (.+) to your order",
       "Añadir $1 a tu pedido"

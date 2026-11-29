@@ -44,18 +44,20 @@ describe("the content layer", () => {
     expect(site.about.close).toBe("Find us in St Clair.");
     expect(site.about.quote).toBe("The best moments happen around a table.");
     expect(business.story.paragraphs).toHaveLength(4);
-    expect(site.visit.title).toBe("St Clair, Adelaide");
+    expect(site.visit.title).toBe("St Clair");
     expect(findUs.value).toHaveLength(3);
-    expect(findUs.demo).toBe(true);
+    expect(findUs.demo).toBeFalsy();
     expect(site.footer.family).toBe("Our family of cafés: Lumi Lane · Lightsview — Le Bon · Dernancourt");
     expect(site.footer.demoNote).toBe("Demo website — menu, prices, hours and contact details are placeholders.");
   });
 
   it("flags every placeholder, and knows the site still has demo content", () => {
-    expect(business.address.demo).toBe(true);
+    // the address and hours are real now (the client, round 11): St Clair Village, 408 Cheltenham Parade
+    expect(business.address.demo).toBeFalsy();
+    expect(business.address.value).toBe("St Clair Village, 408 Cheltenham Parade, St Clair SA 5011");
     expect(business.phone.demo).toBe(true);
     expect(business.email.demo).toBe(true);
-    expect(business.hours.demo).toBe(true);
+    expect(business.hours.demo).toBeFalsy();
     expect(business.orderUrl).toBeNull();
     expect(menuItems.every((item) => item.demo)).toBe(true);
     expect(hasDemoContent).toBe(true);

@@ -1,80 +1,957 @@
-/* ───────────────────────── /book: one question at a time, and one object under the light ───────────────────────── */
-
+/* ───────────────────────── /book: Le Bon's booking, in ŚOLE's colours ───────────────────────── */
 .bkpage {
-  --cone-a: 13deg;
-  --cone-h: 90svh;
-  --cone-o: 0.55;
-  margin-top: calc(-1 * var(--nav-h));
-  padding: calc(var(--nav-h) + clamp(1.6rem, 4vw, 3rem)) 0 clamp(4rem, 8vw, 6rem);
-}
-.bkpage > .spot-pool,
-.bkpage > .spot-cone {
-  display: none;
-}
-.bk {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: start;
-  gap: clamp(2rem, 5vw, 5rem);
+  --color-accent: var(--burgundy);
+  --color-ink: var(--ink);
+  --color-sky: var(--gold);
+  --color-sky-soft: #f3e8dc;
+  --color-sky-tint: #ecdccd;
+  --color-accent-line: rgb(91 18 32 / 0.35);
+  --hair: rgb(91 18 32 / 0.14);
+  --ease-kumo: var(--ease-out);
+  --rhythm: clamp(3.5rem, 7vw, 6.25rem);
+  background: #f6efe6;
+  color: var(--ink);
 }
 
-/* ── the tabs: At ŚOLE (Table · Function), At your place (Catering) ── */
-.bk-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2.4rem;
-  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
-}
-.bk-group {
-  display: grid;
-  gap: 0.35rem;
-}
-.bk-group-label {
-  font-size: 0.62rem;
+/* page type (after Le Bon's pages.css), in ŚOLE's faces */
+.pg-eyebrow {
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgb(246 240 230 / 0.55);
+  color: var(--gold-deep);
 }
-.bk-group-tabs {
-  display: flex;
-  gap: 0.4rem;
+.pg-h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--burgundy);
+  text-wrap: balance;
 }
-.bk-tabs [role="tab"] {
-  min-height: 46px;
-  padding: 0 1.2rem;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.25);
-  font-family: var(--font-cond);
-  font-weight: 500;
+.pg-line {
+  max-width: 52ch;
   font-size: 1.05rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgb(246 240 230 / 0.82);
-  transition:
-    background-color 0.2s,
-    color 0.2s,
-    box-shadow 0.2s;
+  line-height: 1.6;
+  color: rgb(30 26 24 / 0.8);
+  text-wrap: pretty;
 }
-.bk-tabs [role="tab"]:hover {
-  box-shadow: inset 0 0 0 1px var(--sand);
+.pg-quiet {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgb(30 26 24 / 0.62);
 }
-.bk-tabs [role="tab"][aria-selected="true"] {
-  background: var(--ivory);
-  color: var(--burgundy-deep);
-  box-shadow: none;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
-.bk-panel[data-enter] {
-  animation: bk-in 0.4s var(--ease-out) backwards;
+.underline {
+  text-decoration: underline;
 }
-@keyframes bk-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
+.underline-offset-4 {
+  text-underline-offset: 4px;
+}
+/* ───────────────────────── /book: "Set your table" ─────────────────────────
+   A sentence with editable tokens on the left, a live top-down table on the
+   right (above the form on small screens). */
+
+.bk {
+  padding-block: clamp(2rem, 5vw, 4rem) var(--rhythm);
+}
+.bk-grid {
+  display: grid;
+  grid-template-areas: "head" "scene" "form";
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+}
+.bk-head {
+  grid-area: head;
+}
+.bk-head .pg-h1 {
+  margin-block: 0.9rem 1rem;
+}
+.bk-scene {
+  grid-area: scene;
+  width: min(100%, 440px);
+  margin-inline: auto;
+}
+.bk-form {
+  grid-area: form;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .bk-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-areas: "head scene" "form scene";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+  .bk-scene {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+    width: min(100%, 600px);
+    margin: 0 0 0 auto;
   }
 }
 
-/* ── the head ── */
+/* the sentence */
+.bk-sentence {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "opsz" 144, "WONK" 0;
+  font-weight: 450;
+  font-size: clamp(1.7rem, 3.3vw, 2.7rem);
+  line-height: 1.55;
+  letter-spacing: -0.03em;
+}
+.bk-sentence--done {
+  line-height: 1.3;
+}
+.bk-sentence--done b {
+  font-weight: 500;
+  color: var(--color-accent);
+}
+.bk-token {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  vertical-align: baseline;
+  border-bottom: 2px solid var(--color-accent-line);
+  color: var(--color-accent);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.bk-token-btn {
+  padding-inline: 0.12em;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bk-token-btn:hover,
+.bk-token-btn[aria-expanded="true"] {
+  background: rgb(91 18 32 / 0.08);
+  border-color: var(--color-accent);
+}
+.bk-token-btn[data-empty] {
+  color: rgb(30 26 24 / 0.42);
+}
+.bk-token[data-invalid],
+.bk-token:has([aria-invalid="true"]) {
+  border-color: #b4534a;
+  background: rgb(180 83 74 / 0.08);
+}
+.bk-stepper {
+  gap: 0;
+  white-space: nowrap;
+}
+.bk-stepper button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-ink);
+  transition: background-color 0.2s;
+}
+.bk-stepper button:hover:not(:disabled) {
+  background: rgb(91 18 32 / 0.14);
+}
+.bk-stepper button:disabled {
+  opacity: 0.3;
+}
+.bk-token-value {
+  min-width: 3.9em;
+  text-align: center;
+}
+/* the name grows with what is typed: the input and a hidden copy share one grid cell */
+.bk-name {
+  display: inline-grid;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+.bk-name::after,
+.bk-name input {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding-inline: 0.12em;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.bk-name::after {
+  content: attr(data-value);
+  visibility: hidden;
+  white-space: pre;
+  overflow: hidden;
+}
+.bk-name input {
+  width: 100%;
+  background: transparent;
+  color: var(--color-accent);
+}
+.bk-name input::placeholder {
+  color: rgb(30 26 24 / 0.42);
+}
+.bk-token :focus-visible,
+.bk-token-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* errors */
+.bk-errors:not(:empty) {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.9rem;
+}
+.bk-error {
+  font-size: 0.88rem;
+  font-weight: 550;
+  color: #a3423a;
+}
+
+/* the picker tray */
+.bk-tray-scrim {
+  display: none;
+}
+.bk-tray-panel {
+  margin-top: 1.1rem;
+  padding: 1rem 1.1rem 1.15rem;
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  background: #fff;
+  animation: bk-tray-in 0.32s var(--ease-out) both;
+}
+.bk-tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.bk-tray-title {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.bk-tray-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -10px -8px 0;
+  border-radius: 50%;
+  color: rgb(30 26 24 / 0.6);
+}
+.bk-tray-close:hover {
+  color: var(--color-ink);
+}
+.bk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.bk-chip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(30 26 24 / 0.16);
+  font-size: 0.92rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.bk-chip:hover:not(:disabled) {
+  background: var(--color-sky-soft);
+}
+.bk-chip[aria-pressed="true"] {
+  background: var(--color-ink);
+  box-shadow: none;
+  color: #fff;
+}
+.bk-chip:disabled {
+  box-shadow: inset 0 0 0 1px rgb(30 26 24 / 0.08);
+  color: rgb(30 26 24 / 0.3);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.bk-slot-group + .bk-slot-group {
+  margin-top: 0.9rem;
+}
+.bk-slot-label {
+  margin-bottom: 0.45rem;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(30 26 24 / 0.6);
+}
+@keyframes bk-tray-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+/* phones: the pickers open as bottom sheets */
+@media (max-width: 767px) {
+  .bk-tray {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+  }
+  .bk-tray-scrim {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: rgb(30 26 24 / 0.42);
+  }
+  .bk-tray-panel {
+    position: absolute;
+    inset: auto 0 0;
+    max-height: 80svh;
+    margin: 0;
+    padding: 1.1rem 1.25rem max(1.4rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    animation-name: bk-sheet-in;
+  }
+}
+@keyframes bk-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* the smaller fields */
+.bk-fields {
+  display: grid;
+  gap: 1.1rem 1.75rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+@media (min-width: 560px) {
+  .bk-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bk-field--wide {
+    grid-column: 1 / -1;
+  }
+}
+.bk-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgb(30 26 24 / 0.75);
+}
+.bk-field label span {
+  font-weight: 450;
+  color: rgb(30 26 24 / 0.55);
+}
+.bk-field input {
+  width: 100%;
+  height: 44px;
+  border-bottom: 1.5px solid rgb(30 26 24 / 0.25);
+  background: transparent;
+  font-size: 1rem;
+  color: var(--color-ink);
+  transition: border-color 0.2s;
+}
+.bk-field input::placeholder {
+  color: rgb(30 26 24 / 0.4);
+}
+.bk-field input:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 1.5px 0 var(--color-accent);
+}
+.bk-field input[aria-invalid="true"] {
+  border-color: #b4534a;
+}
+.bk-field .bk-error {
+  margin-top: 0.35rem;
+}
+.bk-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+.bk-submit-btn {
+  min-height: 52px;
+  padding-inline: 1.6rem;
+  font-size: 1rem;
+}
+.bk-received {
+  margin-top: 1.1rem;
+  font-size: 1.05rem;
+  color: rgb(30 26 24 / 0.82);
+}
+.bk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+.bk-demo {
+  max-width: 56ch;
+  margin-top: 1.4rem;
+}
+
+
+/* changing tab: the new form and its scene fade and slide in */
+.bk-swap {
+  animation: bk-swap 0.55s var(--ease-kumo) both;
+}
+.bk-swap .bk-scene {
+  animation: bk-swap-scene 0.7s var(--ease-kumo) both;
+}
+@keyframes bk-swap {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bk-swap-scene {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-swap,
+  .bk-swap .bk-scene {
+    animation: none;
+  }
+}
+
+/* phones: the sentence breaks at fixed points (A table for [guests] / on [day] at [time], / under the name
+   [name].), so it wraps the same in the fallback font and the web font (no shift when the font arrives) */
+.bk-br {
+  display: none;
+}
+@media (max-width: 639px) {
+  .bk-br {
+    display: inline;
+  }
+}
+/* ───────────────────────── /book: Table · Function · Catering ───────────────────────── */
+
+/* the tabs in two groups, each with a small plain label over it: At Le Bon (Table · Function) and
+   At your place (Catering) */
+.bk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 1rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+.bk-tabgroup {
+  display: grid;
+  gap: 0.35rem;
+}
+.bk-tabgroup-label {
+  padding-left: 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(30 26 24 / 0.55);
+}
+.bk-tabgroup-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--color-sky-soft);
+}
+.bk-tabs button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgb(30 26 24 / 0.7);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.bk-tabs button[aria-selected="true"] {
+  background: var(--color-ink);
+  color: #fff;
+}
+.bk-head--standalone {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.bk-head--standalone .pg-h1 {
+  margin-block: 0.9rem 1rem;
+}
+.bk-token-value--wide {
+  min-width: 5.4em;
+}
+/* an inline select that reads as a token */
+.bk-select select {
+  field-sizing: content;
+  appearance: none;
+  padding: 0 0.9em 0 0.12em;
+  border: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%232f6e99' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.1em center / 0.4em;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+.bk-select select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.fx-package,
+.fx-platters {
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--hair);
+}
+.fx-package-name {
+  display: block;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "opsz" 72, "WONK" 0;
+  font-weight: 550;
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+}
+.fx-price {
+  margin-left: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.fx-package-line {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  color: rgb(30 26 24 / 0.75);
+}
+.fx-courses {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  color: rgb(30 26 24 / 0.75);
+}
+.fx-courses b {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.fx-platter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--hair);
+}
+.fx-platter .qty button {
+  width: 44px;
+  height: 44px;
+}
+.fx-platter .qty button:disabled {
+  opacity: 0.35;
+}
+.fx-platters-note {
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+  color: rgb(30 26 24 / 0.75);
+}
+
+/* /menu: "Hosting something? Functions & catering →" */
+.mhost {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.mhost-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  border-radius: 14px;
+  background: var(--color-sky-soft);
+  transition: background-color 0.2s;
+}
+.mhost-link:hover {
+  background: var(--color-sky);
+}
+.mhost-q {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "opsz" 144, "WONK" 0;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  letter-spacing: -0.03em;
+}
+.mhost-a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-line);
+  text-underline-offset: 6px;
+}
+
+/* suggestions under the party size: a clear card, one primary action; quiet lines for the gentler ones */
+.bk-suggest {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 1rem 2.75rem 1rem 1.1rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(30 26 24 / 0.1);
+}
+.bk-suggest p {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.bk-suggest b {
+  font-weight: 650;
+}
+.bk-suggest .pill {
+  justify-self: start;
+}
+.bk-suggest-close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: rgb(30 26 24 / 0.6);
+}
+.bk-suggest-close:hover {
+  background: var(--color-sky-tint);
+}
+.bk-quiet-line {
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+  color: rgb(30 26 24 / 0.7);
+}
+.bk-quiet-line button,
+.bk-quiet-line a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-weight: 650;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* ───────────────────────── /book: the painted scenes ─────────────────────────
+   One painting per tab (components/BookScene.tsx), stacked from aligned layers on an aspect-locked stage.
+   Always gently alive: every loop is CSS, transform and opacity only, seamless. Reduced motion: still. */
+
+@media (min-width: 1024px) {
+  .bk-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+  }
+  .bk-scene {
+    top: 24px;
+    width: 100%;
+    max-width: 780px;
+  }
+}
+.bk-scene {
+  width: 100%;
+}
+.bk {
+  overflow-x: clip;
+}
+
+/* the frame: the painting's own ratio, rounded, a hairline */
+.pscene {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 2048 / 1365;
+  overflow: hidden;
+  border: 1px solid rgb(30 26 24 / 0.12);
+  border-radius: 22px;
+  background: #efe6d6;
+  isolation: isolate;
+}
+/* the stage: a touch larger than the frame, so its slow drift never shows an edge */
+.pscene-stage {
+  position: absolute;
+  inset: -1.6%;
+  animation: ps-drift 14s ease-in-out infinite;
+}
+@keyframes ps-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(6px, -3px);
+  }
+  50% {
+    transform: translate(0, -6px);
+  }
+  75% {
+    transform: translate(-6px, -2px);
+  }
+}
+.pscene-layer {
+  position: absolute;
+}
+.pscene-layer picture,
+.pscene-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pscene-base {
+  inset: 0;
+}
+/* a layer that comes and goes: in, it fades and rises 8px (400ms); out, it fades */
+.pscene-layer:not(.pscene-base) {
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 0.4s ease-out,
+    translate 0.4s ease-out;
+}
+.pscene-layer[data-on] {
+  opacity: 1;
+  translate: 0 0;
+}
+/* the pendants sway from their cords */
+.pscene-sway img {
+  transform-origin: 50% 0;
+  animation: ps-sway 6.4s ease-in-out infinite;
+}
+.pscene-sway--b img {
+  animation-duration: 7s;
+  animation-delay: -2.2s;
+}
+@keyframes ps-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+/* the steam drifts up and fades, over and over */
+.pscene-steam[data-on] img {
+  animation: ps-steam 4s ease-in-out infinite;
+}
+@keyframes ps-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(6%);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14%);
+  }
+}
+/* each guest or group breathes, a little out of step with the others */
+.pscene-breathe img {
+  transform-origin: 50% 100%;
+  animation: ps-breathe var(--breath, 6s) ease-in-out var(--phase, 0s) infinite;
+}
+@keyframes ps-breathe {
+  0%,
+  100% {
+    transform: translateY(1px) scale(1);
+  }
+  50% {
+    transform: translateY(-1px) scale(1.003);
+  }
+}
+/* a soft cream light that comes and goes */
+.pscene-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* on the room only: the guests are never tinted */
+  background: #fff3d6;
+  opacity: 0;
+  pointer-events: none;
+  animation: ps-light 9s ease-in-out infinite;
+}
+@keyframes ps-light {
+  50% {
+    opacity: 0.06;
+  }
+}
+
+/* on submit: the table's guests lift together; the cake or the glass pulses once; the van drives off,
+   or the hand-over completes */
+.pscene[data-done] .pscene-guest[data-on] {
+  animation: ps-lift 0.5s ease-out both;
+}
+@keyframes ps-lift {
+  to {
+    translate: 0 -2px;
+  }
+}
+.pscene[data-kind="function"] .pscene-guest[data-on] {
+  animation: none;
+}
+.pscene[data-done] .pscene-moment[data-on] img {
+  transform-origin: 50% 100%;
+  animation: ps-pulse 0.7s ease-in-out 0.1s 1 both;
+}
+@keyframes ps-pulse {
+  50% {
+    transform: scale(1.05);
+  }
+}
+.pscene[data-done] .pscene-van[data-on] {
+  animation: ps-drive 1.6s cubic-bezier(0.5, 0, 0.75, 0.4) 0.2s both;
+}
+@keyframes ps-drive {
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 105% 0;
+  }
+}
+.pscene[data-done] .pscene-handover[data-on] {
+  animation: ps-handover 1.2s ease-in-out 0.3s both;
+}
+@keyframes ps-handover {
+  to {
+    opacity: 0;
+    translate: 0.6vw 0;
+  }
+}
+
+/* the van's logo circle (its centre at 67.5% / 31% of the van layer, 70px across on the canvas) */
+.pscene-van-logo {
+  position: absolute;
+  left: 63.4%;
+  top: 19.3%;
+  width: 8.25%;
+  height: 23.3%;
+  color: var(--burgundy);
+}
+
+/* one painted guest per guest (components/BookGuests.tsx): in, a fade, an 8px rise and a tiny settle
+   (280ms, transform and opacity only); out, the same in reverse (200ms) */
+.pscene-person {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s ease-in,
+    transform 0.2s ease-in;
+}
+.pscene-person[data-on] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.28s ease-out,
+    transform 0.28s cubic-bezier(0.3, 1.45, 0.55, 1);
+}
+.pscene-person picture,
+.pscene-person img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* past the queue's places: how many more, small, on the painting */
+.pscene-more {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  z-index: 2001;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.86);
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "opsz" 48, "WONK" 0;
+  font-weight: 500;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+/* a click past a limit: one small shake */
+.pscene[data-bump="a"] .pscene-stage {
+  animation: ps-bump-a 0.35s ease-in-out, ps-drift 14s ease-in-out 0.35s infinite;
+}
+.pscene[data-bump="b"] .pscene-stage {
+  animation: ps-bump-b 0.35s ease-in-out, ps-drift 14s ease-in-out 0.35s infinite;
+}
+@keyframes ps-bump-a {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes ps-bump-b {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+/* the party's count: plain text on the floor */
+.pscene-caption {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 0.8rem;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "opsz" 48, "WONK" 0;
+  font-weight: 500;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+/* phones: the whole painting at the frame's width (nothing cut at the sides, so no figure is either) */
+
+@media (prefers-reduced-motion: reduce) {
+  .pscene-stage,
+  .pscene-layer img,
+  .pscene-light,
+  .pscene[data-done] .pscene-layer {
+    animation: none !important;
+  }
+  .pscene-layer:not(.pscene-base),
+  .pscene-person,
+  .pscene-person[data-on] {
+    transition: none;
+  }
+  .pscene-light {
+    opacity: 0;
+  }
+}
+
+/* the opening list (before the doors open) */
+.bk-panel[data-enter] {
+  animation: bk-in 0.4s var(--ease-out) backwards;
+}
 .rv-head {
   display: grid;
   gap: 0.5rem;
@@ -98,290 +975,6 @@
 .rv-head .diamond-rule {
   display: none;
 }
-
-/* ── the stepper ── */
-.bks {
-  position: relative;
-}
-.bks-bars {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-top: clamp(1.4rem, 3vw, 2rem);
-}
-.bks-bars li {
-  position: relative;
-  height: 3px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: rgb(246 240 230 / 0.16);
-}
-.bks-bars li::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--sand);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s var(--ease);
-}
-.bks-bars li[data-done]::after,
-.bks-bars li[data-now]::after {
-  transform: scaleX(1);
-}
-.bks-bars li[data-now]::after {
-  opacity: 0.6;
-}
-.bks-step {
-  min-width: 0;
-
-  margin-top: clamp(1.4rem, 3vw, 2rem);
-  animation: bks-in 0.42s var(--ease-out) both;
-}
-.bks-step[data-dir="-1"] {
-  animation-name: bks-back;
-}
-@keyframes bks-in {
-  from {
-    opacity: 0;
-    transform: translate3d(28px, 0, 0);
-  }
-}
-@keyframes bks-back {
-  from {
-    opacity: 0;
-    transform: translate3d(-28px, 0, 0);
-  }
-}
-.bks-q {
-  margin-bottom: clamp(1rem, 2.4vw, 1.6rem);
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-  color: var(--sand);
-}
-
-/* how many: a huge number that flips like a counter */
-.bks-count {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.8rem, 3vw, 2rem);
-}
-.bks-pm {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgb(217 181 122 / 0.6);
-  color: var(--ivory);
-  transition:
-    background-color 0.2s,
-    opacity 0.2s;
-}
-.bks-pm:hover:not(:disabled) {
-  background: rgb(217 181 122 / 0.14);
-}
-.bks-pm:disabled {
-  opacity: 0.3;
-}
-/* a fixed box for two digits (tabular figures), so − and + never move; the label clear below */
-.bks-num {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  width: 1.3em;
-  font-size: min(14vw, 132px);
-  perspective: 600px;
-}
-.bks-digits {
-  display: block;
-  width: 100%;
-  font-size: 1em;
-  line-height: 0.82;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  color: var(--ivory);
-  transform-origin: 50% 50%;
-  animation: count-flip 0.38s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-}
-.bks-digits[data-dir="-1"] {
-  animation-name: count-flip-down;
-}
-@keyframes count-flip {
-  from {
-    opacity: 0;
-    transform: rotateX(-80deg) translate3d(0, -12%, 0);
-  }
-}
-@keyframes count-flip-down {
-  from {
-    opacity: 0;
-    transform: rotateX(80deg) translate3d(0, 12%, 0);
-  }
-}
-.bks-unit {
-  display: block;
-  padding-top: 0.15em;
-  font-size: 0.72rem;
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgb(246 240 230 / 0.6);
-}
-.bks-calm {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1rem;
-  margin-top: 1.2rem;
-  color: rgb(246 240 230 / 0.85);
-}
-.bks-switch {
-  min-height: 44px;
-}
-.bks-method {
-  margin-top: 1.4rem;
-}
-
-/* when: the next seven days as tall thin cards, then the times */
-.bks-days {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-  outline: none;
-}
-.bks-day {
-  display: grid;
-  justify-items: center;
-  gap: 0.2rem;
-  width: 100%;
-  padding: 0.9rem 0 0.8rem;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.2);
-  color: var(--ivory);
-  transition:
-    background-color 0.2s,
-    color 0.2s,
-    box-shadow 0.2s;
-}
-.bks-day:hover:not(:disabled) {
-  box-shadow: inset 0 0 0 1px var(--sand);
-}
-.bks-day[aria-pressed="true"] {
-  background: var(--sand);
-  box-shadow: none;
-  color: var(--burgundy-deep);
-}
-.bks-day:disabled {
-  opacity: 0.3;
-}
-.bks-day-wd,
-.bks-day-m {
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.bks-day-n {
-  font-size: 1.9rem;
-  line-height: 1;
-  color: inherit;
-}
-.spot--stage .bks-day-n {
-  color: inherit;
-}
-.bks-times {
-  margin-top: 1.4rem;
-  outline: none;
-}
-.bks-hint {
-  color: rgb(246 240 230 / 0.55);
-}
-.bks-slot-group + .bks-slot-group {
-  margin-top: 1rem;
-}
-.bks-slot-label {
-  margin-bottom: 0.5rem;
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgb(246 240 230 / 0.55);
-}
-.bks-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.bks-chip {
-  min-width: 76px;
-  min-height: 44px;
-  padding: 0 0.8rem;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.2);
-  font-variant-numeric: tabular-nums;
-  color: var(--ivory);
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-.bks-chip:hover:not(:disabled) {
-  box-shadow: inset 0 0 0 1px var(--sand);
-}
-.bks-chip[aria-pressed="true"] {
-  background: var(--sand);
-  box-shadow: none;
-  color: var(--burgundy-deep);
-}
-.bks-chip:disabled {
-  opacity: 0.28;
-  text-decoration: line-through;
-}
-
-/* who's coming: plain underlined lines */
-.bks-lines {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2rem clamp(1.4rem, 3vw, 2.4rem);
-}
-.bks-line:last-child {
-  grid-column: 1 / -1;
-}
-.bks-line .field > span i {
-  font-style: normal;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  opacity: 0.7;
-}
-
-/* confirm: one line */
-.bks-summary {
-  max-width: 34ch;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
-  line-height: 1.3;
-  color: var(--ivory);
-}
-
-.bks-nav {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-top: clamp(1.8rem, 4vw, 2.4rem);
-}
-.bks-next {
-  min-height: 54px;
-}
-.bks-back {
-  min-height: 54px;
-}
-.bks-demo {
-  margin-top: 0.8rem;
-}
-
-/* ── an occasion or a package: a plain select; pick-up or delivery ── */
 .rv-line {
   display: grid;
   gap: 0.3rem;
@@ -462,8 +1055,6 @@
   box-shadow: none;
   color: var(--burgundy-deep);
 }
-
-/* ── packages and platters ── */
 .rv-list {
   margin-top: 1.4rem;
   padding-top: 1.2rem;
@@ -515,411 +1106,6 @@
   font-size: 0.92rem;
   color: var(--sand);
 }
-.bkpage .qty {
-  box-shadow: inset 0 0 0 1px rgb(246 240 230 / 0.25);
-}
-.bkpage .qty button {
-  color: var(--ivory);
-}
-
-/* ── the cup crew on a stage under the light ── */
-.bko {
-  position: sticky;
-  top: calc(var(--nav-h) + 2rem);
-  display: grid;
-  justify-items: center;
-  gap: 0.8rem;
-  /* the stage starts level with the page title */
-  padding-top: clamp(1rem, 7vw, 6.5rem);
-}
-/* the stage: a floor under the spotlight; every guest has a fixed place on it (set in CupCrew) */
-.crew {
-  --cone-a: 34deg;
-  --cone-o: 0.85;
-  --pool-y: 14%;
-  --pool-w: 96%;
-  --pool-o: 0.9;
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  /* no edges: the light and the floor fade out at the sides and the bottom */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to top, transparent, #000 6%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to top, transparent, #000 6%);
-  mask-composite: intersect;
-}
-/* the floor: a soft lit ellipse, no edges */
-.crew-floor {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 60%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(246 240 230 / 0.12), rgb(246 240 230 / 0.05) 55%, rgb(246 240 230 / 0) 98%);
-}
-/* the tables, drawn: a round café table (marble top, brass pedestal); a long party table under a cream cloth */
-.crew-table,
-.crew-long {
-  position: absolute;
-  z-index: 4;
-  translate: -50% 0;
-  overflow: visible;
-}
-.crew-table-shadow {
-  fill: rgb(0 0 0 / 0.45);
-}
-.crew-table-leg {
-  fill: #9a7a4a;
-}
-.crew-table-foot {
-  fill: #84643a;
-}
-.crew-table-top {
-  fill: #c9c1b6;
-}
-.crew-table-rim {
-  fill: #ece6dd;
-}
-.crew-cloth-top {
-  fill: #fbf6ec;
-}
-.crew-cloth {
-  fill: #efe6d6;
-}
-.crew-cloth-fold {
-  fill: none;
-  stroke: rgb(120 90 60 / 0.16);
-  stroke-width: 2;
-}
-/* one guest, in its place: feet on the floor line of its row */
-.crew-m {
-  position: absolute;
-  aspect-ratio: 720 / 940;
-  translate: -50% 0;
-  z-index: 6;
-}
-/* the back rows: behind the tables and the front row, a little darker */
-.crew-m[data-row="1"] {
-  z-index: 3;
-  filter: brightness(0.85);
-}
-.crew-m[data-row="2"] {
-  z-index: 2;
-  filter: brightness(0.78);
-}
-.crew-cake {
-  z-index: 5;
-  filter: none;
-}
-/* a soft contact shadow under the feet */
-.crew-m::before {
-  content: "";
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  bottom: -2.5%;
-  height: 6%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0));
-}
-.crew-fig {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 100%;
-  animation: crew-bob 2.6s ease-in-out var(--d, 0s) infinite alternate;
-}
-.crew-img,
-.crew-img img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-}
-.crew-m[data-side="r"] .crew-img {
-  transform: scaleX(-1);
-}
-@keyframes crew-bob {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(0, -2px, 0);
-  }
-}
-/* catering: a box in the stack is just the box (its arms and legs tucked away); the box on top shows them */
-.crew--catering .crew-m {
-  z-index: 6;
-}
-.crew--catering .crew-m[data-clip] .crew-img {
-  clip-path: inset(30% 23% 20.5% 16%);
-}
-.crew--catering .crew-m[data-side] .crew-img {
-  transform: none;
-}
-.crew--catering .crew-m::before {
-  display: none;
-}
-.crew--catering .crew-fig {
-  animation: none;
-}
-/* arriving: a cup walks in from its side to its place (two steps, 450ms) */
-.crew-wb {
-  opacity: 0;
-}
-.crew-m[data-phase="in"] .crew-wa {
-  animation: crew-step-a 0.225s steps(1) 2;
-}
-.crew-m[data-phase="in"] .crew-wb {
-  animation: crew-step-b 0.225s steps(1) 2;
-}
-@keyframes crew-step-a {
-  0% {
-    opacity: 1;
-    translate: 0 0;
-  }
-  50% {
-    opacity: 0;
-    translate: 0 -2px;
-  }
-}
-@keyframes crew-step-b {
-  0% {
-    opacity: 0;
-    translate: 0 0;
-  }
-  50% {
-    opacity: 1;
-    translate: 0 -2px;
-  }
-}
-.crew-m[data-phase="in"] {
-  animation: crew-in 0.45s cubic-bezier(0.3, 0.6, 0.4, 1) both;
-}
-.crew-m[data-phase="in"][data-side="r"] {
-  animation-name: crew-in-r;
-}
-@keyframes crew-in {
-  from {
-    transform: translate3d(-140%, 0, 0);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-}
-@keyframes crew-in-r {
-  from {
-    transform: translate3d(140%, 0, 0);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-}
-/* a box drops onto the stack with a tiny squash */
-.crew--catering .crew-m[data-phase="in"] {
-  animation: crew-drop 0.22s cubic-bezier(0.5, 0, 0.75, 0.2) both;
-}
-@keyframes crew-drop {
-  0% {
-    transform: translate3d(0, -60%, 0);
-    opacity: 0;
-  }
-  80% {
-    transform: translate3d(0, 0, 0) scale(1.04, 0.94);
-    opacity: 1;
-  }
-  100% {
-    transform: none;
-  }
-}
-/* leaving: a wave, and off the same way */
-.crew-m[data-phase="out"] {
-  animation: crew-out 0.45s cubic-bezier(0.5, 0, 0.7, 0.4) both;
-}
-.crew-m[data-phase="out"][data-side="r"] {
-  animation-name: crew-out-r;
-}
-.crew--catering .crew-m[data-phase="out"] {
-  animation: crew-lift 0.22s ease-in both;
-}
-@keyframes crew-out {
-  to {
-    transform: translate3d(-140%, 0, 0);
-    opacity: 0;
-  }
-}
-@keyframes crew-out-r {
-  to {
-    transform: translate3d(140%, 0, 0);
-    opacity: 0;
-  }
-}
-@keyframes crew-lift {
-  to {
-    transform: translate3d(0, -50%, 0);
-    opacity: 0;
-  }
-}
-/* everyone jumps once on a request */
-.crew[data-jump] .crew-fig {
-  animation: crew-jump 0.9s cubic-bezier(0.3, 0.7, 0.4, 1) both;
-}
-@keyframes crew-jump {
-  45% {
-    transform: translate3d(0, -16%, 0);
-  }
-  80% {
-    transform: translate3d(0, 0, 0) scale(1.04, 0.96);
-  }
-}
-/* the first guest holds the sign: its stick in the hand (the hand is 85% across, 34% up the figure) */
-.crew-sign {
-  position: absolute;
-  left: 55%;
-  bottom: 30%;
-  width: 60%;
-  aspect-ratio: 386 / 455;
-  z-index: 2;
-  rotate: 4deg;
-  transform-origin: 50% 100%;
-}
-.crew-sign picture,
-.crew-sign img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.crew-sign-name {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 9%;
-  overflow: hidden;
-  text-align: center;
-  --hand-fs: clamp(0.62rem, 1.1vw, 0.95rem);
-}
-/* above the visible cap: under the floor, in the caption style */
-.crew-more {
-  margin-top: -0.4rem;
-  padding: 0.2rem 0.7rem;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgb(217 181 122 / 0.5);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1rem;
-  color: var(--sand);
-}
-.bko-line {
-  min-height: 1.6em;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-  text-align: center;
-  color: var(--sand);
-}
-.bko[data-done] .bko-line {
-  animation: bks-in 0.6s var(--ease-out) 0.9s both;
-}
-.crew[data-reduced] *,
-.crew[data-reduced] .crew-m,
-.crew[data-reduced] .crew-img {
-  animation: none !important;
-}
-
-/* ── the ticket that prints when a request is made ── */
-.tk {
-  display: grid;
-  gap: 1.2rem;
-  margin-top: 1.4rem;
-}
-.tk-ticket {
-  position: relative;
-  max-width: 460px;
-  padding: 1.6rem 1.5rem 1.8rem;
-  background: var(--ivory);
-  border-radius: 4px;
-  box-shadow: 0 18px 30px -20px rgb(0 0 0 / 0.7);
-  font-family: var(--font-cond);
-  text-transform: uppercase;
-  animation: tk-print 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both;
-}
-/* a perforated edge, top and bottom */
-.tk-ticket::before,
-.tk-ticket::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 8px;
-  background: radial-gradient(circle at 7px 50%, #1e070b 3.5px, transparent 4px) 0 0 / 14px 8px repeat-x;
-}
-.tk-ticket::before {
-  top: -4px;
-}
-.tk-ticket::after {
-  bottom: -4px;
-}
-@keyframes tk-print {
-  from {
-    clip-path: inset(0 0 100% 0);
-    transform: translate3d(0, -18px, 0);
-  }
-  to {
-    clip-path: inset(-10px -10px -10px -10px);
-    transform: none;
-  }
-}
-.tk-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.7rem;
-  margin-bottom: 0.8rem;
-  border-bottom: 1px dashed rgb(31 26 26 / 0.3);
-}
-.tk-brand {
-  font-weight: 700;
-  font-size: 1.3rem;
-  color: var(--burgundy);
-}
-.tk-label {
-  align-self: end;
-  font-family: var(--font-sans);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  color: rgb(31 26 26 / 0.6);
-}
-.tk-line {
-  font-weight: 500;
-  font-size: 1.25rem;
-  line-height: 1.25;
-  color: var(--charcoal);
-}
-.tk-line--small {
-  font-size: 0.95rem;
-  color: rgb(31 26 26 / 0.65);
-}
-.tk-message {
-  margin-top: 0.9rem;
-  padding-top: 0.8rem;
-  border-top: 1px dashed rgb(31 26 26 / 0.3);
-  font-weight: 700;
-  font-size: 1.5rem;
-  line-height: 1.1;
-  text-transform: none;
-  color: var(--burgundy);
-}
-.tk-after {
-  display: grid;
-  gap: 0.8rem;
-  max-width: 560px;
-}
 .rv-received {
   color: rgb(246 240 230 / 0.75);
 }
@@ -928,8 +1114,6 @@
   flex-wrap: wrap;
   gap: 0.6rem;
 }
-
-/* ── the opening list (before the doors open): plain lines ── */
 .rv-lines {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -960,78 +1144,63 @@
   color: var(--error);
 }
 
-/* ── phones: the tabs, the crew small on top, then the question ── */
-@media (max-width: 899px) {
-  .bk {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-  .bk-main {
-    display: contents;
-  }
-  .bk-tabs {
-    order: 0;
-    margin-bottom: 0;
-  }
-  .bko {
-    position: relative;
-    top: auto;
-    order: 1;
-    padding-top: 0.4rem;
-    gap: 0.4rem;
-  }
-  .bk-panel {
-    order: 2;
-  }
-  .crew {
-    max-width: none;
-  }
-  .bko-line {
-    font-size: 1.15rem;
-  }
+.bkpage .bk-tabs button[aria-selected="true"] {
+  background: var(--burgundy);
+  color: var(--ivory);
 }
-@media (max-width: 639px) {
-  .bks-lines,
-  .rv-lines {
-    grid-template-columns: 1fr;
-  }
-  .bks-days {
-    gap: 4px;
-  }
-  .bks-day-n {
-    font-size: 1.4rem;
-  }
-  .bks-day-wd,
-  .bks-day-m {
-    font-size: 0.55rem;
-    letter-spacing: 0.1em;
-  }
-  .bks-pm {
-    width: 52px;
-    height: 52px;
-  }
-  .bks-nav {
-    position: sticky;
-    bottom: 0;
-    padding-block: 0.7rem max(0.7rem, env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, rgb(26 6 9 / 0), #1a0609 30%);
-  }
-  .bks-next {
-    flex: 1;
-  }
-  .bks-next .btn-hint {
-    display: none;
-  }
-  .rv-platter {
-    align-items: flex-start;
+/* a guest in two parts: the body above the seat, the legs down to the floor line */
+.pscene-part {
+  position: relative;
+  overflow: hidden;
+}
+.pscene-part > div {
+  position: relative;
+  width: 100%;
+}
+.pscene-person img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+/* the tab labels and tabs always clear the header */
+.bkpage {
+  padding-top: calc(var(--nav-h) + 32px);
+}
+.bkpage > .bk {
+  padding-top: 0;
+}
+
+/* ── round 14: the scene is one pre-rendered picture per count, crossfading ── */
+.pscene--frames .pscene-stage {
+  aspect-ratio: 1600 / 1066;
+}
+.pscene-frame {
+  position: absolute;
+  inset: 0;
+}
+.pscene-frame picture,
+.pscene-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pscene-frame--in {
+  animation: ps-frame-in 0.22s ease-out both;
+}
+.pscene-frame--out {
+  z-index: 0;
+}
+.pscene-frame--in {
+  z-index: 1;
+}
+@keyframes ps-frame-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bks-step,
-  .bks-digits,
-  .bko[data-done] .bko-line,
-  .crew *,
-  .crew-m {
+  .pscene-frame--in {
     animation: none;
   }
 }

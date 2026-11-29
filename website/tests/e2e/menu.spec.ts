@@ -17,19 +17,24 @@ test.describe("/menu", () => {
     await expect(page.getByTestId("order-link")).toHaveCount(0);
   });
 
-  test("sticky condensed tabs Coffee · Brunch · Deli · Açaí · Bar with a sand underline; a tab scrolls to its group", async ({ page }) => {
+  test("a sticky category list with counts (All · Coffee · Brunch · Deli · Açaí · Bar); the current one burgundy with a brass bar; a row scrolls to its group", async ({ page }) => {
     await page.goto("/menu/");
     await ready(page);
-    await expect(page.getByTestId("menu-tabs").locator(".mtab")).toHaveText(["All", "Coffee", "Brunch", "Deli", "Açaí", "Bar"]);
-    expect(await page.getByTestId("menu-toolbar").evaluate((el) => getComputedStyle(el).position)).toBe("sticky");
-    expect(await page.getByTestId("tab-bar").evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/oswald/i);
+    await expect(page.getByTestId("menu-tabs").locator(".mtab .mtab-name")).toHaveText(["All", "Coffee", "Brunch", "Deli", "Açaí", "Bar"]);
+    await expect(page.getByTestId("tab-coffee").locator(".mtab-n")).toHaveText("7");
+    expect(await page.getByTestId("menu-tabs").evaluate((el) => getComputedStyle(el).position)).toBe("sticky");
+    // the search row no longer follows the scroll
+    expect(await page.getByTestId("menu-toolbar").evaluate((el) => getComputedStyle(el).position)).toBe("static");
+    expect(await page.getByTestId("menu-explorer").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(243, 232, 220)");
     await expect(page.locator(".mgroup")).toHaveCount(5);
     await page.getByTestId("tab-bar").click();
     await expect(page.locator("#bar")).toBeInViewport();
     await expect(page.getByTestId("tab-bar")).toHaveAttribute("aria-current", "true");
-    await expect(page.getByTestId("menu-toolbar")).toBeInViewport();
-    // the underline is sand, 3px
-    expect(await page.getByTestId("tab-bar").evaluate((el) => [getComputedStyle(el, "::after").backgroundColor, getComputedStyle(el, "::after").height])).toEqual(["rgb(217, 181, 122)", "3px"]);
+    await expect(page.getByTestId("menu-tabs")).toBeInViewport();
+    // the current row: burgundy, semi-bold, the brass bar beside it
+    await page.mouse.move(700, 600);
+    await expect.poll(() => page.getByTestId("tab-bar").evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).fontWeight])).toEqual(["rgb(91, 18, 32)", "600"]);
+    await expect.poll(async () => { const bar = (await page.locator(".mtab-bar").boundingBox())!; const tab = (await page.getByTestId("tab-bar").boundingBox())!; return Math.abs(bar.y - tab.y) < 2; }).toBe(true);
     // Little Treats sit under Deli, with their own small heading
     await expect(page.locator("#deli .tile")).toHaveCount(10);
     await expect(page.locator("#deli .tiles-sub")).toHaveText("Little Treats");
@@ -53,10 +58,10 @@ test.describe("/menu", () => {
     expect(await page.locator("main.mpage").evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/radial-gradient\(.*rgb\(42, 10, 16\).*rgb\(26, 6, 9\)/);
     // no arches, no beams, no stickers on the cards
     await expect(page.locator(".mlist .nt-arch, .mlist .spot-cone, .mlist .tile-sticker")).toHaveCount(0);
-    // five to a row on desktop, 20px apart
-    const tops = await page.locator("#coffee .tile").evaluateAll((els) => els.slice(0, 6).map((el) => Math.round(el.getBoundingClientRect().top)));
-    expect(new Set(tops.slice(0, 5)).size).toBe(1);
-    expect(tops[5]).toBeGreaterThan(tops[0]);
+    // four to a row beside the category list, 20px apart
+    const tops = await page.locator("#coffee .tile").evaluateAll((els) => els.slice(0, 5).map((el) => Math.round(el.getBoundingClientRect().top)));
+    expect(new Set(tops.slice(0, 4)).size).toBe(1);
+    expect(tops[4]).toBeGreaterThan(tops[0]);
     expect(await page.locator("#coffee .tiles").evaluate((el) => getComputedStyle(el).columnGap)).toBe("20px");
     // the picture: square, rounded 14px, about 200px
     const img = page.locator('[data-item="coffee--cappuccino"] .tile-img');
@@ -81,7 +86,10 @@ test.describe("/menu", () => {
     await expect(add).toHaveAttribute("aria-label", /^Add .+ to your order$/);
     // no photo: the name in the display font on burgundy, a small category label
     const flat = page.locator('[data-item="coffee--flat-white"] .tile-type');
-    expect(await flat.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(58, 11, 20)");
+    // a light card, the name in burgundy (no dark-on-dark)
+    expect(await page.locator('[data-item="coffee--flat-white"] .tile-img').evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/linear-gradient/);
+    expect(await flat.locator(".tile-type-name").evaluate((el) => getComputedStyle(el).color)).toBe("rgb(91, 18, 32)");
+    expect(await page.locator('[data-item="coffee--flat-white"]').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 253, 249)");
     // the spotlight on every card: a soft cone over the dish (or the name), brighter on hover
     await expect(page.locator(".mlist .tile-cone")).toHaveCount(30);
     await expect(flat.locator(".tile-type-name")).toHaveText("Flat White");
@@ -128,7 +136,9 @@ test.describe("/menu", () => {
     await page.getByTestId("clear-search").click();
     await expect(page.locator(".mgroup")).toHaveCount(5);
 
-    await page.getByTestId("menu-sort").selectOption("price-asc");
+    await page.getByTestId("menu-sort").click();
+    await page.getByTestId("sort-price-asc").click();
+    await expect(page.getByTestId("menu-sort")).toContainText("Price ↑");
     const prices = await page.getByTestId("menu-flat").locator(".tile").evaluateAll((els) => els.map((el) => Number((el as HTMLElement).dataset.price)));
     expect(prices).toHaveLength(30);
     expect([...prices].sort((a, b) => a - b)).toEqual(prices);

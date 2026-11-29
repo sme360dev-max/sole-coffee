@@ -7,7 +7,6 @@ import { Pill } from "@/components/graphic/Pill";
 import { SocietyCard } from "@/components/SocietyCard";
 import { Spotlight } from "@/components/graphic/Spotlight";
 import { SocietyHow } from "@/components/SocietyHow";
-import { SocietyFaq } from "@/components/SocietyFaq";
 
 export const metadata: Metadata = {
   title: "The ŚOLE Society",
@@ -40,7 +39,6 @@ export default function SocietyPage() {
           {site.society.howTitle}
         </h2>
         <SocietyHow />
-        <SocietyFaq />
 
         <p className="note soc-terms">
           Proposed programme. Terms to be confirmed with ŚOLE. Placing a demo order from the{" "}

@@ -111,6 +111,53 @@ function Tile({ item, query, showCategory, onOpen }: { item: MenuItem; query: st
   );
 }
 
+/* ───────────── sort: a compact text control with a small rounded popover ───────────── */
+
+const SHORT: Record<Sort, string> = { recommended: "Recommended", "price-asc": "Price ↑", "price-desc": "Price ↓", az: "A–Z" };
+
+function SortMenu({ value, onChange }: { value: Sort; onChange: (sort: Sort) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", down);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", down);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
+  return (
+    <div ref={ref} className="msort">
+      <button type="button" className="msort-btn" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)} data-testid="menu-sort">
+        Sort · <b>{SHORT[value]}</b> <span aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <ul className="msort-pop" role="listbox" aria-label="Sort the menu">
+          {SORTS.map(([key]) => (
+            <li key={key}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={value === key}
+                onClick={() => {
+                  onChange(key);
+                  setOpen(false);
+                }}
+                data-testid={`sort-${key}`}
+              >
+                {SHORT[key]}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 /* ───────────── the menu ───────────── */
 
 export function MenuApp({ groups }: { groups: MenuGroup[] }) {
@@ -148,7 +195,7 @@ export function MenuApp({ groups }: { groups: MenuGroup[] }) {
   const scrollToSection = (slug: string, behavior: ScrollBehavior = "smooth") => {
     const target = slug ? document.getElementById(slug) : rootRef.current?.querySelector<HTMLElement>(".mlist");
     if (!target) return;
-    const offset = (toolbarRef.current?.offsetHeight ?? 0) + 12;
+    const offset = (document.querySelector<HTMLElement>(".nav")?.offsetHeight ?? 64) + 24 + (window.innerWidth < 1024 ? (tabsRef.current?.offsetHeight ?? 0) : 0);
     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior });
   };
 
@@ -189,7 +236,7 @@ export function MenuApp({ groups }: { groups: MenuGroup[] }) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const line = (toolbarRef.current?.getBoundingClientRect().bottom ?? 0) + 40;
+      const line = window.innerHeight * 0.3;
       let current = groups[0]?.id ?? "";
       for (const group of groups) {
         const el = document.getElementById(group.id);
@@ -215,6 +262,23 @@ export function MenuApp({ groups }: { groups: MenuGroup[] }) {
     if (row && tab && row.scrollWidth > row.clientWidth) row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
   }, [active]);
 
+  // the brass bar under (phones) or beside (desktop) the current tab
+  const barRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const bar = barRef.current;
+    const tab = tabsRef.current?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!bar) return;
+    if (!tab) {
+      bar.style.opacity = "0";
+      return;
+    }
+    bar.style.opacity = "1";
+    bar.style.setProperty("--x", `${tab.offsetLeft}px`);
+    bar.style.setProperty("--y", `${tab.offsetTop}px`);
+    bar.style.setProperty("--w", `${tab.offsetWidth}px`);
+    bar.style.setProperty("--h", `${tab.offsetHeight}px`);
+  }, [active, grouped, view.cat, counts]);
+
   // where the arch was when it was clicked: the drawer's photo zooms out of it (FLIP)
   const [origin, setOrigin] = useState<DOMRect | undefined>(undefined);
   const open = (id: string, from?: DOMRect) => {
@@ -224,69 +288,66 @@ export function MenuApp({ groups }: { groups: MenuGroup[] }) {
 
   return (
     <div ref={rootRef} className="mapp" data-testid="menu-explorer" data-mode={grouped ? "grouped" : "flat"} data-ready={ready || undefined}>
-      {/* sticky: the tabs, then search, sort and the count */}
-      <div ref={toolbarRef} className="mtool" data-testid="menu-toolbar">
-        <div className="container mtool-inner">
-          <nav className="mtabs" aria-label="Menu categories" data-testid="menu-tabs">
-            <ul ref={tabsRef} className="mtabs-row">
-              <li>
-                <button type="button" className="mtab" aria-current={(!grouped && !view.cat) || undefined} onClick={() => chooseCategory("")} data-testid="tab-all">
-                  All
-                </button>
-              </li>
-              {groups.map((group) => {
-                const count = counts.get(group.id) ?? 0;
-                return (
-                  <li key={group.id}>
-                    <button type="button" className="mtab" aria-current={active === group.id || undefined} disabled={count === 0} onClick={() => chooseCategory(group.id)} data-testid={`tab-${group.id}`}>
-                      {group.label}
+      <div className="container mlayout">
+        {/* the categories: a sticky list on the left (desktop), a sideways row of tabs (tablet, phones); a brass bar slides to the current one */}
+        <nav className="mtabs" aria-label="Menu categories" data-testid="menu-tabs">
+          <p className="mtabs-title">The Menu</p>
+          <ul ref={tabsRef} className="mtabs-row">
+            <li>
+              <button type="button" className="mtab" aria-current={(!grouped && !view.cat) || undefined} onClick={() => chooseCategory("")} data-testid="tab-all">
+                <span className="mtab-name">All</span>
+                <span className="mtab-n">{matching.length}</span>
+              </button>
+            </li>
+            {groups.map((group) => {
+              const count = counts.get(group.id) ?? 0;
+              return (
+                <li key={group.id}>
+                  <button type="button" className="mtab" aria-current={active === group.id || undefined} disabled={count === 0} onClick={() => chooseCategory(group.id)} data-testid={`tab-${group.id}`}>
+                    <span className="mtab-name">{group.label}</span>
+                        <span className="mtab-n">{count}</span>
+                  </button>
+                </li>
+              );
+            })}
+            <span ref={barRef} className="mtab-bar" aria-hidden="true" />
+          </ul>
+        </nav>
+        <div className="mmain">
+          {/* sticky: search, sort and the count */}
+          <div ref={toolbarRef} className="mtool" data-testid="menu-toolbar">
+            <div className="mtool-inner">
+              <div className="msearch-wrap">
+                <div className="msearch">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="msearch-icon">
+                    <circle cx="11" cy="11" r="6.5" />
+                    <path d="m16 16 4.5 4.5" />
+                  </svg>
+                  <input
+                    type="search"
+                    className="msearch-input"
+                    placeholder="Search the menu"
+                    aria-label="Search the menu"
+                    value={view.q}
+                    onChange={(event) => store.set({ q: event.target.value.slice(0, 60) })}
+                    data-testid="menu-search"
+                    enterKeyHint="search"
+                    autoComplete="off"
+                  />
+                  {view.q && (
+                    <button type="button" className="msearch-clear" onClick={() => store.set({ q: "" })} aria-label="Clear search">
+                      <IconClose size={14} />
                     </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-          <div className="mtool-end">
-            <div className="msearch">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="msearch-icon">
-                <circle cx="11" cy="11" r="6.5" />
-                <path d="m16 16 4.5 4.5" />
-              </svg>
-              <input
-                type="search"
-                className="msearch-input"
-                placeholder="Search the menu"
-                aria-label="Search the menu"
-                value={view.q}
-                onChange={(event) => store.set({ q: event.target.value.slice(0, 60) })}
-                data-testid="menu-search"
-                enterKeyHint="search"
-                autoComplete="off"
-              />
-              {view.q && (
-                <button type="button" className="msearch-clear" onClick={() => store.set({ q: "" })} aria-label="Clear search">
-                  <IconClose size={14} />
-                </button>
-              )}
+                  )}
+                </div>
+                <p className="mcount note" aria-live="polite" data-testid="menu-count">
+                  {grouped ? `${shown} items` : `${shown} ${shown === 1 ? "result" : "results"}`}
+                </p>
+              </div>
+              <SortMenu value={view.sort} onChange={(sort) => store.set({ sort })} />
             </div>
-            <label className="msort">
-              <span className="sr-only">Sort the menu</span>
-              <select value={view.sort} onChange={(event) => store.set({ sort: event.target.value as Sort })} data-testid="menu-sort">
-                {SORTS.map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <p className="mcount note" aria-live="polite" data-testid="menu-count">
-              {grouped ? `${shown} items` : `${shown} ${shown === 1 ? "result" : "results"}`}
-            </p>
           </div>
-        </div>
-      </div>
-
-      <div className="container mlist" id="menu-list">
+          <div className="mlist" id="menu-list">
         {grouped ? (
           groups.map((group) => (
             <section key={group.id} id={group.id} className="mgroup menu-section" aria-labelledby={`${group.id}-title`}>
@@ -321,6 +382,9 @@ export function MenuApp({ groups }: { groups: MenuGroup[] }) {
             </Button>
           </div>
         )}
+      </div>
+
+        </div>
       </div>
 
       {openItem && (

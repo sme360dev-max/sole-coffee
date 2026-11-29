@@ -15,7 +15,7 @@ import { useTk } from "@/lib/i18n";
 
 const isCurrent = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname === href.slice(0, -1));
 
-/** after this much scrolling the bar folds into the small capsule */
+/** after this much scrolling the header becomes the slim glass bar */
 const CAPSULE_AT = 120;
 /** how long a link is hovered before its little card drops */
 const PREVIEW_MS = 250;
@@ -74,16 +74,14 @@ function Preview({ href }: { href: string }) {
  * top of the header onto it, with a few specks of dust in it. There is one beam: moving to
  * another page glides it across. The current page always keeps a dim beam. On desktop, a quarter
  * second into a hover a small polaroid of that page drops under it, tilted, and flips over to the
- * next page's picture as you move. After 120px of scrolling the bar folds into a small capsule at
- * the top centre (the Ś and the cart); hovering or tapping it opens the full bar again; back at
- * the top it is the full bar. Phones: the mark, the cart and "Menu", which opens a burgundy
+ * next page's picture as you move. After 120px of scrolling the header becomes a slim floating glass bar
+ * (the logo, the pages, EN/ES, the cart, Sign in and a Book pill); back at the top it is the full header. Phones: the mark, the cart and "Menu", which opens a burgundy
  * full-screen menu with the pages in big condensed type, the current one in a spotlight.
  */
 export function Nav() {
   const pathname = usePathname();
   const [solid, setSolid] = useState(false);
   const [capsule, setCapsule] = useState(false);
-  const [expanded, setExpanded] = useState(false);
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
   // the link in the light, and the one whose card is showing
@@ -97,7 +95,6 @@ export function Nav() {
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setOpen(false);
-    setExpanded(false);
     setLit(null);
     setCard(null);
   }
@@ -107,7 +104,6 @@ export function Nav() {
       const y = window.scrollY;
       setSolid(y > 12);
       setCapsule(y > CAPSULE_AT);
-      if (y <= CAPSULE_AT) setExpanded(false);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -115,25 +111,6 @@ export function Nav() {
   }, []);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  // the footer's links passing the top of the screen: the capsule steps aside, so it never covers one
-  const [under, setUnder] = useState(false);
-  useEffect(() => {
-    const links = document.querySelector("footer .ft-top");
-    if (!links) return;
-    // a strip the capsule's height (and a little) at the very top of the screen
-    let strip: IntersectionObserver | null = null;
-    const watch = () => {
-      strip?.disconnect();
-      strip = new IntersectionObserver(([entry]) => setUnder(entry.isIntersecting), { rootMargin: `0px 0px ${-(window.innerHeight - 64)}px 0px` });
-      strip.observe(links);
-    };
-    watch();
-    window.addEventListener("resize", watch);
-    return () => {
-      strip?.disconnect();
-      window.removeEventListener("resize", watch);
-    };
-  }, [pathname]);
 
   // the beam (and the card) over a link: read its place once, on the event
   const current = NAV_MAIN.find(({ href }) => isCurrent(pathname, href))?.href ?? null;
@@ -169,7 +146,6 @@ export function Nav() {
     setCard(null);
   };
 
-  const folded = capsule && !expanded && !open;
   const tk = useTk();
   const menuLabel = tk("nav.menuButton", site.nav.menuButton);
   return (
@@ -177,22 +153,10 @@ export function Nav() {
       <header
         className="nav"
         data-solid={solid || undefined}
-        data-capsule={folded || undefined}
-        data-aside={(folded && under) || undefined}
+        data-glass={capsule || undefined}
         data-testid="site-nav"
-        onMouseLeave={() => capsule && setExpanded(false)}
       >
-        {/* folded: the Ś and the cart in a small capsule; hover or tap to open the bar again */}
-        <div className="nav-capsule" aria-hidden={!folded || undefined} inert={!folded} data-testid="nav-capsule" onMouseEnter={() => setExpanded(true)}>
-          <button type="button" className="nav-capsule-open" onClick={() => setExpanded(true)} aria-label="Open the menu bar">
-            <RoundMark className="nav-capsule-mark" size={34} compact />
-          </button>
-          {opening.shop && <CartButton testId="capsule-cart" />}
-          <button type="button" className="nav-menu-btn nav-capsule-menu" aria-expanded={open} aria-controls="nav-sheet" onClick={() => setOpen(true)} data-no-tr="">
-            {menuLabel}
-          </button>
-        </div>
-        <div className="nav-inner" inert={folded}>
+        <div className="nav-inner">
           <Link href="/" className="nav-logo" aria-label={`${business.fullName}: home`} data-testid="nav-logo">
             <RoundMark className="nav-logo-mark" size={46} compact />
             <span className="nav-logo-text" data-no-tr="">
@@ -235,8 +199,14 @@ export function Nav() {
             <LangSwitch className="nav-lang" />
             {opening.shop && <CartButton />}
             <AccountMenu />
-            <button type="button" className="nav-menu-btn" aria-expanded={open} aria-controls="nav-sheet" onClick={() => setOpen(true)} data-testid="menu-button" data-no-tr="">
-              {menuLabel}
+            <Link href="/book/" className="nav-book" data-testid="nav-book">
+              {site.nav.book}
+            </Link>
+            <button type="button" className="nav-menu-btn" aria-expanded={open} aria-controls="nav-sheet" onClick={() => setOpen(true)} data-testid="menu-button" data-no-tr="" aria-label={menuLabel}>
+              <svg className="nav-burger" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+              <span className="sr-only">{menuLabel}</span>
             </button>
           </div>
         </div>

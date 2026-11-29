@@ -111,15 +111,15 @@ test("desktop: a thin nav with no bar at the top; past 120px it folds into a sma
   await expect(page.getByTestId("nav-preview")).not.toHaveAttribute("data-show");
   // the current page keeps a dim beam
   await expect(page.locator(".nav-links")).toHaveAttribute("data-lit", "current");
-  // past 120px: the capsule
+  // past 120px: the slim glass bar with every page, EN/ES, the cart, Sign in and a Book pill; no capsule
+  await page.goto("/about/");
   await page.evaluate(() => window.scrollTo(0, 600));
-  await expect(nav).toHaveAttribute("data-capsule", "true");
-  await expect(page.getByTestId("nav-capsule")).toBeVisible();
-  await page.getByTestId("nav-capsule").hover();
-  await expect(nav).not.toHaveAttribute("data-capsule");
+  await expect(nav).toHaveAttribute("data-glass", "true");
+  await expect(page.getByTestId("nav-capsule")).toHaveCount(0);
+  await expect(page.locator(".nav-links .nav-link")).toHaveCount(6);
+  await expect(page.getByTestId("nav-book")).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(nav).not.toHaveAttribute("data-capsule");
-  expect(await page.locator(".nav-link[aria-current=page]").evaluate((el) => getComputedStyle(el).color)).toBe("rgb(246, 240, 230)");
+  await expect(nav).not.toHaveAttribute("data-glass");
 });
 
 test("the footer on deep burgundy: the mark, the motto and the place; Explore and Visit; a band of the room; the small print and back to top", async ({ page }) => {
@@ -140,19 +140,27 @@ test("the footer on deep burgundy: the mark, the motto and the place; Explore an
   await expect(footer.locator(".ft-explore a")).toHaveText(["Menu", "Book a table", "The ŚOLE Society", "Functions & Catering", "About", "Visit"]);
   await expect(page.getByTestId("footer-functions")).toHaveAttribute("href", "/book/?type=function");
   await expect(page.getByTestId("footer-status")).toHaveText(/^(Open now · until \d{1,2}:\d{2}[ap]m|Closed now( · opens (\w+ )?\d{1,2}:\d{2}[ap]m)?)$/);
-  await expect(page.getByTestId("footer-visit")).toContainText("St Clair, Adelaide");
-  await expect(page.getByTestId("footer-visit").locator("[data-demo]").first()).toHaveAttribute("aria-describedby", "demo-note");
+  await expect(page.getByTestId("footer-visit")).toContainText("St Clair Village408 Cheltenham ParadeSt Clair SA 5011");
+  // clean: no join block, no arches or drawings, only the grain; brass hairlines at the top and above the band
+  await expect(page.getByTestId("footer-join")).toHaveCount(0);
+  await expect(footer.locator(".ft-arches, .ft-icon")).toHaveCount(0);
+  expect(await footer.evaluate((el) => getComputedStyle(el).borderTopColor)).toBe("rgb(176, 141, 87)");
+  expect(await footer.locator(".ft-band").evaluate((el) => getComputedStyle(el).borderTopColor)).toBe("rgb(176, 141, 87)");
+  // the hours are real now: no sample marking on them
+  await expect(page.getByTestId("footer-visit").locator("[data-demo]")).toHaveCount(0);
   await expect(footer.getByRole("link", { name: /sole\.coffee\.house\.bar/ })).toHaveAttribute("href", "https://www.instagram.com/sole.coffee.house.bar/");
   // the brand on the left half, the two columns beside it
   const brand = (await footer.locator(".ft-brand").boundingBox())!;
   const cols = (await footer.locator(".ft-cols").boundingBox())!;
   expect(cols.x).toBeGreaterThan(brand.x + brand.width - 1);
   expect(Math.abs(cols.y - brand.y)).toBeLessThan(4);
-  // links: cream, 16px; an underline draws in on hover
+  // links after Lumi Lane's: 15px (0.9375rem), the underline coming in on hover in brass
   const link = footer.locator(".ft-explore a").first();
-  expect(await link.evaluate((el) => getComputedStyle(el).fontSize)).toBe("16px");
+  expect(await link.evaluate((el) => getComputedStyle(el).fontSize)).toBe("15px");
   await link.hover();
-  await expect.poll(() => link.evaluate((el) => new DOMMatrix(getComputedStyle(el, "::after").transform).a)).toBeGreaterThan(0.95);
+  await expect.poll(() => link.evaluate((el) => getComputedStyle(el).textDecorationColor)).toBe("rgb(201, 165, 107)");
+  // a paper grain over the burgundy, about 5%
+  expect(await footer.locator(".ft-grain").evaluate((el) => Number(getComputedStyle(el).opacity))).toBeCloseTo(0.05, 2);
   await expect(footer.locator(".ft-small")).toHaveText(/^© 2026 ŚOLE Coffee House & Bar · Terms · Privacy$/);
   await expect(page.getByTestId("footer-demo-note")).toHaveText("Demo: prices & details are placeholders");
   await page.getByTestId("back-to-top").click();

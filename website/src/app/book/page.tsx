@@ -1,9 +1,9 @@
 import "../book.css";
 import type { Metadata } from "next";
 import { business, opening } from "@/lib/content";
-import { BookStepper } from "@/components/BookStepper";
+import { BookingTable } from "@/components/BookingTable";
 import { BookTabs } from "@/components/BookTabs";
-import { Spotlight } from "@/components/graphic/Spotlight";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { OpeningList } from "@/components/OpeningList";
 
 export const metadata: Metadata = {
@@ -12,23 +12,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "/book/" },
 };
 
-/** Book, on the dark stage: the grouped tabs, one question at a time, and one object under the spotlight (or, before the doors open, the opening list). */
+/** Book, after Le Bon's: the grouped tabs, the request as one sentence, and the painted ŚOLE room filling with guests (or, before the doors open, the opening list). */
 export default function BookPage() {
   return (
-    <Spotlight as="main" className="bkpage" pool={false}>
-      <section aria-label={opening.book === "list" ? "The opening list" : "Book a table, a function or catering"}>
-        {opening.book === "list" ? (
-          <div className="bk container">
-            <div className="bk-main">
-              <div className="bk-panel" data-testid="book-card">
-                <OpeningList />
-              </div>
+    <main className="bkpage">
+      {opening.book === "list" ? (
+        <section className="bk container" aria-label="The opening list">
+          <div className="bk-main">
+            <div className="bk-panel" data-testid="book-card">
+              <OpeningList />
             </div>
           </div>
-        ) : (
-          <BookTabs table={<BookStepper kind="table" />} fn={<BookStepper kind="function" />} catering={<BookStepper kind="catering" />} />
-        )}
-      </section>
-    </Spotlight>
+        </section>
+      ) : (
+        <section className="bk container" aria-label="Book a table, a function or catering">
+          <BookTabs table={<BookingTable />} fn={<EnquiryForm kind="function" />} catering={<EnquiryForm kind="catering" />} />
+        </section>
+      )}
+    </main>
   );
 }

@@ -1,60 +1,141 @@
 import "./visit.css";
 import type { Metadata } from "next";
-import { business, clipImages, opening, site } from "@/lib/content";
-import { Pill } from "@/components/graphic/Pill";
+import { business, findUs, opening, site } from "@/lib/content";
 import { MapPanel } from "@/components/MapPanel";
-import { VisitTicket } from "@/components/VisitTicket";
-import { FindUs } from "@/components/FindUs";
-import { Spotlight } from "@/components/graphic/Spotlight";
+import { VisitStatus } from "@/components/VisitStatus";
+import { Button } from "@/components/Button";
 import { IconInstagram } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Visit",
-  description: `Find ${business.fullName} in ${business.suburb.value}.`,
+  description: `${business.fullName}: ${business.address.value}. Open ${business.hours.value.map((r) => `${r.days} ${r.open} – ${r.close}`).join(", ")}.`,
   alternates: { canonical: "/visit/" },
 };
 
-/** Visit: the condensed title with a pill; on the dark stage, the illustrated St Clair map in an arch window and the visit ticket (address, live hours, the stub to tear off for directions); how to find us. */
-export default function VisitPage() {
-  // "Find us in St Clair." over two lines
-  const words = site.about.close.replace(/\.$/, "").split(" ");
-  const findTitle = [words.slice(0, 2).join(" "), words.slice(2).join(" ")];
-  return (
-    <main className="vs">
-      <header className="split-head container">
-        <div>
-          <p className="label">Visit</p>
-          <h1 id="visit-title" className="cond cond-xl vs-title">
-            <span className="vs-line">
-              {findTitle[0]} <Pill image={clipImages.pills.beans} eager />
-            </span>{" "}
-            <span className="vs-line tone-sand">{findTitle[1]}</span>
-          </h1>
-        </div>
-        {opening.visitNotice && (
-          <p className="split-intro vs-opening" data-testid="visit-opening">
-            {site.visit.opening}{" "}
-            <a href={business.instagramUrl} target="_blank" rel="noreferrer" className="text-link vs-ig">
-              <IconInstagram size={15} />
-              {business.instagramHandle}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </p>
-        )}
-      </header>
-      {/* the map and the ticket, on the dark stage under one light */}
-      <Spotlight as="section" className="vs-stage" aria-label="Map, address and hours" pool={false}>
-        <div className="vs-wall container">
-          <MapPanel href={business.mapsUrl} label={site.visit.title} />
-          <VisitTicket />
-        </div>
-      </Spotlight>
+/** the real shop, painted (the footer's 3:2 painting), in the arch */
+const PHOTO = [480, 768, 1080];
 
-      <section className="vs-find container" aria-labelledby="find-title" data-testid="visit-find">
-        <h2 id="find-title" className="cond cond-l vs-find-title">
-          How to find us
+/**
+ * Visit, after Lumi Lane's Visit page: the arrival (a kicker, the big title with one italic accent, a
+ * deck line, the facts in ruled rows: address, hours with the live open/closed line, Instagram; Book a
+ * table and Get directions), the shop in an arch beside it with a caption; then the illustrated St Clair
+ * map with the pin on 408 Cheltenham Parade; then how to find us, and get in touch.
+ */
+export default function VisitPage() {
+  const v = site.visit;
+  return (
+    <main className="vsl">
+      <section className="vsl-arrival container" aria-labelledby="visit-title">
+        <div className="vsl-intro">
+          <p className="vsl-kicker">{v.kicker}</p>
+          <h1 className="vsl-title" id="visit-title">
+            {v.heading[0]} <em>{v.heading[1]}</em>
+          </h1>
+          <p className="vsl-deck">{v.deck}</p>
+          {opening.visitNotice && (
+            <p className="vsl-opening" data-testid="visit-opening">
+              {v.opening}{" "}
+              <a href={business.instagramUrl} target="_blank" rel="noreferrer" className="vsl-link">
+                {business.instagramHandle}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          )}
+          <dl className="vsl-facts" data-testid="visit-facts">
+            <div>
+              <dt>{v.labels.address}</dt>
+              <dd>
+                <address data-testid="visit-address">{business.address.value}</address>
+              </dd>
+            </div>
+            <div>
+              <dt>{v.labels.hours}</dt>
+              <dd>
+                <ul className="vsl-hours">
+                  {business.hours.value.map((row) => (
+                    <li key={row.days}>
+                      <span>{row.days}</span>
+                      <span className="price">
+                        {row.open} – {row.close}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <VisitStatus />
+              </dd>
+            </div>
+            <div>
+              <dt>{v.labels.follow}</dt>
+              <dd>
+                <a href={business.instagramUrl} target="_blank" rel="noreferrer" className="vsl-link vsl-ig">
+                  <IconInstagram size={16} />
+                  <span data-no-tr="">{business.instagramHandle}</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <div className="vsl-actions">
+            <Button href={business.mapsUrl} external target="_blank" rel="noreferrer" data-testid="visit-directions">
+              {v.directions}
+            </Button>
+            <Button href="/book/" variant="secondary">
+              {site.clip.book}
+            </Button>
+          </div>
+        </div>
+        <figure className="vsl-photo">
+          <div className="vsl-arch">
+            <picture>
+              <source type="image/avif" srcSet={PHOTO.map((w) => `/img/footer/sole-footer-real-3x2-${w}.avif ${w}w`).join(", ")} sizes="(max-width: 899px) 92vw, 44vw" />
+              <source type="image/webp" srcSet={PHOTO.map((w) => `/img/footer/sole-footer-real-3x2-${w}.webp ${w}w`).join(", ")} sizes="(max-width: 899px) 92vw, 44vw" />
+              <img src="/img/footer/sole-footer-real-3x2-1080.webp" width={1080} height={720} alt="The ŚOLE shopfront at St Clair Village, painted" />
+            </picture>
+          </div>
+          <figcaption>{v.photoCaption}</figcaption>
+        </figure>
+      </section>
+
+      <section className="vsl-map container" aria-labelledby="map-title">
+        <h2 id="map-title" className="vsl-h2">
+          {v.mapTitle}
         </h2>
-        <FindUs />
+        <MapPanel href={business.mapsUrl} label={business.address.value} />
+        <div className="vsl-way" data-testid="visit-find">
+          <h2 className="vsl-h2">
+            {v.findTitle[0]} <em>{v.findTitle[1]}</em>
+          </h2>
+          <ol className="vsl-steps">
+            {findUs.value.map((line, i) => (
+              <li key={line}>
+                <span className="vsl-step-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {line}
+              </li>
+            ))}
+          </ol>
+          <a href={business.mapsUrl} target="_blank" rel="noreferrer" className="vsl-link vsl-maps">
+            {v.mapsLink}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </section>
+
+      <section className="vsl-details container" aria-label={`${v.findTitle.join(" ")} · ${v.touchTitle.join(" ")}`}>
+        <div className="vsl-touch">
+          <h2 className="vsl-h2">
+            {v.touchTitle[0]} <em>{v.touchTitle[1]}</em>
+          </h2>
+          <ul className="vsl-social">
+            <li>
+              <a href={business.instagramUrl} target="_blank" rel="noreferrer">
+                <span>{v.labels.follow}</span>
+                <span data-no-tr="">{business.instagramHandle}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
   );

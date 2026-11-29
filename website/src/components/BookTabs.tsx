@@ -1,10 +1,20 @@
 "use client";
 
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
-import { type BookKind, carry } from "@/lib/bookCarry";
-import { CupCrew } from "@/components/CupCrew";
+import { site } from "@/lib/content";
 
-export type BookType = BookKind;
+export type BookType = "table" | "function" | "catering";
+/** the tabs, grouped: at ŚOLE (a table, a function) and at your place (catering) */
+const GROUPS: Array<[string, Array<[BookType, string]>]> = [
+  [
+    site.book.groups.here,
+    [
+      ["table", "Table"],
+      ["function", "Function"],
+    ],
+  ],
+  [site.book.groups.away, [["catering", "Catering"]]],
+];
 
 // the tab lives in the URL (?type=table|function|catering) so it can be linked to
 const listeners = new Set<() => void>();
@@ -21,73 +31,48 @@ const read = (): BookType => {
   return type === "function" || type === "catering" ? type : "table";
 };
 
-const show = (next: BookType) => {
+/** switch tab from anywhere on /book (the suggestion cards); what was typed carries over (lib/book-draft) */
+export function goToBookTab(next: BookType) {
   window.history.replaceState(null, "", next === "table" ? "/book/" : `/book/?type=${next}`);
   listeners.forEach((l) => l());
-};
+  window.dispatchEvent(new Event("book:tab"));
+}
 
-const GROUPS: Array<{ label: string; tabs: Array<[BookType, string]> }> = [
-  {
-    label: "At ŚOLE",
-    tabs: [
-      ["table", "Table"],
-      ["function", "Function"],
-    ],
-  },
-  { label: "At your place", tabs: [["catering", "Catering"]] },
-];
-
-/**
- * Book: the tabs grouped "At ŚOLE" (Table · Function) and "At your place"
- * (Catering), the questions one at a time on the left, and on the right the
- * cup crew under the spotlight, one mascot per guest. Guests, day, time and
- * name carry over between the tabs.
- */
+/** At ŚOLE: Table · Function, and At your place: Catering, at the top of /book. Table is the default. */
 export function BookTabs({ table, fn, catering }: { table: ReactNode; fn: ReactNode; catering: ReactNode }) {
   const type = useSyncExternalStore(subscribe, read, () => "table" as BookType);
-  // the panel fades in when the tab changes, not on the first paint (it is the page's largest text)
-  const [seen, setSeen] = useState(type);
-  const [switched, setSwitched] = useState(false);
-  if (type !== seen) {
-    setSeen(type);
-    setSwitched(true);
-  }
-
+  // the swap animation plays only when the visitor changes tab, never on the first paint
+  const [changed, setChanged] = useState(false);
   useEffect(() => {
-    carry.set({ kind: type });
-  }, [type]);
-
-  // another tab asks to take over (a 9th guest at a table makes it a function)
-  useEffect(() => {
-    const onKind = (event: Event) => show((event as CustomEvent<BookType>).detail);
-    window.addEventListener("sole:book-kind", onKind);
-    return () => window.removeEventListener("sole:book-kind", onKind);
+    const onTab = () => setChanged(true);
+    window.addEventListener("book:tab", onTab);
+    return () => window.removeEventListener("book:tab", onTab);
   }, []);
-
+  const choose = (next: BookType) => goToBookTab(next);
   return (
-    <div className="bk container">
-      <div className="bk-main">
-        <div className="bk-tabs" role="tablist" aria-label="What would you like to book?" data-testid="book-tabs">
-          {GROUPS.map((group) => (
-            <div key={group.label} className="bk-group">
-              <span className="bk-group-label" aria-hidden="true">
-                {group.label}
-              </span>
-              <div className="bk-group-tabs">
-                {group.tabs.map(([key, label]) => (
-                  <button key={key} type="button" role="tab" id={`book-tab-${key}`} aria-selected={type === key} aria-controls="book-panel" onClick={() => key !== type && show(key)} data-testid={`book-tab-${key}`}>
-                    {label}
-                  </button>
-                ))}
-              </div>
+    <>
+      <div className="bk-tabs" role="tablist" aria-label="What would you like to book?" data-testid="book-tabs">
+        {GROUPS.map(([group, tabs]) => (
+          <div key={group} className="bk-tabgroup" role="none" data-testid="book-tabgroup">
+            <span className="bk-tabgroup-label" aria-hidden="true">
+              {group}
+            </span>
+            <div className="bk-tabgroup-tabs" role="none">
+              {tabs.map(([key, label]) => (
+                <button key={key} type="button" role="tab" id={`book-tab-${key}`} aria-selected={type === key} aria-controls="book-panel" onClick={() => choose(key)} data-testid={`book-tab-${key}`}>
+                  {label}
+                </button>
+              ))}
             </div>
-          ))}
-        </div>
-        <div id="book-panel" key={type} role="tabpanel" aria-labelledby={`book-tab-${type}`} data-type={type} data-enter={switched || undefined} data-testid="book-card" className="bk-panel">
+          </div>
+        ))}
+      </div>
+      <div id="book-panel" role="tabpanel" aria-labelledby={`book-tab-${type}`} data-type={type} data-testid="book-panel">
+        {/* a change of tab cross-fades and slides the new form and scene in */}
+        <div key={type} className={changed ? "bk-swap" : undefined}>
           {type === "table" ? table : type === "function" ? fn : catering}
         </div>
       </div>
-      <CupCrew />
-    </div>
+    </>
   );
 }

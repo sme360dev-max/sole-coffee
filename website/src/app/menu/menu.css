@@ -419,21 +419,6 @@ html:has(.nav[data-hidden]) .mtool {
 .add-round:active {
   transform: scale(0.94);
 }
-/* live mode: marked sold out in the admin; plain small caps, no badge */
-.add-soldout {
-  font-family: var(--font-jost-medium), var(--font-jost), sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--gold-deep, #84643a);
-}
-.add-soldout.add-soldout--round {
-  padding: 7px 10px 6px;
-  background: var(--ivory);
-  border-radius: 2px;
-  color: var(--burgundy);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
-}
 .add-round:focus-visible {
   outline: 2px solid var(--ivory);
   outline-offset: 2px;
@@ -932,3 +917,476 @@ html:has(.nav[data-hidden]) .mtool {
   }
 }
 
+
+/* ───────────────────────── Round 11: the menu on cream, easy to read ─────────────────────────
+   The list sits on a cream section; the category bar is a row of pill chips (the current one
+   filled burgundy), sticky under the top bar; the cards are white with a soft shadow, the name
+   and price in burgundy, the description in dark grey. The photos keep their top light. */
+
+.mapp {
+  position: relative;
+  background: #f3e8dc;
+  color: var(--ink);
+}
+/* the bar: cream, the chips in a row; on phones it scrolls sideways with snap, search and sort below */
+.mapp .mtool {
+  background-color: rgb(243 232 220 / 0.97);
+  border-bottom: 1px solid rgb(91 18 32 / 0.12);
+}
+.mapp .mtool-inner {
+  gap: 10px 1.5rem;
+  padding-block: 12px;
+}
+.mapp .mtabs {
+  margin-left: 0;
+}
+.mapp .mtabs-row {
+  gap: 8px;
+  padding: 2px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+}
+.mapp .mtabs-row li {
+  scroll-snap-align: start;
+}
+.mapp .mtab {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(91 18 32 / 0.45);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--burgundy);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.mapp .mtab::after {
+  display: none;
+}
+.mapp .mtab:hover:not(:disabled) {
+  background: rgb(91 18 32 / 0.08);
+  color: var(--burgundy);
+}
+.mapp .mtab[aria-current] {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+.mapp .mtab:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
+.mapp .msearch-input,
+.mapp .msort select {
+  color: var(--ink);
+  border-color: rgb(91 18 32 / 0.3);
+}
+.mapp .msearch-input::placeholder {
+  color: rgb(30 26 24 / 0.55);
+}
+.mapp .msearch-icon,
+.mapp .msort {
+  color: var(--burgundy);
+  stroke: var(--burgundy);
+}
+.mapp .msort option {
+  background: #fffaf3;
+  color: var(--ink);
+}
+.mapp .mcount,
+.mapp .note {
+  color: rgb(30 26 24 / 0.72);
+}
+.mapp .mgroup-head {
+  border-bottom-color: rgb(91 18 32 / 0.15);
+}
+.mapp .mgroup-title {
+  color: var(--burgundy);
+}
+.mapp .tiles-sub {
+  color: var(--gold-deep);
+}
+.mapp .mlist {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+/* a card: white, a soft shadow */
+.mapp .tile {
+  padding: 8px 8px 14px;
+  border-radius: 16px;
+  background: #fffdf9;
+  box-shadow: 0 1px 2px rgb(91 18 32 / 0.06), 0 10px 24px -14px rgb(91 18 32 / 0.28);
+}
+.mapp .tile-body {
+  padding-inline: 4px;
+}
+.mapp .tile-line,
+.mapp .tile-open,
+.mapp .tile-price {
+  color: var(--burgundy);
+}
+.mapp .tile-open:hover {
+  color: var(--burgundy-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.mapp .tile-desc {
+  color: #4a413c;
+}
+.mapp .tile-cat {
+  color: var(--gold-deep);
+}
+.mapp .tile-hit {
+  background: rgb(176 141 87 / 0.3);
+}
+/* the + : burgundy with a cream icon */
+.mapp .add-round {
+  color: var(--ivory);
+}
+.mapp .add-round::before {
+  background: var(--burgundy);
+  box-shadow: 0 2px 8px rgb(91 18 32 / 0.35);
+}
+.mapp .add-round:focus-visible {
+  outline-color: var(--burgundy);
+}
+/* no photo: a soft cream-to-blush ground, the name in burgundy */
+.mapp .tile[data-photo="false"] .tile-img {
+  background: linear-gradient(160deg, #fbf3ea 0%, #f1dcd2 55%, #e6c3bd 100%);
+}
+.mapp .tile[data-photo="false"] .tile-img::before {
+  display: none;
+}
+.mapp .tile-type {
+  background: none;
+}
+.mapp .tile-type-name {
+  color: var(--burgundy);
+}
+.mapp .tile-type-cat {
+  color: var(--gold-deep);
+}
+.mapp .tile[data-photo="false"] .tile-cone {
+  background: radial-gradient(ellipse 32% 105% at 50% -6%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.2) 55%, rgb(255 255 255 / 0) 100%);
+}
+.mapp .mempty,
+.mapp .mempty * {
+  color: var(--ink);
+}
+@media (max-width: 899px) {
+  .mapp .mtabs {
+    width: 100%;
+  }
+  .mapp .mtool-end {
+    width: 100%;
+  }
+}
+.mapp .tile-type {
+  padding: 12px 12px 58px;
+}
+
+/* ───────────────────────── Round 12: categories on the left, search and sort above the grid ───────────────────────── */
+.mapp .mlayout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+/* the list: sticky, text only, a small grey count, a brass bar beside the current one */
+.mapp .mtabs {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  width: auto;
+  margin: 0;
+}
+.mapp .mtabs-row {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 0 14px;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+.mapp .mtabs-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgb(91 18 32 / 0.12);
+}
+.mapp .mtab {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: rgb(30 26 24 / 0.78);
+  text-align: left;
+}
+.mapp .mtab:hover:not(:disabled) {
+  background: none;
+  color: var(--burgundy);
+}
+.mapp .mtab[aria-current] {
+  background: none;
+  color: var(--burgundy);
+  font-weight: 500;
+}
+.mtab-n {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: rgb(30 26 24 / 0.5);
+}
+.mtab-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: var(--h, 44px);
+  background: var(--gold);
+  transform: translate3d(0, var(--y, 0), 0);
+  transition: transform 0.35s var(--ease-out), opacity 0.2s;
+  pointer-events: none;
+}
+/* the search row, sticky above the grid */
+.mapp .mtool {
+  top: calc(var(--nav-h) + 12px);
+  margin-bottom: 1.4rem;
+  border: 0;
+  background: rgb(243 232 220 / 0.96);
+}
+.mapp .mtool-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 10px 0;
+}
+.msearch-wrap {
+  flex: 1;
+  max-width: 460px;
+}
+.mapp .msearch {
+  width: 100%;
+}
+.mapp .msearch-input {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 2.4rem 2.2rem;
+  border: 1px solid rgb(91 18 32 / 0.25);
+  border-radius: 999px;
+  background: #fffdf9;
+}
+.mapp .msearch-icon {
+  left: 0.9rem;
+}
+.mapp .mcount {
+  margin-top: 0.4rem;
+  padding-left: 1rem;
+  font-size: 0.78rem;
+}
+.msort {
+  position: relative;
+}
+.msort-btn {
+  min-height: 44px;
+  padding: 0 0.4rem;
+  font-size: 0.9rem;
+  color: rgb(30 26 24 / 0.7);
+  white-space: nowrap;
+}
+.msort-btn b {
+  font-weight: 500;
+  color: var(--burgundy);
+}
+.msort-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 40;
+  min-width: 170px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #fffdf9;
+  box-shadow: 0 14px 30px -14px rgb(30 26 24 / 0.45), 0 0 0 1px rgb(91 18 32 / 0.12);
+  animation: lang-in 0.18s var(--ease-out) both;
+}
+.msort-pop button {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  text-align: left;
+  color: var(--ink);
+}
+.msort-pop button:hover,
+.msort-pop button[aria-selected="true"] {
+  background: rgb(91 18 32 / 0.08);
+  color: var(--burgundy);
+}
+.mapp .mlist {
+  padding-inline: 0;
+}
+@media (min-width: 1024px) {
+  .mapp .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* tablet, phones: a sideways row of text tabs under the nav, the brass underline sliding; search and sort below */
+@media (max-width: 1023px) {
+  .mapp .mlayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 0;
+  }
+  .mapp .mtabs {
+    top: var(--nav-h);
+    z-index: 31;
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+    background: rgb(243 232 220 / 0.97);
+    border-bottom: 1px solid rgb(91 18 32 / 0.12);
+  }
+  .mapp .mtabs-row {
+    display: flex;
+    gap: 1.2rem;
+    padding: 0;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .mapp .mtabs-row::before {
+    display: none;
+  }
+  .mapp .mtab {
+    width: auto;
+    white-space: nowrap;
+    min-height: 48px;
+    align-items: center;
+  }
+  .mtab-bar {
+    top: auto;
+    bottom: 0;
+    width: var(--w, 40px);
+    height: 2px;
+    transform: translate3d(var(--x, 0), 0, 0);
+  }
+  .mapp .mtool {
+    position: static;
+    margin-bottom: 0.6rem;
+  }
+  .mapp .mtool-inner {
+    flex-wrap: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mtab-bar {
+    transition: none;
+  }
+}
+@media (max-width: 479px) {
+  .mapp .msearch-input {
+    padding-right: 0.8rem;
+    font-size: 0.92rem;
+  }
+  .msort-btn {
+    font-size: 0.82rem;
+  }
+}
+
+/* ───────────────────────── Round 14: a minimal category list; search not sticky ───────────────────────── */
+.mapp .mtool {
+  position: static;
+  background: none;
+}
+.mtabs-title {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .mapp .mlayout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .mtabs-title {
+    display: block;
+    margin-bottom: 1rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--burgundy);
+  }
+  .mapp .mtabs-row {
+    gap: 14px;
+    padding: 0 0 0 16px;
+  }
+  .mapp .mtabs-row::before {
+    display: block;
+  }
+  .mapp .mtab {
+    justify-content: space-between;
+    min-height: 32px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 18px;
+    color: rgb(30 26 24 / 0.82);
+    transition: color 0.2s var(--ease);
+  }
+  .mapp .mtab:hover:not(:disabled):not([aria-current]) {
+    color: var(--ink);
+  }
+  .mapp .mtab[aria-current] {
+    color: var(--burgundy);
+    font-weight: 600;
+  }
+  .mapp .mtab .mtab-n {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: rgb(30 26 24 / 0.5);
+  }
+  .mtab-bar {
+    left: 0;
+    width: 2px;
+    border-radius: 0;
+    background: var(--gold);
+  }
+}
+/* the section titles: the serif, sentence case, burgundy */
+.mapp .mgroup-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--burgundy);
+}
+
+/* live mode: marked sold out in the admin; plain small caps, no badge */
+.add-soldout {
+  font-family: var(--font-jost-medium), var(--font-jost), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-deep, #84643a);
+}
+.add-soldout.add-soldout--round {
+  padding: 7px 10px 6px;
+  background: var(--ivory);
+  border-radius: 2px;
+  color: var(--burgundy);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
