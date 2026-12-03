@@ -7,7 +7,7 @@ import { Badge } from "@/components/home/landing/Badge";
 import { FindMap } from "@/components/home/landing/FindMap";
 import { MenuTickets } from "@/components/home/landing/MenuTickets";
 import { Doodle } from "@/components/home/landing/Doodles";
-import { Beam, Frame, GoldDust, Ribbon } from "@/components/home/landing/HeroLuxe";
+import { Beam, Frame, GoldDust } from "@/components/home/landing/HeroLuxe";
 import { HeroIntro } from "@/components/home/landing/HeroIntro";
 import { EndingCollage, EndingTable } from "@/components/home/landing/EndingScene";
 import { LandingMotion } from "@/components/home/landing/LandingMotion";
@@ -46,14 +46,11 @@ const FOIL = { sheenClassName: s.sheen };
  * Once the "lights on" entrance has been seen this session (HeroIntro), the hero opens on its
  * final state: every entrance animation off, and the sheen's first sweep comes sooner.
  */
-const INTRO_SEEN_CSS = `${[s.dimmer, s.beam, s.dust, s.dishIn, s.dishShadow, s.dishShadowCss, s.steam, s.letter, s.cast, s.floatIn, s.bokehIn, s.ribbon, s.frameRail, s.frameLabel, s.status, s.heroFoot, s.badge, s.scrollCue]
+const INTRO_SEEN_CSS = `${[s.dimmer, s.beam, s.dust, s.dishIn, s.dishShadow, s.dishShadowCss, s.steam, s.letter, s.cast, s.floatIn, s.bokehIn, s.frameRail, s.frameLabel, s.status, s.heroFoot, s.badge, s.scrollCue]
   .map((c) => `.${c}`)
   .join(",")},.${s.frameCorner} path,.${s.accentDoodle} path{animation:none!important}.${s.sheen}{animation-delay:.5s!important}`;
 /** the hero's own words for the marquee under it, so the two bands never repeat each other */
 const marqueeWords = [copy.badge[0], ...infoFacts.slice(0, 3)];
-
-/** the oversized script on the hero's wall: one long line, shifted per row so each row starts elsewhere */
-const wallLine = Array.from({ length: 3 }, () => copy.heroWall.join(" · ")).join(" · ");
 
 /** three thin wisps of steam over the cup (SVG, softly blurred) */
 function Steam() {
@@ -198,14 +195,7 @@ export default function HomePage() {
 
       {/* 1 · hero */}
       <section className={s.hero} data-hero="" data-loops="" data-testid="landing-hero" aria-labelledby="landing-title">
-        {/* the wall: oversized script lettering drifting very slowly, then the vignette and the pointer's warm light */}
-        <div className={s.wall} aria-hidden="true">
-          {[0, 1, 2].map((row) => (
-            <p key={row} className={s.wallRow} style={vars({ "--row": row })}>
-              {wallLine}
-            </p>
-          ))}
-        </div>
+        {/* the vignette and the pointer's warm light */}
         <div className={s.vignette} aria-hidden="true" />
         <div className={s.pointerLight} data-pointer-light="" aria-hidden="true" />
         <Frame s={s} labels={copy.frameLabels} />
@@ -214,7 +204,7 @@ export default function HomePage() {
         <OpenStatus className={s.status} testId="hero-status" />
 
         {/* back to front: light pool, the spotlight, soft floats, the wordmark (and the cup's shadow on it),
-            the gold dust, the ribbon, sharp floats, the cup, the front piece of the L, the big floats,
+            the gold dust, sharp floats, the cup, the front piece of the L, the big floats,
             the depth-of-field beans */}
         <div className={s.stage}>
           <div className={s.pool} aria-hidden="true" />
@@ -224,7 +214,6 @@ export default function HomePage() {
             <span className="sr-only"> Coffee House &amp; Bar, St Clair</span>
           </h1>
           <GoldDust s={s} />
-          <Ribbon s={s} words={copy.ribbon} />
           <div className={s.dish} data-testid="hero-dish" data-dish="">
             <div className={s.dishPar} data-dish-real="">
               {heroDish.shadow ? (
@@ -334,7 +323,7 @@ export default function HomePage() {
           </span>
         </h2>
         </div>
-        <MenuTickets tickets={menuTickets} tryThis={copy.tryThis} />
+        <MenuTickets tickets={menuTickets} />
         <Link href="/menu/" className={s.pillCream} data-testid="full-menu">
           See the full menu <ArrowIcon className={s.pillArrow} />
         </Link>
@@ -363,7 +352,6 @@ export default function HomePage() {
                 <PinIcon className={s.pin} />
                 Find us
               </RiseLine>
-              <Doodle name="star" className={s.findStarDoodle} />
             </h2>
           </div>
           <FindMap href={business.mapsUrl} s={s} />

@@ -39,8 +39,6 @@ export type Float = { image: ImageAsset; layer: FloatLayer; x: number; y: number
 const float = (id: LandingImageId, layer: FloatLayer, rest: Omit<Float, "image" | "layer">): Float => ({ image: landingImage(id, ""), layer, ...rest });
 
 export const heroFloats: Float[] = [
-  float("float-rosemary", "back", { x: 31, y: 8, w: 7.2, d: 0.45, r: -14, bob: 6, t: 10.4, phone: false }),
-  float("float-bean-3", "back", { x: 71, y: 5, w: 3.8, d: 0.4, r: -26, bob: 6, t: 9.2, phone: false }),
   float("float-bean-1", "mid", { x: 15, y: 18, w: 6.2, d: 1.2, r: -18, bob: 12, t: 7.2, phone: true }),
   float("float-orange", "mid", { x: 85, y: 16, w: 9.5, d: 1.1, r: 14, bob: 10, t: 8.4, phone: true }),
   float("float-bean-2", "mid", { x: 69, y: 88, w: 5.4, d: 1.3, r: 24, bob: 14, t: 6.9, phone: true }),
@@ -146,18 +144,12 @@ export const landingCopy = {
   heroLines: ["A little European charm,", "a lot of soul.", "Coffee & brunch in St Clair."],
   /** the word in the lines that gets the yellow and the hand-drawn underline */
   heroAccent: "soul",
-  /** the oversized script lettering on the hero's wall */
-  heroWall: ["coffee", "brunch", "spritz", "st clair"],
   badge: ["Coffee House & Bar", "St Clair"],
-  /** the cream ribbon across the hero (LANDING-HERO-LUXE.md); the marquee under the hero uses the badge and the facts instead */
-  ribbon: ["Coffee", "Brunch", "Spritz", "St Clair"],
   /** the small labels on the hero's gold frame, one per corner (LANDING-HERO-LUXE.md) */
   frameLabels: { tl: "Est. 2026", tr: "Nº 408 · Cheltenham Pde", bl: "Coffee House & Bar", br: "St Clair · SA" },
   introStatement: "ŚOLE is a coffee house & bar in St Clair Village. Inspired by European cafés and Mediterranean hospitality. Come hungry, pull up a seat and stay a while.",
   /** the handwritten labels over the big titles */
   labels: { menu: "Fresh from the counter", find: "Come by", booking: "See you soon!" },
-  /** the doodled note pointing at the first ticket */
-  tryThis: "try this!",
   quickBook: "Quick book",
   menuTitle: ["Made to order", "The menu"],
   bookingTitle: ["Your table’s", "waiting"],
@@ -178,9 +170,8 @@ export const endingTable = {
  * r: the tilt; f: the scroll drift. `phone` keeps a tile on phones, above the title or below the CTAs.
  */
 export type CollageTile = {
-  kind: "card" | "polaroid" | "stub";
-  image?: ImageAsset;
-  lines?: [string, string];
+  kind: "card" | "polaroid";
+  image: ImageAsset;
   side: "l" | "r";
   x: number;
   y: number;
@@ -190,19 +181,16 @@ export type CollageTile = {
   phone?: "top" | "bottom";
 };
 
-const tile = (kind: CollageTile["kind"], id: LandingImageId | null, rest: Omit<CollageTile, "kind" | "image">): CollageTile => ({ kind, image: id ? landingImage(id, "") : undefined, ...rest });
+const tile = (kind: CollageTile["kind"], id: LandingImageId, rest: Omit<CollageTile, "kind" | "image">): CollageTile => ({ kind, image: landingImage(id, ""), ...rest });
 
+/** three a side: one real interior polaroid and two food cut-outs, evenly down each gutter */
 export const endingCollage: CollageTile[] = [
   // left gutter
-  tile("polaroid", "about-counter", { side: "l", x: -2.2, y: 3, w: 15, r: -7, f: 0.18, phone: "top" }),
-  tile("card", "menu-espresso-martini", { side: "l", x: 14.2, y: 15, w: 10, r: 6, f: 0.3 }),
-  tile("stub", null, { side: "l", x: 3, y: 41, w: 12, r: -4, f: 0.12, lines: ["Table 08", village] }),
-  tile("card", "menu-eggs-on-toast", { side: "l", x: 11.5, y: 54, w: 12.5, r: -8, f: 0.24, phone: "bottom" }),
-  tile("card", "float-orange", { side: "l", x: -2.5, y: 74, w: 11, r: 8, f: 0.34 }),
+  tile("polaroid", "about-counter", { side: "l", x: -1.5, y: 2, w: 14.5, r: -7, f: 0.18, phone: "top" }),
+  tile("card", "menu-espresso-martini", { side: "l", x: 12, y: 37, w: 11.5, r: 6, f: 0.28 }),
+  tile("card", "menu-eggs-on-toast", { side: "l", x: 1.5, y: 69, w: 12.5, r: -7, f: 0.22, phone: "bottom" }),
   // right gutter
-  tile("card", "menu-aperol-spritz", { side: "r", x: 13.5, y: 5, w: 10.5, r: -6, f: 0.26, phone: "top" }),
-  tile("card", "hero-croissant", { side: "r", x: -2, y: 12, w: 12.5, r: 9, f: 0.14 }),
-  tile("polaroid", "about-table", { side: "r", x: 9.5, y: 38, w: 14, r: 5, f: 0.2, phone: "bottom" }),
-  tile("stub", null, { side: "r", x: -1.5, y: 63, w: 11, r: 5, f: 0.1, lines: ["Brunch", `${shortTime(row.open)}–${shortTime(row.close)}`] }),
-  tile("card", "menu-focaccia", { side: "r", x: 10.5, y: 76, w: 13, r: -5, f: 0.3 }),
+  tile("card", "menu-aperol-spritz", { side: "r", x: 11.5, y: 4, w: 11.5, r: -6, f: 0.26, phone: "top" }),
+  tile("polaroid", "about-table", { side: "r", x: -1, y: 35, w: 14, r: 5, f: 0.18, phone: "bottom" }),
+  tile("card", "menu-focaccia", { side: "r", x: 11, y: 71, w: 12.5, r: -5, f: 0.3 }),
 ];

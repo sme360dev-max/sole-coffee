@@ -8,7 +8,7 @@ import { createThrowables, type Throwables } from "./throwables";
  * The homepage's motion, in one place, on one rAF loop that only runs while something
  * is still moving (passive listeners; layout is read only when measuring, never in the loop):
  *  - pointer parallax in the hero and the hero's scroll-out (--px, --py, --hp on the hero): the
- *    layers (wall, soft floats, letters and the cup's shadow on them, sharp floats, cup, the
+ *    layers (soft floats, letters and the cup's shadow on them, sharp floats, cup, the
  *    front piece of the L, big floats, depth-of-field beans) each move at their own depth in CSS;
  *  - a soft warm light follows a fine pointer across the hero, easing behind it;
  *  - the sharp floats near the pointer drift away a little (--rx, --ry on each float);

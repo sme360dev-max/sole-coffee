@@ -3,7 +3,6 @@ import { Picture } from "@/components/Picture";
 import type { ImageAsset } from "@/lib/content";
 import { endingCollage, endingTable, type CollageTile } from "@/lib/home-landing";
 import { Doodle } from "./Doodles";
-import { Star } from "./Star";
 
 type Styles = Record<string, string>;
 
@@ -48,17 +47,6 @@ export function EndingTable({ s }: { s: Styles }) {
 }
 
 function TileFace({ tile, s }: { tile: CollageTile; s: Styles }) {
-  if (tile.kind === "stub") {
-    const [a, b] = tile.lines ?? ["", ""];
-    return (
-      <div className={s.tileStub}>
-        <span>{a}</span>
-        <Star className={s.tileStubStar} />
-        <span>{b}</span>
-      </div>
-    );
-  }
-  if (!tile.image) return null;
   return (
     <div className={tile.kind === "polaroid" ? s.tilePolaroid : s.tileCard}>
       <Picture image={tile.image} sizes={tile.kind === "polaroid" ? "(max-width: 699px) 40vw, 15vw" : "(max-width: 699px) 34vw, 13vw"} alt="" />
@@ -67,7 +55,7 @@ function TileFace({ tile, s }: { tile: CollageTile; s: Styles }) {
 }
 
 /**
- * The pinboard round the table: tilted cards, polaroids and ticket stubs in both gutters.
+ * The pinboard round the table: three tilted tiles a side (a polaroid and two cut-out cards).
  * They fly in from the edges once (staggered), then drift with the scroll at their own speed.
  * Phones keep four: two above the title, two below the buttons.
  */
@@ -80,7 +68,7 @@ export function EndingCollage({ s }: { s: Styles }) {
           className={`${s.tile} ${tile.side === "l" ? s.tileLeft : s.tileRight}`}
           data-sticker={tile.f}
           data-phone={tile.phone}
-          style={{ "--x": tile.x, "--y": tile.y, "--w": tile.w, "--r": `${tile.r}deg`, "--i": i % 5 } as CSSProperties}
+          style={{ "--x": tile.x, "--y": tile.y, "--w": tile.w, "--r": `${tile.r}deg`, "--i": i % 3 } as CSSProperties}
         >
           <div className={s.tileFly}>
             <div className={s.tileTilt}>

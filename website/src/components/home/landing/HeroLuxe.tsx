@@ -1,9 +1,8 @@
 import type { CSSProperties } from "react";
-import { Star } from "./Star";
 
 /**
  * The hero's luxe layer (LANDING-HERO-LUXE.md): the art-deco gold frame with its corner labels,
- * the spotlight beam, the gold dust drifting in it, and the diagonal ribbon. All of them are
+ * the spotlight beam, and the gold dust drifting in it. All of them are
  * drawn in CSS/SVG and moved by transform and opacity only; the timings live in the CSS.
  */
 type S = Readonly<Record<string, string>>;
@@ -124,30 +123,6 @@ export function Beam({ s }: { s: S }) {
   return (
     <div className={s.beamWrap} aria-hidden="true">
       <div className={s.beam} />
-    </div>
-  );
-}
-
-/** the cream ribbon across the hero's lower third: behind the cup, in front of the letters */
-export function Ribbon({ s, words }: { s: S; words: string[] }) {
-  const run = (rep: number) => (
-    <span className={s.ribbonRun} key={rep}>
-      {[0, 1, 2, 3, 4, 5].map((r) =>
-        words.map((word) => (
-          <span key={`${r}-${word}`} className={s.ribbonWord}>
-            {word}
-            <Star className={s.ribbonStar} />
-          </span>
-        )),
-      )}
-    </span>
-  );
-  return (
-    <div className={s.ribbon} aria-hidden="true">
-      <div className={s.ribbonTrack}>
-        {run(0)}
-        {run(1)}
-      </div>
     </div>
   );
 }

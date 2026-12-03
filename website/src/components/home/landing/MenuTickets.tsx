@@ -6,11 +6,10 @@ import { Picture } from "@/components/Picture";
 import { LivePrice } from "@/components/LivePrice";
 import type { MenuTicket } from "@/lib/home-landing";
 import s from "@/app/home-landing.module.css";
-import { Doodle } from "./Doodles";
 import { ArrowIcon, Star } from "./Star";
 
 const TILTS = [-3, 2.2, -1.6, 2.8];
-/** the ticket that gets the doodles and the HOUSE FAVOURITE badge (the Espresso Martini) */
+/** the ticket that gets the HOUSE FAVOURITE badge (the Espresso Martini) */
 const FAVOURITE = 0;
 
 /** the drawn ✱ (as in Star), for inside an svg */
@@ -54,7 +53,7 @@ function FavouriteBadge() {
  * goes well with. The front and the back are each a real button (aria-pressed); only
  * one ticket is turned at a time, and the face turned away is inert.
  */
-export function MenuTickets({ tickets, tryThis }: { tickets: MenuTicket[]; tryThis: string }) {
+export function MenuTickets({ tickets }: { tickets: MenuTicket[] }) {
   const [flipped, setFlipped] = useState<string | null>(null);
   const toggle = (id: string) => setFlipped((current) => (current === id ? null : id));
 
@@ -65,12 +64,6 @@ export function MenuTickets({ tickets, tryThis }: { tickets: MenuTicket[]; tryTh
         const favourite = i === FAVOURITE;
         return (
           <li key={ticket.id} className={s.ticket} style={{ "--tilt": `${TILTS[i]}deg`, "--i": i } as CSSProperties} data-flipped={turned || undefined} data-tilt="">
-            {favourite && (
-              <span className={s.tryNote} aria-hidden="true">
-                <span className={s.tryText}>{tryThis}</span>
-                <Doodle name="arrow" className={s.tryArrow} />
-              </span>
-            )}
             {favourite && <FavouriteBadge />}
             <div className={s.ticketInner}>
               <button
@@ -93,11 +86,8 @@ export function MenuTickets({ tickets, tryThis }: { tickets: MenuTicket[]; tryTh
                   <span className={s.ticketDesc}>{ticket.description}</span>
                 </span>
                 <span className={s.ticketFoot}>
-                  <span className={s.moneyWrap}>
-                    {/* the admin's price in live mode, menu.json's in the demo */}
-                    <LivePrice id={ticket.id} price={ticket.amount} className={s.price} />
-                    {favourite && <Doodle name="circle" className={s.circleDoodle} />}
-                  </span>
+                  {/* the admin's price in live mode, menu.json's in the demo */}
+                  <LivePrice id={ticket.id} price={ticket.amount} className={s.price} />
                   <span className={s.barcode} aria-hidden="true" />
                 </span>
               </button>

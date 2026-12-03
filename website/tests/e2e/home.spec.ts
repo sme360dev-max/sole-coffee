@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("home: the landing", () => {
-  test("hero: the official wordmark, the dish, seven floats (no sugar cube), the live status, the badge and both CTAs", async ({ page }) => {
+  test("hero: the official wordmark, the dish, five floats (no sugar cube), the live status, the badge and both CTAs", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     const hero = page.getByTestId("landing-hero");
     // the official outlines, split into Ś O L E (never typed)
@@ -9,7 +9,7 @@ test.describe("home: the landing", () => {
     await expect(wordmark).toHaveAttribute("aria-label", "ŚOLE");
     await expect(wordmark.locator(":scope > path")).toHaveCount(4);
     await expect(page.getByTestId("hero-dish").locator("img").last()).toBeVisible();
-    await expect(hero.locator("[style*='--bob']")).toHaveCount(7);
+    await expect(hero.locator("[style*='--bob']")).toHaveCount(5);
     await expect(page.locator("img[src*='sugar']")).toHaveCount(0);
     // the display face is really Bricolage Grotesque (the homepage's own @font-face)
     expect(await hero.locator("[class*=heroLines]").evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"Landing Bricolage"/);
@@ -37,7 +37,7 @@ test.describe("home: the landing", () => {
     await expect(page.getByTestId("footer")).toBeAttached();
   });
 
-  for (const [width, height, floats] of [[390, 844, 5], [768, 1024, 7], [1024, 768, 7]] as const) {
+  for (const [width, height, floats] of [[390, 844, 5], [768, 1024, 5], [1024, 768, 5]] as const) {
     test(`${width}px: no sideways overflow, ${floats} floats`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/", { waitUntil: "networkidle" });
@@ -127,8 +127,10 @@ test.describe("home: the landing", () => {
     await expect.poll(() => table.getByRole("img", { name: /Reserved card/ }).evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/table-reserved-\d+\.(avif|webp)$/);
     await expect(page.locator("[data-ending] svg circle")).toHaveCount(0);
     const tiles = page.getByTestId("ending-collage").locator("[data-sticker]");
-    await expect(tiles).toHaveCount(10);
-    await expect(page.getByTestId("ending-collage")).toContainText("Table 08");
+    // three a side: a polaroid and two cut-outs, no ticket stubs
+    await expect(tiles).toHaveCount(6);
+    await expect(page.getByTestId("ending-collage").locator("[class*=tilePolaroid]")).toHaveCount(2);
+    await expect(page.getByTestId("ending-collage")).not.toContainText("Table 08");
     await expect(page.getByTestId("booking-book")).toHaveText("Quick book");
     await expect(page.getByTestId("booking-status")).toHaveText(/^(Open now · until \dpm|Closed · opens .*\dam)$/);
     // no tile covers the title, the buttons or the table
@@ -192,7 +194,7 @@ test.describe("home: the landing", () => {
     await context.close();
   });
 
-  test("hero depth: the cup between two layers of the wordmark, its shadow on the letters, floats at three depths", async ({ page }) => {
+  test("hero depth: the cup between two layers of the wordmark, its shadow on the letters, sharp floats around it", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     const hero = page.getByTestId("landing-hero");
     // the front layer is the official L outline again (not retyped), over the cup, clipped to a piece
@@ -204,12 +206,10 @@ test.describe("home: the landing", () => {
     expect(await z(page.getByTestId("hero-dish"))).toBeGreaterThan(await z(hero.locator("h1")));
     // the cup's shadow falls on the letters, in both layers
     await expect(hero.locator("svg image[href*='hero-cappuccino']")).toHaveCount(2);
-    // three depths: two soft ones behind the letters (not throwable), sharp ones throwable
-    await expect(hero.locator("[data-layer=back]")).toHaveCount(2);
-    await expect(hero.locator("[data-layer=back][data-drag]")).toHaveCount(0);
+    // no soft ones behind the letters any more (LANDING-CLEAN-LIGHT.md); the sharp ones are throwable
+    await expect(hero.locator("[data-layer=back]")).toHaveCount(0);
     await expect(hero.locator("[data-layer=mid][data-drag]")).toHaveCount(3);
     await expect(hero.locator("[data-layer=front][data-drag]")).toHaveCount(2);
-    expect(await hero.locator("[data-layer=back] img").first().evaluate((el) => getComputedStyle(el).filter)).toContain("blur");
     // depth of field: big blurred beans at the edges, never over the lines, the buttons or the status
     await expect(hero.locator("[class*=bokeh][data-side]")).toHaveCount(2);
     const clash = await page.evaluate(() => {
@@ -219,9 +219,9 @@ test.describe("home: the landing", () => {
       return [...document.querySelectorAll("[data-hero] [class*=bokeh][data-side] img")].map(box).filter((b) => keep.some((k) => hit(b, k))).length;
     });
     expect(clash).toBe(0);
-    // the wall: oversized script lettering in rows, and "soul" in yellow, underlined by hand
-    await expect(hero.locator("[class*=wallRow]")).toHaveCount(3);
-    await expect(hero.locator("[class*=wallRow]").first()).toContainText("coffee · brunch · spritz · st clair");
+    // a plain wall (no script lettering, no ribbon), and "soul" in yellow, underlined by hand
+    await expect(hero.locator("[class*=wall]")).toHaveCount(0);
+    await expect(hero.locator("[class*=ribbon]")).toHaveCount(0);
     const soul = hero.locator("[class*=heroLines] [class*=accent]").first();
     await expect(soul).toHaveText("soul");
     expect(await soul.evaluate((el) => getComputedStyle(el).color)).toBe("rgb(242, 182, 50)");
@@ -239,13 +239,12 @@ test.describe("home: the landing", () => {
     await expect(page.locator("[data-ripple-host]")).toHaveAttribute("data-rippling", "");
   });
 
-  test("the favourite ticket: rotating badge, circled price, the note; tickets tilt toward a fine pointer", async ({ page }) => {
+  test("the favourite ticket: rotating badge, no doodles; tickets tilt toward a fine pointer", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     const first = page.getByTestId("menu-tickets").locator("li").first();
     await first.scrollIntoViewIfNeeded();
     await expect(first.locator("[class*=favRing] textPath").first()).toHaveText("HOUSE FAVOURITE");
-    await expect(first.locator("[class*=circleDoodle]")).toHaveCount(1);
-    await expect(first.locator("[class*=tryText]")).toHaveText("try this!");
+    await expect(first.locator("[data-doodle]")).toHaveCount(0);
     expect(await first.locator("[class*=favRing]").evaluate((el) => getComputedStyle(el).animationName)).not.toBe("none");
     // tilt: the ticket leans toward the pointer, then springs back
     await page.waitForTimeout(1600);

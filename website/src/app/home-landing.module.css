@@ -156,37 +156,6 @@
   rotate: -8deg;
 }
 
-/* ── the hero's wall: oversized script lettering, a shade lighter than the wine, bleeding off the
-   edges and drifting very slowly sideways (each row the other way) ── */
-.wall {
-  position: absolute;
-  z-index: -1;
-  inset: -18% -30%;
-  display: grid;
-  align-content: center;
-  gap: 0;
-  overflow: hidden;
-  rotate: -8deg;
-  pointer-events: none;
-  color: rgb(245 236 224 / 0.04);
-  font-family: var(--font-script), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(9rem, 21vw, 24rem);
-  line-height: 0.92;
-  white-space: nowrap;
-}
-.wallRow {
-  margin: 0;
-  /* each row starts at a different word */
-  translate: calc(var(--row) * -38vw - 6vw) 0;
-  animation: wall-drift 20s ease-in-out infinite alternate;
-}
-.wallRow:nth-child(even) { animation-direction: alternate-reverse; }
-@keyframes wall-drift {
-  from { transform: translateX(0); }
-  to { transform: translateX(-7vw); }
-}
 /* the corners a quarter darker; the middle (and the text) untouched */
 .vignette {
   position: absolute;
@@ -577,7 +546,7 @@
 }
 @keyframes fade-in { from { opacity: 0; } }
 
-/* ── the luxe layer (LANDING-HERO-LUXE.md): frame, lights on, spotlight, gold dust, ribbon ── */
+/* ── the luxe layer (LANDING-HERO-LUXE.md): frame, lights on, spotlight, gold dust ── */
 
 /* the art-deco frame: two champagne hairlines (1px and 0.5px, 5px apart), stepped corners,
    a label on the line at each corner; it draws in from the corners as the lights come up */
@@ -718,45 +687,6 @@
   100% { transform: translate3d(var(--mdx), var(--mdy), 0); opacity: 0; }
 }
 
-/* the cream ribbon across the lower third: in front of the letters, behind the cup and saucer
-   (and clear of the front piece of the L), between the letters and the tagline */
-.ribbon {
-  position: absolute;
-  z-index: 3;
-  left: calc((var(--W) - 100vw) / 2 - 8vw);
-  width: 116vw;
-  /* sized from --W like the stage, so the depth holds at every width: its top edge clears the
-     foot of the L (the front piece, which stands in front of the saucer) yet still dips behind
-     the saucer's rim */
-  top: calc(var(--W) * 0.421);
-  translate: 0 -50%;
-  rotate: -6deg;
-  display: flex;
-  align-items: center;
-  height: max(26px, calc(var(--W) * 0.032));
-  overflow: hidden;
-  background: var(--cream);
-  color: var(--deep);
-  box-shadow: 4px 8px 16px rgb(30 4 10 / 0.32);
-  pointer-events: none;
-  animation: fade-in 800ms 1450ms both;
-}
-.ribbonTrack { display: flex; width: max-content; animation: marquee 90s linear infinite; }
-.ribbonRun { display: flex; flex: none; }
-.ribbonWord {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9em;
-  padding-inline-end: 0.9em;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: max(0.68rem, calc(var(--W) * 0.0128));
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.ribbonStar { width: 0.8em; height: 0.8em; flex: none; color: var(--wine); }
 
 /* ═════════ 2 · marquee ═════════ */
 .marquee {
@@ -802,12 +732,10 @@
 @keyframes marquee { to { transform: translateX(-50%); } }
 [data-paused] .track,
 .hero[data-paused] .floatBob,
-.hero[data-paused] .wallRow,
 .hero[data-paused] .badgeRing,
 .hero[data-paused] .badgeGlint,
 .hero[data-paused] .sheen,
 .hero[data-paused] .mote,
-.hero[data-paused] .ribbonTrack,
 .hero[data-paused] .scrollLine::after { animation-play-state: paused; }
 
 /* ── the big titles: a handwritten label writes itself, then the lines rise from a mask ── */
@@ -1344,26 +1272,6 @@
   box-shadow: 0 16px 28px rgb(20 2 6 / 0.34), 0 2px 4px rgb(20 2 6 / 0.2);
 }
 .tilePolaroid picture, .tilePolaroid img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
-/* a small cream ticket stub with notched sides */
-.tileStub {
-  --n: 9px;
-  display: grid;
-  justify-items: center;
-  gap: 0.35rem;
-  padding: 1rem 1.2rem;
-  background:
-    radial-gradient(circle at 0 50%, transparent var(--n), #f5ece0 calc(var(--n) + 0.5px)) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, transparent var(--n), #f5ece0 calc(var(--n) + 0.5px)) right / 51% 100% no-repeat;
-  color: var(--wine);
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(0.68rem, 0.9vw, 0.92rem);
-  line-height: 1.1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  filter: drop-shadow(0 10px 12px rgb(20 2 6 / 0.32));
-}
-.tileStubStar { width: 0.9em; height: 0.9em; color: var(--yellow); }
 
 .bookingStatus { display: inline-flex; align-items: center; gap: 0.5rem; margin-block-start: -0.4rem; color: rgb(245 236 224 / 0.85); font-size: 0.86rem; letter-spacing: 0.04em; }
 .bookingStatus [data-mark] { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--cream); }
@@ -1431,13 +1339,10 @@
   .frameRail[data-fixed] { flex-basis: 8px; }
   .frameLabel { padding-inline: 8px calc(8px - 0.3em); }
   .frame [data-phone-hide], .dust [data-phone-hide] { display: none; }
-  .ribbon { top: calc(var(--W) * 0.8); height: 26px; }
-  .ribbonWord { font-size: 0.68rem; }
   .stage { margin-block: 0.6rem 0; height: calc(var(--W) * 0.92); }
   .wordWrap { inset-block-start: 12%; }
   /* phones: the cup sits below the letters' line, so there is no front piece and no cast */
   .wordFront, .cast { display: none; }
-  .wall { font-size: 9.5rem; inset-block: -10%; }
   .float:not([data-phone]) { display: none; }
   .dish { width: 60%; top: 37%; }
   /* above the three lines (CTAs, gap, the lines at 3 × 1.2em, a little air), clear of the tagline */
@@ -1479,9 +1384,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter, .dishIn, .dishShadow, .dishShadowCss, .floatIn, .floatBob, .badge, .badgeRing, .heroFoot, .status, .scrollLine::after, .track, .steam, .strip::before, .strip::after, .wallRow, .cast, .bokehIn { animation: none !important; }
+  .letter, .dishIn, .dishShadow, .dishShadowCss, .floatIn, .floatBob, .badge, .badgeRing, .heroFoot, .status, .scrollLine::after, .track, .steam, .strip::before, .strip::after, .cast, .bokehIn { animation: none !important; }
   /* the luxe layer: the final state, still (the frame drawn, the beam as the warm pool, no dust, no sheen) */
-  .dimmer, .beam, .frameRail, .frameLabel, .frameCorner path, .badgeSpin, .badgeGlint, .ribbon, .ribbonTrack, .scrollCue { animation: none !important; }
+  .dimmer, .beam, .frameRail, .frameLabel, .frameCorner path, .badgeSpin, .badgeGlint, .scrollCue { animation: none !important; }
   .dust, .sheen, .dimmer { display: none; }
   .pointerLight { display: none; }
   /* the steam held still, faint */
@@ -1522,17 +1427,8 @@
 .underlined { position: relative; white-space: nowrap; }
 .underlineDoodle { position: absolute; left: -2%; top: 86%; width: 104%; height: 0.32em; color: var(--wine); --sw: 3.2; --dd: 120ms; }
 .introArrow { display: block; width: clamp(78px, 7.6vw, 112px); margin: clamp(0.8rem, 1.6vw, 1.4rem) 4% 0 auto; color: var(--wine); rotate: -14deg; --sw: 3; --dd: 500ms; }
-/* menu: a ring round the favourite's price, and "try this!" with an arrow at it */
-.moneyWrap { position: relative; display: inline-flex; }
-.circleDoodle { position: absolute; left: -22%; top: -42%; width: 144%; max-width: none; height: 184%; color: var(--wine); --sw: 2.8; --dd: 1250ms; }
-.tryNote { position: absolute; z-index: 5; left: -2%; bottom: calc(100% + clamp(78px, 8vw, 112px)); display: grid; justify-items: start; pointer-events: none; rotate: -7deg; }
-.tryText { color: var(--yellow); font-family: var(--font-script), Georgia, serif; font-style: italic; font-size: clamp(1.45rem, 2vw, 1.95rem); line-height: 1; white-space: nowrap; }
-.tryArrow { width: clamp(58px, 5.4vw, 78px); margin: 0.2rem 0 0 2.4em; color: var(--yellow); rotate: 74deg; --sw: 3.2; --dd: 1500ms; }
-.landing[data-motion] .tryText { clip-path: inset(-20% -6% -20% -6%); transition: clip-path 650ms 1150ms cubic-bezier(0.45, 0.05, 0.3, 1); }
-.landing[data-motion] .tickets:not([data-in]) .tryText { clip-path: inset(-20% 100% -20% -6%); }
-/* find us: a squiggle under "Come by", a doodled star by the title */
+/* find us: a squiggle under "Come by" */
 .squiggleDoodle { position: absolute; left: 8%; bottom: -0.1em; width: 76%; height: 0.3em; color: var(--yellow); --sw: 3.4; --dd: 850ms; }
-.findStarDoodle { flex: none; align-self: flex-start; width: 0.36em; margin-inline-start: -0.05em; color: var(--yellow); rotate: 12deg; --sw: 2.6; --dd: 1000ms; }
 /* ending: a tiny heart by "See you soon!", three wisps over the cappuccino in the photo */
 .heartDoodle { display: inline-block; width: 0.55em; height: auto; margin-inline-start: 0.16em; vertical-align: 0.3em; color: var(--yellow); --sw: 3.4; --dd: 900ms; }
 .endSteam { position: absolute; left: 50.5%; bottom: 65.5%; width: 7%; rotate: -12deg; color: var(--wine); opacity: 0.8; --sw: 2.8; --dd: 1100ms; }
@@ -1597,9 +1493,6 @@
 .favStar { position: relative; width: 30%; height: 30%; color: var(--wine); }
 .menu[data-paused] .favRing { animation-play-state: paused; }
 
-@media (max-width: 899px) {
-  .tryNote { display: none; }
-}
 @media (max-width: 699px) {
   .introArrow { margin: 1rem auto 0 58%; rotate: 72deg; }
   .endSteam { left: 60%; bottom: 62%; width: 7%; rotate: -6deg; }

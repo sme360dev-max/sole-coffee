@@ -75,15 +75,6 @@
       320
     ]
   },
-  "float-bean-3": {
-    "file": "/home-landing/float-bean-3",
-    "width": 320,
-    "height": 158,
-    "widths": [
-      160,
-      320
-    ]
-  },
   "float-orange": {
     "file": "/home-landing/float-orange",
     "width": 320,
@@ -106,15 +97,6 @@
     "file": "/home-landing/float-cannoli",
     "width": 320,
     "height": 226,
-    "widths": [
-      160,
-      320
-    ]
-  },
-  "float-rosemary": {
-    "file": "/home-landing/float-rosemary",
-    "width": 320,
-    "height": 217,
     "widths": [
       160,
       320
