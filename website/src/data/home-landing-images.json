@@ -1,0 +1,177 @@
+{
+  "hero-cappuccino": {
+    "file": "/home-landing/hero-cappuccino",
+    "width": 1000,
+    "height": 853,
+    "widths": [
+      480,
+      720,
+      1000
+    ]
+  },
+  "hero-cappuccino-shadow": {
+    "file": "/home-landing/hero-cappuccino-shadow",
+    "width": 1000,
+    "height": 853,
+    "widths": [
+      480,
+      1000
+    ]
+  },
+  "table-reserved": {
+    "file": "/home-landing/table-reserved",
+    "width": 1400,
+    "height": 964,
+    "widths": [
+      640,
+      960,
+      1400
+    ]
+  },
+  "table-reserved-shadow": {
+    "file": "/home-landing/table-reserved-shadow",
+    "width": 960,
+    "height": 661,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "table-reserved-mobile": {
+    "file": "/home-landing/table-reserved-mobile",
+    "width": 1200,
+    "height": 964,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "hero-croissant": {
+    "file": "/home-landing/hero-croissant",
+    "width": 1000,
+    "height": 643,
+    "widths": [
+      480,
+      720,
+      1000
+    ]
+  },
+  "float-bean-1": {
+    "file": "/home-landing/float-bean-1",
+    "width": 320,
+    "height": 293,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "float-bean-2": {
+    "file": "/home-landing/float-bean-2",
+    "width": 320,
+    "height": 218,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "float-bean-3": {
+    "file": "/home-landing/float-bean-3",
+    "width": 320,
+    "height": 158,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "float-orange": {
+    "file": "/home-landing/float-orange",
+    "width": 320,
+    "height": 236,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "float-mini-croissant": {
+    "file": "/home-landing/float-mini-croissant",
+    "width": 320,
+    "height": 234,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "float-cannoli": {
+    "file": "/home-landing/float-cannoli",
+    "width": 320,
+    "height": 226,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "float-rosemary": {
+    "file": "/home-landing/float-rosemary",
+    "width": 320,
+    "height": 217,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "menu-espresso-martini": {
+    "file": "/home-landing/menu-espresso-martini",
+    "width": 480,
+    "height": 707,
+    "widths": [
+      280,
+      480
+    ]
+  },
+  "menu-aperol-spritz": {
+    "file": "/home-landing/menu-aperol-spritz",
+    "width": 480,
+    "height": 994,
+    "widths": [
+      280,
+      480
+    ]
+  },
+  "menu-eggs-on-toast": {
+    "file": "/home-landing/menu-eggs-on-toast",
+    "width": 480,
+    "height": 304,
+    "widths": [
+      280,
+      480
+    ]
+  },
+  "menu-focaccia": {
+    "file": "/home-landing/menu-focaccia",
+    "width": 480,
+    "height": 322,
+    "widths": [
+      280,
+      480
+    ]
+  },
+  "about-counter": {
+    "file": "/home-landing/about-counter",
+    "width": 640,
+    "height": 800,
+    "widths": [
+      360,
+      640
+    ]
+  },
+  "about-table": {
+    "file": "/home-landing/about-table",
+    "width": 640,
+    "height": 800,
+    "widths": [
+      360,
+      640
+    ]
+  }
+}

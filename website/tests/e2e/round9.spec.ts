@@ -1,40 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { skipIntro } from "./helpers";
 
-test.describe("the hero's words, seal and buttons", () => {
-  test("the headline rises in word by word, soul is the serif italic with a drawn underline; the seal turns; Shop now and Book a table as pills; the open line", async ({ page }) => {
-    await skipIntro(page);
-    await page.goto("/");
-    const title = page.getByTestId("hero-title");
-    await expect(title).toHaveText(/A little European charm,\s+a lot of soul\./);
-    await expect(title.locator(".clip-wi").first()).toHaveCSS("animation-name", "clip-rise");
-    const soul = title.locator(".clip-soul");
-    await expect(soul).toHaveText("soul");
-    expect(await soul.evaluate((el) => [getComputedStyle(el).fontStyle, getComputedStyle(el).color])).toEqual(["italic", "rgb(91, 18, 32)"]);
-    await expect(soul.locator("path")).toHaveCSS("animation-name", "soul-line");
-    await expect(page.locator(".clip-seal .round-mark-spin")).toHaveCSS("animation-duration", "40s");
-    const shop = page.getByTestId("shop-now");
-    await expect(shop).toHaveClass(/btn-primary/);
-    await expect(shop.locator(".btn-arrow")).toHaveCount(1);
-    expect(await shop.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(91, 18, 32)");
-    await expect(page.getByTestId("hero-book")).toHaveClass(/btn-ghost/);
-    await expect(page.getByTestId("hero-status")).toHaveText(/^(Open now · St Clair, Adelaide|Closed · opens \d{1,2}:\d{2}[ap]m)$/);
-    // the croissant floats, fully in view
-    const croissant = (await page.getByTestId("sticker-croissant").boundingBox())!;
-    expect(croissant.y).toBeGreaterThan(0);
-  });
-
-  test("phones: the buttons full width, stacked", async ({ page }) => {
-    await skipIntro(page);
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
-    const shop = (await page.getByTestId("shop-now").boundingBox())!;
-    const book = (await page.getByTestId("hero-book").boundingBox())!;
-    expect(shop.width).toBeGreaterThan(330);
-    expect(book.y).toBeGreaterThan(shop.y + shop.height - 1);
-  });
-});
-
 test("EN / ES: Spanish in the page with no reload, kept for the next visit, html lang updated; back to English exactly", async ({ page }) => {
   await skipIntro(page);
   await page.goto("/menu/");

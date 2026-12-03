@@ -1,180 +1,281 @@
 import { expect, test } from "@playwright/test";
-import { skipIntro } from "./helpers";
 
-test.describe("home: the intro", () => {
-  test("plays once per session: the bean on warm brown, the tear, the sand cup rising through the gap; ends on the hero", async ({ page }) => {
-    // the intro's end is a timer: hold the clock so a slow load can't end it before we look
-    await page.clock.install({ time: 0 });
-    await page.clock.pauseAt(1000);
-    await page.goto("/");
-    const html = page.locator("html");
-    await expect(html).toHaveAttribute("data-intro", "play");
-    const intro = page.getByTestId("intro");
-    await expect(intro).toBeVisible();
-    // two warm dark brown halves cut along the same torn line, each with its paper lip, and the bean
-    await expect(intro.locator(".intro-half")).toHaveCount(2);
-    expect(await intro.locator(".intro-half--l").evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/rgb\(58, 26, 18\)/);
-    expect(await intro.locator(".intro-half--l").evaluate((el) => getComputedStyle(el).clipPath)).toMatch(/^polygon\(/);
-    await expect(intro.locator(".tear-lip img")).toHaveCount(2);
-    await expect(intro.locator(".ibean")).toHaveCount(2);
-    await expect(page.getByTestId("cup-sand").locator(".cup-in")).toHaveCSS("animation-name", "intro-cup");
-    // the sand cup comes up above the dark halves
-    expect(Number(await page.getByTestId("cup-sand").evaluate((el) => getComputedStyle(el).zIndex))).toBeGreaterThan(20);
-    // it ends by itself within 1.8s, on the resting hero
-    await page.clock.runFor(1850);
-    await expect(html).toHaveAttribute("data-intro", "done");
-    await expect(intro).toBeHidden();
-    await expect(page.getByTestId("hero-title")).toBeInViewport();
-    await page.reload();
-    await expect(html).toHaveAttribute("data-intro", "done");
-  });
-
-  test("any input skips it, at once", async ({ page }) => {
-    await page.clock.install({ time: 0 });
-    await page.clock.pauseAt(1000);
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-intro", "play");
-    await page.mouse.click(400, 400);
-    await expect(page.locator("html")).toHaveAttribute("data-intro", "done");
-    await expect(page.getByTestId("intro")).toBeHidden();
-    await expect(page.getByTestId("shop-now")).toBeVisible();
-  });
-
-  test("reduced motion: no intro, the hero straight away", async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: "reduce" });
-    const page = await context.newPage();
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-intro", "done");
-    await expect(page.getByTestId("intro")).toBeHidden();
-    await context.close();
-  });
-});
-
-test.describe("home: the hero, as in the clip", () => {
-  test.beforeEach(async ({ page }) => skipIntro(page));
-
-  test("four cups placed like the clip, stickers, three stats, and the compact title with Shop now bottom left", async ({ page }) => {
-    await skipIntro(page);
+test.describe("home: the landing", () => {
+  test("hero: the official wordmark, the dish, seven floats (no sugar cube), the live status, the badge and both CTAs", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    // the resting composition: the turn held at its start
-    await page.evaluate(() => document.querySelectorAll(".cup").forEach((c) => c.getAnimations().forEach((a) => { a.pause(); a.currentTime = 0; })));
-    const box = async (id: string) => (await page.getByTestId(id).locator(".cup-fly").boundingBox())!;
-    const burgundy = await box("cup-burgundy");
-    const sand = await box("cup-sand");
-    const charcoal = await box("cup-charcoal");
-    const terracotta = await box("cup-terracotta");
-    // burgundy cut by the top edge at the left; sand the largest; charcoal right of it and lower; terracotta off the right edge
-    expect(burgundy.y).toBeLessThan(0);
-    expect(burgundy.x + burgundy.width / 2).toBeLessThan(sand.x + sand.width / 2);
-    expect(sand.height).toBeGreaterThan(charcoal.height * 0.95);
-    expect(sand.height / 900).toBeGreaterThan(0.7);
-    expect(charcoal.x).toBeGreaterThan(sand.x);
-    expect(charcoal.y).toBeGreaterThan(sand.y);
-    expect(terracotta.x + terracotta.width).toBeGreaterThan(1440);
-    await expect(page.locator(".clip-stickers .sticker")).toHaveCount(3);
-    await expect(page.getByTestId("hero-stats").locator("dt")).toHaveText(["30+", "4", "1"]);
-    await expect(page.getByTestId("hero-stats").locator("dd")).toHaveText(["Dishes", "Moments", "St Clair"]);
-    const title = page.getByTestId("hero-title");
-    await expect(title.locator(".clip-line")).toHaveText(["A little European charm,", "a lot of soul."]);
-    expect(await title.evaluate((el) => getComputedStyle(el).fontWeight)).toBe("700");
-    const shop = page.getByTestId("shop-now");
-    await expect(shop).toHaveText("Shop now");
-    await expect(shop).toHaveAttribute("href", "/menu/");
-    const t = (await title.boundingBox())!;
-    expect(t.x).toBeLessThan(200);
-    expect(t.y).toBeGreaterThan(600);
-    // a thin bar with no background at the top, the six pages in small caps
-    const nav = page.getByTestId("site-nav");
-    await expect(nav.locator(".nav-link")).toHaveText(["Home", "Menu", "Book", "Society", "About", "Visit"]);
-    expect(await nav.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
-    // cream with window light; no three.js anywhere
-    expect(await page.locator(".clip-pin").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(243, 233, 221)");
-    await expect(page.locator("canvas")).toHaveCount(0);
+    const hero = page.getByTestId("landing-hero");
+    // the official outlines, split into Ś O L E (never typed)
+    const wordmark = hero.locator("h1 svg");
+    await expect(wordmark).toHaveAttribute("aria-label", "ŚOLE");
+    await expect(wordmark.locator(":scope > path")).toHaveCount(4);
+    await expect(page.getByTestId("hero-dish").locator("img").last()).toBeVisible();
+    await expect(hero.locator("[style*='--bob']")).toHaveCount(7);
+    await expect(page.locator("img[src*='sugar']")).toHaveCount(0);
+    // the display face is really Bricolage Grotesque (the homepage's own @font-face)
+    expect(await hero.locator("[class*=heroLines]").evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"Landing Bricolage"/);
+    expect(await page.evaluate(() => document.fonts.check('800 40px "Landing Bricolage"', "ŚOLE"))).toBe(true);
+    await expect(page.getByTestId("hero-status")).toHaveText(/^(Open now · until \dPM|Closed · opens .*\dAM)$/i);
+    await expect(hero.getByRole("img", { name: /Coffee House & Bar, St Clair/ })).toBeVisible();
+    await expect(page.getByTestId("hero-menu")).toHaveAttribute("href", "/menu/");
+    await expect(page.getByTestId("hero-book")).toHaveAttribute("href", "/book/");
+    // wine, cream lettering; the nav is wine on the homepage only
+    expect(await hero.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(107, 20, 36)");
+    expect(await page.getByTestId("site-nav").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(107, 20, 36)");
   });
 
-  test("scrolling: the charcoal cup comes to the middle, straightens and grows; the others leave; Secret Sauce builds round it", async ({ page }) => {
+  test("below the hero: tickets with menu prices, the facts, find us and the booking call, then the footer", async ({ page }) => {
     await page.goto("/");
-    const charcoal = page.getByTestId("cup-charcoal");
-    const before = (await charcoal.locator(".cup-fly").boundingBox())!;
-    await page.evaluate(() => window.scrollTo(0, window.innerHeight));
-    await expect.poll(() => page.locator(".clip-pin").evaluate((el) => Number(el.style.getPropertyValue("--p")))).toBeGreaterThan(0.995);
-    const after = (await charcoal.locator(".cup-fly").boundingBox())!;
-    expect(Math.abs(after.x + after.width / 2 - 720)).toBeLessThan(20);
-    expect(after.height).toBeGreaterThan(before.height * 1.25);
-    expect(await charcoal.locator(".cup-tilt").evaluate((el) => getComputedStyle(el).transform)).toMatch(/^matrix\(1, 0, 0, 1|^none/);
-    expect(Number(await page.getByTestId("cup-sand").locator(".cup-fly").evaluate((el) => getComputedStyle(el).opacity))).toBe(0);
-    const sauce = page.getByTestId("sauce");
-    expect(Number(await sauce.evaluate((el) => getComputedStyle(el).opacity))).toBe(1);
-    await expect(sauce.locator(".sauce-label")).toHaveText("Secret Sauce");
-    await expect(sauce.locator(".sauce-question")).toHaveText("What's our secret?");
-    await expect(sauce.locator(".sauce-line")).toHaveText(["SLOW-POURED", "FRESH BEANS", "FRESHLY", "BAKED DAILY"]);
-    await expect(sauce.locator(".pill img")).toHaveCount(3);
-    // the stage still holds Secret Sauce on screen
-    expect((await page.locator(".clip-pin").boundingBox())!.y).toBe(0);
+    const tickets = page.getByTestId("menu-tickets").locator("li");
+    await expect(tickets).toHaveCount(4);
+    await expect(tickets.locator("[class*=ticketName]")).toHaveText(["Espresso Martini", "Aperol Spritz", "Eggs on Toast", "Mortadella Focaccia"]);
+    await expect(tickets.locator("[class*=price]")).toHaveText(["$19.00", "$16.00", "$19.00", "$17.00"]);
+    await expect(page.getByTestId("full-menu")).toHaveAttribute("href", "/menu/");
+    await expect(page.getByRole("region", { name: "At a glance" })).toContainText("Open 7 days");
+    await expect(page.getByTestId("directions")).toHaveAttribute("href", /google\.com\/maps/);
+    await expect(page.getByTestId("booking-book")).toHaveAttribute("href", "/book/");
+    await expect(page.getByTestId("booking-functions")).toHaveAttribute("href", "/book/?type=function");
+    await expect(page.getByTestId("footer")).toBeAttached();
   });
 
-  test("phones (390×844): the cups in the top part, the title and Shop now at the bottom, all on the first screen; stats hidden", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+  for (const [width, height, floats] of [[390, 844, 5], [768, 1024, 7], [1024, 768, 7]] as const) {
+    test(`${width}px: no sideways overflow, ${floats} floats`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/", { waitUntil: "networkidle" });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+      const visible = await page.getByTestId("landing-hero").locator("[style*='--bob']").evaluateAll((els) => els.filter((el) => getComputedStyle(el).display !== "none").length);
+      expect(visible).toBe(floats);
+    });
+  }
+
+  test("tickets flip one at a time (real buttons with aria-pressed) and show a pairing from the menu", async ({ page }) => {
     await page.goto("/");
-    const sand = (await page.getByTestId("cup-sand").boundingBox())!;
-    expect(sand.y + sand.height).toBeLessThan(844 * 0.62);
-    await expect(page.getByTestId("hero-stats")).toBeHidden();
-    const shop = (await page.getByTestId("shop-now").boundingBox())!;
-    expect(shop.y + shop.height).toBeLessThanOrEqual(844);
-    const t = (await page.getByTestId("hero-title").boundingBox())!;
-    expect(t.y).toBeGreaterThan(sand.y + sand.height - 40);
+    const tickets = page.getByTestId("menu-tickets").locator("li");
+    const front = (i: number) => tickets.nth(i).locator("button").first();
+    await front(0).click();
+    await expect(front(0)).toHaveAttribute("aria-pressed", "true");
+    await expect(tickets.nth(0).getByTestId("ticket-back")).toContainText("Goes well with");
+    await expect(tickets.nth(0).getByTestId("ticket-back")).toContainText("Cannoli");
+    await expect(tickets.nth(0).getByRole("link", { name: /View in menu/ })).toHaveAttribute("href", "/menu/");
+    // turning another one turns the first back
+    await front(2).focus();
+    await page.keyboard.press("Enter");
+    await expect(tickets.nth(2).locator("[aria-pressed=true]").first()).toBeAttached();
+    await expect(front(0)).toHaveAttribute("aria-pressed", "false");
+    await expect(tickets.nth(2).getByTestId("ticket-back")).toContainText("Flat White");
+    await tickets.nth(2).getByRole("button", { name: /Turn the Eggs on Toast ticket back/ }).click();
+    await expect(front(2)).toHaveAttribute("aria-pressed", "false");
   });
-});
 
-test.describe("home: the cups turn", () => {
-  test.beforeEach(async ({ page }) => skipIntro(page));
-
-  test("the cups glide through the four slots (B→A, A→D, D→C, C→B) and come back round seamlessly", async ({ page }) => {
+  test("the cup travels to the menu title on wide screens; find us shows the map linking to directions", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    // drive the turn by hand: each cup's slot animation at a given time
-    const at = async (t: number) => {
-      await page.evaluate((t) => document.querySelectorAll(".cup").forEach((c) => c.getAnimations().forEach((a) => { a.pause(); a.currentTime = t; })), t);
-      return page.evaluate(() => Object.fromEntries([...document.querySelectorAll<HTMLElement>(".cup")].map((c) => {
-        const r = c.getBoundingClientRect();
-        const m = new DOMMatrix(getComputedStyle(c).transform);
-        // where it sits, how big (the scale of its transform: the photos differ in shape) and how it stacks
-        return [c.dataset.testid, { x: Math.round(r.x + r.width / 2), s: Math.round(Math.hypot(m.a, m.b) * 100), z: getComputedStyle(c).zIndex }];
-      })));
-    };
-    const start = await at(0);
-    const half = await at(2800);
-    // after one glide the sand cup has the burgundy cup's place, the burgundy the terracotta's, and so on
-    for (const [from, to] of [["cup-sand", "cup-burgundy"], ["cup-burgundy", "cup-terracotta"], ["cup-terracotta", "cup-charcoal"], ["cup-charcoal", "cup-sand"]]) {
-      expect(Math.abs(half[from].x - start[to].x), from).toBeLessThan(3);
-      expect(half[from].s, from).toBe(start[to].s);
-      expect(half[from].z, from).toBe(start[to].z);
+    const root = page.locator("[data-landing]");
+    await expect(root).toHaveAttribute("data-cup", "hero");
+    await page.locator("#landing-intro").scrollIntoViewIfNeeded();
+    await expect(root).toHaveAttribute("data-cup", "travel");
+    // on its way down it never covers a word of the intro statement
+    const heroH = await page.getByTestId("landing-hero").evaluate((el) => (el as HTMLElement).offsetHeight);
+    const slotY = await page.locator("[data-cup-slot]").evaluate((el) => el.getBoundingClientRect().top + scrollY);
+    for (let y = heroH * 0.1; y < slotY; y += 60) {
+      await page.evaluate((y) => scrollTo(0, y), Math.round(y));
+      await page.waitForTimeout(40);
+      const covered = await page.evaluate(() => {
+        const cup = document.querySelector("[data-cup-travel] img")!.getBoundingClientRect();
+        if (!document.querySelector("[data-landing]")!.matches("[data-cup=travel]")) return 0;
+        return [...document.querySelectorAll("[data-word]")].filter((w) => {
+          const r = w.getBoundingClientRect();
+          return r.left < cup.right && cup.left < r.right && r.top < cup.bottom && cup.top < r.bottom;
+        }).length;
+      });
+      expect(covered, `scroll ${Math.round(y)}`).toBe(0);
     }
-    // the biggest slot is on top
-    expect(start["cup-sand"].z).toBe("4");
-    // a full turn ends where it began
-    expect(await at(11200)).toEqual(start);
+    await page.locator("#landing-find").scrollIntoViewIfNeeded();
+    await expect(root).toHaveAttribute("data-cup", "landed");
+    expect(Number(await page.locator("[data-cup-slot]").evaluate((el) => getComputedStyle(el).opacity))).toBe(1);
+    // the landed cup sits beside THE MENU, clear of MADE TO ORDER
+    const [cupBox, titleBox] = await Promise.all([page.locator("[data-cup-slot] img").boundingBox(), page.locator("#landing-menu [class*=riseLine]").first().boundingBox()]);
+    expect(cupBox!.y).toBeGreaterThanOrEqual(titleBox!.y + titleBox!.height);
+    await expect(page.getByTestId("find-map")).toHaveAttribute("href", /google\.com\/maps/);
+    await expect(page.getByTestId("find-map").locator("path").first()).toBeAttached();
   });
 
-  test("reduced motion: the cups stay where they are", async ({ browser }) => {
+  test("the intro statement fills word by word with the scroll, in reading order, and stays one accessible heading", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const statement = page.getByTestId("intro-statement");
+    await expect(statement).toHaveAccessibleName("ŚOLE is a coffee house & bar in St Clair Village. Inspired by European cafés and Mediterranean hospitality. Come hungry, pull up a seat and stay a while.");
+    const opacities = () => statement.locator("[data-word]").evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).opacity)));
+    const top = await statement.evaluate((el) => el.getBoundingClientRect().top + scrollY);
+    // halfway through the fill: the first words are full, the last still faded, never out of order
+    await page.evaluate((y) => scrollTo(0, y), Math.round(top - 900 * 0.8 + 900 * 0.45 * 0.5));
+    await expect.poll(async () => (await opacities())[0]).toBe(1);
+    const half = await opacities();
+    expect(half.at(-1)).toBeLessThan(0.3);
+    for (let i = 1; i < half.length; i++) expect(half[i]).toBeLessThanOrEqual(half[i - 1]);
+    await page.evaluate((y) => scrollTo(0, y), Math.round(top - 900 * 0.3));
+    await expect.poll(async () => Math.min(...(await opacities()))).toBe(1);
+  });
+
+  test("script labels over the three big titles; the ending scene with its table, CTAs and live status", async ({ page }) => {
+    await page.goto("/");
+    for (const [title, label] of [["#landing-menu", "Fresh from the counter"], ["#landing-find", "Come by"], ["#landing-booking", "See you soon!"]]) {
+      await expect(page.locator(title).locator("xpath=preceding-sibling::p[1]")).toHaveText(label);
+    }
+    // the ending: the real reserved-table photo (no drawn table, no night sky), framed by the pinboard
+    const table = page.getByTestId("ending-table");
+    await table.scrollIntoViewIfNeeded();
+    await expect(table.locator("[data-reveal]").first()).toHaveAttribute("data-in", "");
+    await expect(table.getByRole("img", { name: /Reserved card/ })).toBeVisible();
+    await expect.poll(() => table.getByRole("img", { name: /Reserved card/ }).evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/table-reserved-\d+\.(avif|webp)$/);
+    await expect(page.locator("[data-ending] svg circle")).toHaveCount(0);
+    const tiles = page.getByTestId("ending-collage").locator("[data-sticker]");
+    await expect(tiles).toHaveCount(10);
+    await expect(page.getByTestId("ending-collage")).toContainText("Table 08");
+    await expect(page.getByTestId("booking-book")).toHaveText("Quick book");
+    await expect(page.getByTestId("booking-status")).toHaveText(/^(Open now · until \dpm|Closed · opens .*\dam)$/);
+    // no tile covers the title, the buttons or the table
+    await page.waitForTimeout(1400);
+    const clash = await page.evaluate(() => {
+      const box = (el: Element) => el.getBoundingClientRect();
+      const hit = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      const keep = ["#landing-booking", "[data-testid=booking-book]", "[data-testid=booking-functions]", "[data-testid=booking-status]", "[data-testid=ending-table] img"].map((sel) => box(document.querySelector(sel)!));
+      const faces = [...document.querySelectorAll("[data-testid=ending-collage] [data-sticker]")].filter((el) => getComputedStyle(el).display !== "none").map((el) => box(el.firstElementChild!.firstElementChild!));
+      return faces.filter((f) => keep.some((k) => hit(f, k))).length;
+    });
+    expect(clash).toBe(0);
+  });
+
+  test("phones: the ending keeps four tiles, clear of the text", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto("/");
+    await page.getByTestId("ending-table").scrollIntoViewIfNeeded();
+    const visible = await page.getByTestId("ending-collage").locator("[data-sticker]").evaluateAll((els) => els.filter((el) => getComputedStyle(el).display !== "none").length);
+    expect(visible).toBe(4);
+    await expect.poll(() => page.getByTestId("ending-table").getByRole("img", { name: /Reserved card/ }).evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/table-reserved-mobile-\d+\.(avif|webp)$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+    await page.waitForTimeout(1400);
+    const clash = await page.evaluate(() => {
+      const box = (el: Element) => el.getBoundingClientRect();
+      const hit = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      const keep = ["#landing-booking", "[data-ending] p[class*=script]", "[data-testid=booking-book]", "[data-testid=booking-functions]", "[data-testid=booking-status]"].flatMap((sel) => [...document.querySelectorAll(sel)].map(box));
+      const faces = [...document.querySelectorAll("[data-testid=ending-collage] [data-sticker]")].filter((el) => getComputedStyle(el).display !== "none").map((el) => box(el.firstElementChild!.firstElementChild!));
+      return faces.filter((f) => keep.some((k) => hit(f, k))).length;
+    });
+    expect(clash).toBe(0);
+    await context.close();
+  });
+
+  test("reduced motion: everything in place, nothing floating", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto("/");
-    expect(await page.getByTestId("cup-sand").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+    const bob = page.getByTestId("landing-hero").locator("[class*=floatBob]").first();
+    expect(await bob.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+    await page.getByTestId("menu-tickets").scrollIntoViewIfNeeded();
+    expect(Number(await page.getByTestId("menu-tickets").locator("li").first().evaluate((el) => getComputedStyle(el).opacity))).toBe(1);
+    // no journey, no custom cursor: the small cup waits in the menu title
+    await expect(page.locator("[data-landing]")).not.toHaveAttribute("data-cup", /.*/);
+    expect(Number(await page.locator("[data-cup-slot]").evaluate((el) => getComputedStyle(el).opacity))).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.hasAttribute("data-landing-cursor"))).toBe(false);
+    // the statement in full colour, the table set
+    expect(await page.getByTestId("intro-statement").locator("[data-word]").first().evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    await page.getByTestId("ending-table").scrollIntoViewIfNeeded();
+    await expect(page.getByTestId("ending-table").getByRole("img", { name: /Reserved card/ })).toBeVisible();
+    expect(Number(await page.getByTestId("ending-table").locator("[data-reveal]").first().evaluate((el) => getComputedStyle(el).opacity))).toBe(1);
+    // the tiles sit in place, not off past the edges
+    expect(await page.getByTestId("ending-collage").locator("[class*=tileFly]").first().evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+    // v3: no ripple canvas, no pointer light, the doodles already drawn, the badge still
+    await expect(page.locator("[data-dish] canvas")).toHaveCount(0);
+    expect(await page.locator("[data-pointer-light]").evaluate((el) => getComputedStyle(el).display)).toBe("none");
+    const undrawn = await page.locator("[data-doodle] path").evaluateAll((paths) => paths.filter((p) => parseFloat(getComputedStyle(p).strokeDashoffset) > 0.01).length);
+    expect(undrawn).toBe(0);
+    expect(await page.locator("[class*=favRing]").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
     await context.close();
   });
-});
 
-test.describe("home: below the hero", () => {
-  test.beforeEach(async ({ page }) => skipIntro(page));
+  test("hero depth: the cup between two layers of the wordmark, its shadow on the letters, floats at three depths", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const hero = page.getByTestId("landing-hero");
+    // the front layer is the official L outline again (not retyped), over the cup, clipped to a piece
+    const backL = await hero.locator("h1 svg > path").nth(2).getAttribute("d");
+    const front = hero.locator("[data-word-front]");
+    await expect(front.locator("svg > g > path")).toHaveAttribute("d", backL!);
+    const z = (loc: ReturnType<typeof page.locator>) => loc.evaluate((el) => Number(getComputedStyle(el).zIndex));
+    expect(await z(front)).toBeGreaterThan(await z(page.getByTestId("hero-dish")));
+    expect(await z(page.getByTestId("hero-dish"))).toBeGreaterThan(await z(hero.locator("h1")));
+    // the cup's shadow falls on the letters, in both layers
+    await expect(hero.locator("svg image[href*='hero-cappuccino']")).toHaveCount(2);
+    // three depths: two soft ones behind the letters (not throwable), sharp ones throwable
+    await expect(hero.locator("[data-layer=back]")).toHaveCount(2);
+    await expect(hero.locator("[data-layer=back][data-drag]")).toHaveCount(0);
+    await expect(hero.locator("[data-layer=mid][data-drag]")).toHaveCount(3);
+    await expect(hero.locator("[data-layer=front][data-drag]")).toHaveCount(2);
+    expect(await hero.locator("[data-layer=back] img").first().evaluate((el) => getComputedStyle(el).filter)).toContain("blur");
+    // depth of field: big blurred beans at the edges, never over the lines, the buttons or the status
+    await expect(hero.locator("[class*=bokeh][data-side]")).toHaveCount(2);
+    const clash = await page.evaluate(() => {
+      const box = (el: Element) => el.getBoundingClientRect();
+      const hit = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      const keep = ["[data-testid=hero-status]", "[class*=heroLines]", "[data-testid=hero-menu]", "[data-testid=hero-book]", "[data-hero] h1"].map((sel) => box(document.querySelector(sel)!));
+      return [...document.querySelectorAll("[data-hero] [class*=bokeh][data-side] img")].map(box).filter((b) => keep.some((k) => hit(b, k))).length;
+    });
+    expect(clash).toBe(0);
+    // the wall: oversized script lettering in rows, and "soul" in yellow, underlined by hand
+    await expect(hero.locator("[class*=wallRow]")).toHaveCount(3);
+    await expect(hero.locator("[class*=wallRow]").first()).toContainText("coffee · brunch · spritz · st clair");
+    const soul = hero.locator("[class*=heroLines] [class*=accent]").first();
+    await expect(soul).toHaveText("soul");
+    expect(await soul.evaluate((el) => getComputedStyle(el).color)).toBe("rgb(242, 182, 50)");
+    await expect(soul.locator("[data-doodle]")).toHaveCount(1);
+    // A DAY AT ŚOLE is gone: the menu runs straight into the info strip
+    await expect(page.locator("[data-day]")).toHaveCount(0);
+    expect(await page.locator("#landing-menu").evaluate((el) => el.closest("section")!.nextElementSibling!.getAttribute("aria-label"))).toBe("At a glance");
+  });
 
-  test("no opening poster: Secret Sauce runs straight into the footer", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByTestId("grand-opening")).toHaveCount(0);
-    await expect(page.locator(".poster, .poster-wall")).toHaveCount(0);
-    // the stage is the last thing in main; the footer follows with no gap
-    const stage = (await page.getByTestId("hero").boundingBox())!;
-    const footer = (await page.getByTestId("footer").boundingBox())!;
-    expect(Math.abs(footer.y - (stage.y + stage.height))).toBeLessThan(2);
+  test("the latte ripple: built ahead of the first hover on fine pointers, a canvas over the cup", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const webgl = await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl")));
+    test.skip(!webgl, "no WebGL in this browser: the plain image stays (the fallback)");
+    await expect(page.locator("[data-dish] canvas[data-ripple]")).toHaveCount(1, { timeout: 8000 });
+    await expect(page.locator("[data-ripple-host]")).toHaveAttribute("data-rippling", "");
+  });
+
+  test("the favourite ticket: rotating badge, circled price, the note; tickets tilt toward a fine pointer", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const first = page.getByTestId("menu-tickets").locator("li").first();
+    await first.scrollIntoViewIfNeeded();
+    await expect(first.locator("[class*=favRing] textPath").first()).toHaveText("HOUSE FAVOURITE");
+    await expect(first.locator("[class*=circleDoodle]")).toHaveCount(1);
+    await expect(first.locator("[class*=tryText]")).toHaveText("try this!");
+    expect(await first.locator("[class*=favRing]").evaluate((el) => getComputedStyle(el).animationName)).not.toBe("none");
+    // tilt: the ticket leans toward the pointer, then springs back
+    await page.waitForTimeout(1600);
+    const box = (await first.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.15, { steps: 6 });
+    await page.waitForTimeout(500);
+    const tilted = await first.evaluate((el) => el.style.transform);
+    expect(tilted).toMatch(/rotateY\((?!0deg)/);
+    await page.mouse.move(5, 5);
+    // it springs back and comes to rest exactly flat (polled: the spring's timing varies under load)
+    await expect.poll(() => first.evaluate((el) => el.style.transform), { timeout: 3000 }).toMatch(/^(|none|perspective\(900px\) rotateX\(0deg\) rotateY\(0deg\))$/);
+  });
+
+  test("hero items can be thrown and always come home", async ({ page }) => {
+    test.setTimeout(30_000);
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(1500);
+    const item = page.locator("[data-float]").nth(1);
+    const home = (await item.boundingBox())!;
+    await page.mouse.move(home.x + home.width / 2, home.y + home.height / 2);
+    await page.mouse.down();
+    for (let i = 1; i <= 8; i++) await page.mouse.move(home.x + home.width / 2 - i * 45, home.y + home.height / 2 + i * 25);
+    await page.mouse.up();
+    await page.mouse.move(5, 400);
+    await expect(item).toHaveAttribute("data-thrown", "");
+    await expect(item).not.toHaveAttribute("data-thrown", /.*/, { timeout: 15_000 });
+    const back = (await item.boundingBox())!;
+    expect(Math.abs(back.x - home.x)).toBeLessThan(3);
+    expect(Math.abs(back.y - home.y)).toBeLessThan(3);
   });
 
   test("the nav and footer links work", async ({ page }) => {
