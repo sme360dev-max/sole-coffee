@@ -9,15 +9,6 @@
       1000
     ]
   },
-  "hero-cappuccino-shadow": {
-    "file": "/home-landing/hero-cappuccino-shadow",
-    "width": 1000,
-    "height": 853,
-    "widths": [
-      480,
-      1000
-    ]
-  },
   "table-reserved": {
     "file": "/home-landing/table-reserved",
     "width": 1400,
@@ -45,16 +36,6 @@
       480,
       800,
       1200
-    ]
-  },
-  "hero-croissant": {
-    "file": "/home-landing/hero-croissant",
-    "width": 1000,
-    "height": 643,
-    "widths": [
-      480,
-      720,
-      1000
     ]
   },
   "float-bean-1": {

@@ -1,50 +1,38 @@
 "use client";
 
 import { useEffect } from "react";
-import { createRipple, type Ripple } from "./ripple";
 import { createThrowables, type Throwables } from "./throwables";
 
 /**
  * The homepage's motion, in one place, on one rAF loop that only runs while something
  * is still moving (passive listeners; layout is read only when measuring, never in the loop):
  *  - pointer parallax in the hero and the hero's scroll-out (--px, --py, --hp on the hero): the
- *    layers (soft floats, letters and the cup's shadow on them, sharp floats, cup, the
- *    front piece of the L, big floats, depth-of-field beans) each move at their own depth in CSS;
+ *    layers (letters, sharp floats, big floats, depth-of-field beans) each move at their own
+ *    depth in CSS;
  *  - a soft warm light follows a fine pointer across the hero, easing behind it;
  *  - the sharp floats near the pointer drift away a little (--rx, --ry on each float);
- *  - the hero cup travels down to the menu title as a fixed layer, scrubbed by scroll
- *    (data-cup on the root: hero / travel / landed). It shrinks and moves out to the right
- *    gutter first, goes down behind the stamps, and is kept clear of the intro statement
- *    by a hard rule; phones and reduced motion skip it;
  *  - the wordmark's curtain split on the way out (--cv on the hero, in the wordmark's own units):
  *    ŚO slides left and LE right, scrubbed by the scroll over the first 70% of the hero;
- *    the cup comes a little toward the viewer (1.06, in CSS) and the journey starts from there;
  *  - the intro statement fills word by word as it scrolls up (opacity on each word);
  *  - the photo stickers, the ending's tiles and its table drift at their own speed (--sy, --sr);
- *  - the custom cursor (fine pointers only);
- *  - fine pointers only: the latte ripple over the cup's foam (WebGL, made once the page is idle),
- *    the steam leaning with the pointer, throwable floats (DRAG), and the tickets' 3D tilt
+ *  - fine pointers only: throwable floats (the native grab cursor), and the tickets' 3D tilt
  *    and foil sheen (a spring per ticket);
  *  - the intro's doodled underline draws once the fill reaches the last word;
  *  - the marquee's speed follows the scroll speed (playbackRate);
  *  - scroll reveals ([data-reveal] gets data-in), and loops pause off screen.
- * Reduced motion: everything in its final state, no loops, no cursor, no travel.
+ * Reduced motion: everything in its final state, no loops.
  */
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 /** the wordmark's viewBox width (WORDMARK_VIEWBOX in Wordmark.tsx, which only runs on the server) */
 const WORDMARK_UNITS = 472;
 /** how far each half of the wordmark slides on the way out: 18vw, 6vw on phones */
 const CURTAIN = { wide: 0.18, phone: 0.06 };
-/** the hero cup's scale as the journey starts (it grows to this in CSS over the first 10%) */
-const CUP_LIFT = 1.06;
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 export function LandingMotion() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-landing]");
     const hero = root?.querySelector<HTMLElement>("[data-hero]");
     if (!root || !hero) return;
-    const html = document.documentElement;
 
     const reveals = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -79,18 +67,15 @@ export function LandingMotion() {
     const tracks = Array.from(root.querySelectorAll<HTMLElement>("[data-marquee]")).flatMap((el) => el.getAnimations());
 
     /* ── measured layout (document coordinates) ── */
-    const dish = root.querySelector<HTMLElement>("[data-dish]");
-    const slot = root.querySelector<HTMLElement>("[data-cup-slot]");
-    const clone = root.querySelector<HTMLElement>("[data-cup-travel]");
     const floats = Array.from(hero.querySelectorAll<HTMLElement>("[data-float]")).map((el) => ({ el, x: 0, y: 0, rx: 0, ry: 0 }));
     const wide = window.matchMedia("(min-width: 700px)");
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const m = { heroH: hero.offsetHeight, heroTop: 0, vh: window.innerHeight, vw: window.innerWidth, unit: 1, travel: false, d: { x: 0, y: 0, w: 1, h: 1 }, s: { x: 0, y: 0, w: 1 } };
+    const m = { heroH: hero.offsetHeight, heroTop: 0, vh: window.innerHeight, vw: window.innerWidth, unit: 1 };
     const title = hero.querySelector<HTMLElement>("h1");
     let curtain = -1;
     const fill = root.querySelector<HTMLElement>("[data-fill]");
     const words = fill ? Array.from(fill.querySelectorAll<HTMLElement>("[data-word]")).map((el) => ({ el, v: -1 })) : [];
-    const fillAt = { top: 0, bottom: 0, right: 0 };
+    const fillAt = { top: 0 };
     const stickerEls = Array.from(root.querySelectorAll<HTMLElement>("[data-sticker]")).map((el) => ({ el, f: Number(el.dataset.sticker) || 0.2, y: 0, last: NaN }));
 
     function measure() {
@@ -109,8 +94,6 @@ export function LandingMotion() {
       if (fill) {
         const r = fill.getBoundingClientRect();
         fillAt.top = r.top + sy;
-        fillAt.bottom = r.bottom + sy;
-        fillAt.right = r.right;
       }
       for (const st of stickerEls) {
         // the sticker's resting place: its parent's box plus its own offset (its transform excluded)
@@ -118,107 +101,16 @@ export function LandingMotion() {
         const current = Number.parseFloat(st.el.style.getPropertyValue("--sy")) || 0;
         st.y = r.top + sy + r.height / 2 - current;
       }
-      m.travel = Boolean(wide.matches && dish && slot && clone);
-      if (m.travel) {
-        const d = dish!.getBoundingClientRect();
-        const s = slot!.getBoundingClientRect();
-        m.d = { x: d.left + d.width / 2, y: d.top + sy + d.height / 2, w: d.width, h: d.height };
-        m.s = { x: s.left + s.width / 2, y: s.top + sy + s.height / 2, w: slot!.offsetWidth };
-        clone!.style.width = `${d.width}px`;
-      } else {
-        setCup(null);
-      }
       throwables?.measure();
       schedule();
     }
 
-    let cupState: string | null = null;
-    function setCup(state: "hero" | "travel" | "landed" | null) {
-      if (state === cupState) return;
-      cupState = state;
-      if (state) root!.setAttribute("data-cup", state);
-      else root!.removeAttribute("data-cup");
-    }
-
-    /* ── the cursor ── */
-    const cursor = root.querySelector<HTMLElement>("[data-cursor-el]");
-    const cursorLabel = cursor?.querySelector<HTMLElement>("[data-cursor-label]");
-    const cursorOn = Boolean(cursor && fine.matches);
-    if (cursorOn) html.setAttribute("data-landing-cursor", "");
-    let cursorMode = "";
-    function setMode(mode: string, label = "") {
-      if (!cursor || mode + label === cursorMode) return;
-      cursorMode = mode + label;
-      cursor.dataset.mode = mode;
-      if (cursorLabel) cursorLabel.textContent = label;
-    }
-    const onOver = (event: PointerEvent) => {
-      if (!cursorOn || event.pointerType !== "mouse") return;
-      const target = event.target as Element | null;
-      if (target?.closest("input, textarea, select, [contenteditable]")) return setMode("hidden");
-      if (throwables && target?.closest("[data-drag]")) return setMode("label", "Drag");
-      const ring = target?.closest("[data-cursor='ring']");
-      if (ring) return setMode("ring");
-      const action = target?.closest<HTMLElement>("a[href], button, [role='button']");
-      if (action) {
-        const named = action.dataset.cursor;
-        const href = action.getAttribute("href") ?? "";
-        return setMode("label", named ?? (href.startsWith("/book") ? "Book" : "Go"));
-      }
-      setMode("dot");
-    };
-    const onLeave = () => setMode("hidden");
-
-    /* ── fine pointers: throwable floats, the latte ripple, the steam's lean, the tickets' tilt ── */
+    /* ── fine pointers: throwable floats, the tickets' tilt ── */
     const keepClear = Array.from(hero.querySelectorAll<HTMLElement>("[data-keep-clear]"));
     const throwables: Throwables | null = fine.matches && wide.matches ? createThrowables(hero, floats.map((f) => f.el), keepClear, () => schedule()) : null;
 
-    const dishHost = dish?.querySelector<HTMLElement>("[data-ripple-host]");
-    const dishImg = dishHost?.querySelector<HTMLImageElement>("img");
-    let ripple: Ripple | null = null;
-    let rippleState: "none" | "making" | "ready" | "failed" = "none";
-    let rippleLive = false;
-    let lastDish: { x: number; y: number } | null = null;
-    const makeRipple = () => {
-      if (rippleState !== "none" || !fine.matches || !dishHost || !dishImg) return;
-      rippleState = "making";
-      const build = () =>
-        createRipple(dishHost, dishImg).then((made) => {
-          ripple = made;
-          rippleState = made ? "ready" : "failed";
-          // a pointer already over the foam starts the ripple straight away
-          if (made && lastDish && made.point(lastDish.x, lastDish.y)) {
-            rippleLive = true;
-            schedule();
-          }
-        });
-      if (dishImg.complete) build();
-      else dishImg.addEventListener("load", build, { once: true });
-    };
-    const onDish = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !fine.matches) return;
-      lastDish = { x: event.clientX, y: event.clientY };
-      if (rippleState === "none") return makeRipple();
-      if (ripple && ripple.point(event.clientX, event.clientY)) {
-        rippleLive = true;
-        schedule();
-      }
-    };
-    // build it ahead of the first hover: once the page has settled if the hero is still on screen
-    // (never in the middle of a scroll further down), otherwise as soon as a pointer comes into the hero
-    const makeIfHero = () => {
-      if (window.scrollY < m.heroH * 0.8) makeRipple();
-    };
-    const hasIdle = "requestIdleCallback" in window;
-    const idleId = !fine.matches ? 0 : hasIdle ? window.requestIdleCallback(makeIfHero, { timeout: 2500 }) : window.setTimeout(makeIfHero, 1200);
-    if (fine.matches) hero.addEventListener("pointerenter", makeRipple, { passive: true });
-    dish?.addEventListener("pointermove", onDish, { passive: true });
-
     const light = fine.matches ? hero.querySelector<HTMLElement>("[data-pointer-light]") : null;
     const lit = { x: 0, y: 0, on: false };
-
-    const steam = hero.querySelector<HTMLElement>("[data-steam]");
-    const lean = { v: 0, target: 0, lastX: NaN };
 
     type Tilt = { el: HTMLElement; box: DOMRect | null; tx: number; ty: number; x: number; y: number; vx: number; vy: number };
     const tilts: Tilt[] = fine.matches ? Array.from(root.querySelectorAll<HTMLElement>("[data-tilt]")).map((el) => ({ el, box: null, tx: 0, ty: 0, x: 0, y: 0, vx: 0, vy: 0 })) : [];
@@ -256,7 +148,7 @@ export function LandingMotion() {
     const underline = fill?.querySelector<HTMLElement>("[data-doodle]");
 
     /* ── the loop ── */
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0, cx: -100, cy: -100, ex: -100, ey: -100, seen: false };
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0, cx: -100, cy: -100, seen: false };
     let lastY = window.scrollY;
     let speed = 0;
     let rate = 1;
@@ -296,7 +188,7 @@ export function LandingMotion() {
       }
 
       // floats drift away from the pointer (120px radius, up to 18px)
-      if (cursorOn && hp < 1) {
+      if (fine.matches && hp < 1) {
         for (const f of floats) {
           if (throwables?.busy(f.el)) continue;
           const dx = f.x - pointer.cx;
@@ -361,22 +253,6 @@ export function LandingMotion() {
       // the floats in flight
       if (throwables) moving = throwables.step(dt, now) || moving;
 
-      // the latte ripple
-      if (ripple && rippleLive) {
-        rippleLive = ripple.frame(now);
-        moving ||= rippleLive;
-      }
-
-      // the steam leans toward where the pointer is heading, then straightens
-      if (steam) {
-        lean.target *= 0.9;
-        lean.v += (lean.target - lean.v) * 0.08;
-        if (Math.abs(lean.v) > 0.02 || Math.abs(lean.target) > 0.02) {
-          steam.style.transform = `rotate(${lean.v.toFixed(2)}deg)`;
-          moving = true;
-        }
-      }
-
       // the tickets' tilt: a spring toward the pointer, a springy return on leave
       for (const t of tilts) {
         const ax = (t.tx - t.x) * 0.12;
@@ -397,53 +273,6 @@ export function LandingMotion() {
         moving = true;
       }
 
-      // the cup's journey to the menu title
-      if (m.travel) {
-        const start = m.heroH * 0.1;
-        const end = Math.max(start + 1, m.s.y - m.vh * 0.45);
-        const p = clamp01((y - start) / (end - start));
-        if (p <= 0) setCup("hero");
-        else if (p >= 1) setCup("landed");
-        else {
-          setCup("travel");
-          const t = easeInOut(p);
-          const fromX = m.d.x + pointer.x * 10;
-          const fromY = m.d.y - y + hp * 0.26 * m.vh;
-          const toX = m.s.x;
-          const toY = m.s.y - y;
-          const vw = window.innerWidth;
-          const small = m.s.w / m.d.w;
-          // out to the right gutter (shrinking) → down behind the stamps → across to the slot
-          const gx = (fillAt.right + vw) / 2;
-          // it shrinks first (clear of the hero's buttons), then slides out to the gutter
-          const a = clamp01(t / 0.32);
-          const b = clamp01((t - 0.1) / 0.3);
-          const c = clamp01((t - 0.8) / 0.2);
-          const ease = (v: number) => v * v * (3 - 2 * v);
-          let cx = c > 0 ? gx + (toX - gx) * ease(c) : fromX + (gx - fromX) * ease(b);
-          // it starts at the hero cup's own lifted scale, so the hand-over has no jump
-          const scale = CUP_LIFT + (small * 1.12 - CUP_LIFT) * ease(a) + (small - small * 1.12) * ease(c);
-          // a soft little settle as it lands: dips a few px, then comes to rest
-          const settle = p > 0.84 ? Math.sin(((p - 0.84) / 0.16) * Math.PI) * 7 : 0;
-          const cy = fromY + (toY - fromY) * t + settle;
-          // the hard rule: near the statement, the whole cup stays right of it
-          const halfW = (m.d.w * scale) / 2;
-          const halfH = (m.d.h * scale) / 2;
-          const gap = Math.max(fillAt.top - y - (cy + halfH), cy - halfH - (fillAt.bottom - y), 0);
-          const minX = fillAt.right + 24 + halfW;
-          if (cx < minX) cx += (minX - cx) * clamp01(1 - gap / 80);
-          clone!.style.transform = `translate3d(${(cx - m.d.w / 2).toFixed(1)}px, ${(cy - m.d.h / 2).toFixed(1)}px, 0) rotate(${(-12 * t).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-        }
-      }
-
-      // the cursor follows with gentle easing
-      if (cursorOn && cursor && pointer.seen) {
-        pointer.ex += (pointer.cx - pointer.ex) * 0.24;
-        pointer.ey += (pointer.cy - pointer.ey) * 0.24;
-        cursor.style.transform = `translate3d(${pointer.ex.toFixed(1)}px, ${pointer.ey.toFixed(1)}px, 0)`;
-        moving ||= Math.abs(pointer.cx - pointer.ex) > 0.2 || Math.abs(pointer.cy - pointer.ey) > 0.2;
-      }
-
       // the marquee's speed
       const target = 1 + Math.min(speed * 0.09, 2.6);
       rate += (target - rate) * 0.12;
@@ -455,22 +284,14 @@ export function LandingMotion() {
       if (moving) schedule();
     }
 
-    const hp0 = () => window.scrollY / Math.max(1, m.heroH);
     const onScroll = () => schedule();
     const onPointer = (event: PointerEvent) => {
       if (!fine.matches || event.pointerType !== "mouse") return;
       pointer.tx = (event.clientX / window.innerWidth) * 2 - 1;
       pointer.ty = (event.clientY / window.innerHeight) * 2 - 1;
-      if (!Number.isNaN(lean.lastX) && hp0() < 1) lean.target = Math.max(-9, Math.min(9, lean.target + (event.clientX - lean.lastX) * 0.18));
-      lean.lastX = event.clientX;
       pointer.cx = event.clientX;
       pointer.cy = event.clientY;
-      if (!pointer.seen) {
-        pointer.seen = true;
-        pointer.ex = event.clientX;
-        pointer.ey = event.clientY;
-        if (cursorOn) setMode("dot");
-      }
+      pointer.seen = true;
       schedule();
     };
 
@@ -478,10 +299,6 @@ export function LandingMotion() {
     resize.observe(root);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
-    if (cursorOn) {
-      document.addEventListener("pointerover", onOver, { passive: true });
-      document.documentElement.addEventListener("pointerleave", onLeave, { passive: true });
-    }
     document.fonts?.ready.then(measure);
     window.addEventListener("load", measure);
     measure();
@@ -490,11 +307,6 @@ export function LandingMotion() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("load", measure);
-      document.removeEventListener("pointerover", onOver);
-      dish?.removeEventListener("pointermove", onDish);
-      hero.removeEventListener("pointerenter", makeRipple);
-      if (idleId && hasIdle) window.cancelIdleCallback(idleId);
-      else if (idleId) window.clearTimeout(idleId);
       hero.removeAttribute("data-lit");
       hero.style.removeProperty("--cv");
       for (const t of tilts) {
@@ -504,16 +316,11 @@ export function LandingMotion() {
         t.el.style.transform = "";
       }
       throwables?.destroy();
-      (ripple as Ripple | null)?.destroy();
-      if (steam) steam.style.transform = "";
-      document.documentElement.removeEventListener("pointerleave", onLeave);
       cancelAnimationFrame(frame);
       revealer.disconnect();
       pauser.disconnect();
       resize.disconnect();
-      html.removeAttribute("data-landing-cursor");
       root.removeAttribute("data-motion");
-      root.removeAttribute("data-cup");
     };
   }, []);
   return null;

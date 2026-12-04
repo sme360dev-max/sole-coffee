@@ -54,32 +54,6 @@
   mask: url("/brand/sole-official.png") center / contain no-repeat;
 }
 
-/* the custom cursor: the system cursor is hidden only while the homepage runs it */
-:global(html[data-landing-cursor]),
-:global(html[data-landing-cursor]) * { cursor: none !important; }
-:global(html[data-landing-cursor]) :is(input, textarea, select, [contenteditable]) { cursor: auto !important; }
-.cursor {
-  position: fixed;
-  z-index: 300;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 200ms;
-}
-.cursor[data-mode]:not([data-mode="hidden"]) { opacity: 1; }
-.cursorDisc, .cursorRing, .cursorStar, .cursorLabel { position: absolute; left: 0; top: 0; translate: -50% -50%; }
-.cursorStar { width: 14px; height: 14px; color: #f2b632; transition: opacity 180ms, transform 260ms var(--soft); }
-.cursorDisc { width: 64px; height: 64px; border-radius: 50%; background: #f2b632; transform: scale(0.2); opacity: 0; transition: transform 300ms var(--soft), opacity 200ms; }
-.cursorRing { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid rgb(245 236 224 / 0.75); transform: scale(0.3); opacity: 0; transition: transform 300ms var(--soft), opacity 200ms; }
-.cursorLabel { color: #4a0d18; font-family: var(--display); font-weight: 800; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity 180ms; }
-.cursor[data-mode="label"] .cursorDisc { transform: none; opacity: 1; }
-.cursor[data-mode="label"] .cursorLabel { opacity: 1; }
-.cursor[data-mode="label"] .cursorStar, .cursor[data-mode="ring"] .cursorStar { opacity: 0; transform: scale(0.4); }
-.cursor[data-mode="ring"] .cursorRing { transform: none; opacity: 1; }
-@media not ((hover: hover) and (pointer: fine)) { .cursor { display: none; } }
 :global(body):has(.landing) :global(.nav-menu-btn:hover),
 :global(body):has(.landing) :global(.account-btn:hover),
 :global(body):has(.landing) :global(.account-signin:hover) { background: rgb(245 236 224 / 0.1); }
@@ -182,14 +156,14 @@
 }
 .hero[data-lit] .pointerLight { opacity: calc(1 - var(--hp) * 2); }
 @media not ((hover: hover) and (pointer: fine)) { .pointerLight { display: none; } }
-/* a warm pool of light behind the cup, a little above it */
+/* a warm pool of light behind the wordmark */
 .pool {
   position: absolute;
   z-index: 0;
   left: 50%;
-  top: 36%;
-  width: 78%;
-  aspect-ratio: 1.45;
+  top: 40%;
+  width: 86%;
+  aspect-ratio: 1.6;
   translate: -50% -50%;
   border-radius: 50%;
   pointer-events: none;
@@ -213,13 +187,13 @@
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  animation: fade-in 700ms 1900ms var(--soft) both;
+  animation: fade-in 700ms 1500ms var(--soft) both;
 }
 .status [data-mark] { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--cream); }
 .status[data-open="true"] [data-mark] { background: var(--yellow); border-color: var(--yellow); }
 .status:not([data-open]) [data-mark] { opacity: 0; }
 
-/* the stage: the wordmark, the dish and the floats, all sized from --W */
+/* the stage: the wordmark and the floats, all sized from --W */
 .stage {
   position: relative;
   align-self: center;
@@ -230,7 +204,9 @@
 .wordWrap {
   position: absolute;
   z-index: 2;
-  inset: 4% 0 auto;
+  /* the centrepiece: as wide as the stage, a little above its middle (clear of the badge
+     and the lines below); centred on phones */
+  inset: 8% 0 auto;
   margin: 0;
   line-height: 0;
   color: var(--cream);
@@ -240,29 +216,20 @@
   transform-origin: 50% 60%;
 }
 .wordmark { display: block; width: 100%; height: auto; overflow: visible; }
-/* the front piece of the L: the same box and motion as the wordmark, over the cup */
-.wordFront { z-index: 5; pointer-events: none; }
-/* the cup's shadow on the letters: lands with the cup, moves with the cup's parallax
-   (relative to the letters, in the wordmark's own units), gone once the cup starts to leave */
-.cast {
-  transform: translate(calc(var(--px) * 2.5px), calc(var(--py) * 1.7px));
-  opacity: calc(1 - var(--hp) * 4);
-  animation: fade-in 700ms 1750ms both;
-}
 .letter {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: letter-rise 900ms calc(1000ms + var(--i) * 85ms) var(--soft) both;
+  animation: letter-rise 900ms calc(550ms + var(--i) * 85ms) var(--soft) both;
 }
 /* the curtain split on the way out (LandingMotion sets --cv, in the wordmark's own units):
-   ŚO slides left, LE (and the front piece of the L) slides right; the shadow and the sheen's
-   clip move with them, so the press and the sheen stay on the letters */
+   ŚO slides left, LE slides right; the sheen's clip moves with them, so the press and the
+   sheen stay on the letters */
 .wordmark [data-half="l"] { translate: calc(var(--cv, 0) * -1px) 0; }
 .wordmark [data-half="r"] { translate: calc(var(--cv, 0) * 1px) 0; }
-/* the gold foil sheen: a narrow band sweeps across the letters every 7s, in both layers at once */
+/* the gold foil sheen: a narrow band sweeps across the letters every 7s */
 .sheen {
   transform: translateX(-160px) skewX(18deg);
-  animation: sheen 7s 1850ms infinite both;
+  animation: sheen 7s 1450ms infinite both;
 }
 @keyframes sheen {
   0% { transform: translateX(-160px) skewX(18deg); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
@@ -272,62 +239,6 @@
   from { transform: translateY(38%); opacity: 0; }
 }
 
-.dish {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  top: 19%;
-  width: 37%;
-  translate: -50% 0;
-}
-.dishPar {
-  position: relative;
-  /* it comes a little toward the viewer (1.06) before the cup's journey takes over */
-  transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 7px + var(--hp) * 26vh), 0) scale(calc(1 + min(var(--hp), 0.1) * 0.6));
-}
-.dishIn { position: relative; animation: dish-up 900ms 600ms var(--soft) both; }
-
-/* steam: three soft wisps over the cup */
-.steam {
-  position: absolute;
-  left: 30%;
-  width: 32%;
-  bottom: 86%;
-  height: auto;
-  overflow: visible;
-  opacity: 0.62;
-  pointer-events: none;
-  animation: fade-in 900ms 1050ms both;
-}
-.wisp {
-  stroke-dasharray: 0.55 1.6;
-  stroke-dashoffset: 0.55;
-  transform-box: fill-box;
-  opacity: 0;
-  animation: wisp calc(3.6s + var(--w) * 0.6s) calc(var(--w) * -1.45s) linear infinite;
-}
-@keyframes wisp {
-  0% { stroke-dashoffset: 0.55; opacity: 0; transform: translate(0, 6px); }
-  22% { opacity: 1; }
-  65% { opacity: 0.75; transform: translate(4px, -4px); }
-  100% { stroke-dashoffset: -1; opacity: 0; transform: translate(-3px, -14px); }
-}
-
-/* the cup's journey: a fixed copy travels while the real one (and its steam) is hidden */
-.cupTravel {
-  position: fixed;
-  z-index: 45;
-  left: 0;
-  top: 0;
-  pointer-events: none;
-  opacity: 0;
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-.cupTravel img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgb(30 4 10 / 0.35)); }
-.landing[data-cup="travel"] .cupTravel { opacity: 1; }
-.landing[data-cup="travel"] [data-dish-real],
-.landing[data-cup="landed"] [data-dish-real] { opacity: 0; }
 /* it hangs from the top of the sub line, so it never rises into MADE TO ORDER */
 .cupSlot {
   display: inline-block;
@@ -340,32 +251,6 @@
   letter-spacing: 0;
 }
 .cupSlot img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 14px rgb(30 4 10 / 0.35)); }
-.landing[data-cup="hero"] .cupSlot,
-.landing[data-cup="travel"] .cupSlot { opacity: 0; }
-.dishIn img, .dishShadow img { display: block; width: 100%; height: auto; }
-/* the cup and saucer fade up in the spotlight */
-@keyframes dish-up {
-  from { transform: translateY(3%); opacity: 0; }
-}
-.dishShadow {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 88%;
-  animation: shadow-in 900ms 600ms var(--soft) both;
-}
-.dishShadowCss {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: -2%;
-  height: 12%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(30 4 10 / 0.5), transparent);
-  animation: shadow-in 900ms 600ms var(--soft) both;
-}
-@keyframes shadow-in {
-  from { transform: scale(0.6); opacity: 0; }
-}
 
 /* floating ingredients: place → parallax/scroll drift → idle bob → pop in */
 .float {
@@ -396,9 +281,9 @@
   to { transform: translateY(var(--bob)) rotate(4deg); }
 }
 /* the floats pop in by depth once the lights are up: back, then mid, then front */
-.floatIn { animation: pop-in 650ms calc(1400ms + var(--n) * 50ms) var(--soft) both; }
-.float[data-layer="mid"] .floatIn { animation-delay: calc(1480ms + var(--n) * 50ms); }
-.float[data-layer="front"] .floatIn { animation-delay: calc(1560ms + var(--n) * 50ms); }
+.floatIn { animation: pop-in 650ms calc(1050ms + var(--n) * 50ms) var(--soft) both; }
+.float[data-layer="mid"] .floatIn { animation-delay: calc(1130ms + var(--n) * 50ms); }
+.float[data-layer="front"] .floatIn { animation-delay: calc(1210ms + var(--n) * 50ms); }
 .floatIn img { display: block; width: 100%; height: auto; filter: drop-shadow(6px 10px 9px rgb(30 4 10 / 0.35)); }
 .float[data-layer="front"] .floatIn img { filter: drop-shadow(9px 15px 13px rgb(30 4 10 / 0.38)); }
 
@@ -440,7 +325,7 @@
   background: conic-gradient(from 200deg, #f3dfae, #d9b77c 14%, #9c7a3c 32%, #d9b77c 50%, #f3dfae 62%, #d9b77c 76%, #9c7a3c 90%, #f3dfae);
   box-shadow: inset 1.5px 1.5px 1px rgb(255 250 236 / 0.8), inset -1.5px -1.5px 1px rgb(90 60 20 / 0.6), 5px 9px 16px rgb(20 2 6 / 0.45);
   color: var(--cream);
-  animation: fade-in 700ms 1900ms var(--soft) both;
+  animation: fade-in 700ms 1500ms var(--soft) both;
 }
 /* the wax: deep red, a touch of grain, set a little below the rim */
 .badgeDisc {
@@ -491,7 +376,7 @@
   justify-content: space-between;
   gap: 2rem;
   pointer-events: none;
-  animation: fade-in 700ms 1900ms var(--soft) both;
+  animation: fade-in 700ms 1500ms var(--soft) both;
 }
 .heroFoot > * { pointer-events: auto; }
 .heroLines {
@@ -507,7 +392,7 @@
 .accent { position: relative; color: var(--yellow); }
 .accentDoodle { position: absolute; left: -4%; top: 88%; width: 108%; height: 0.36em; color: var(--yellow); --sw: 3.4; }
 @media (prefers-reduced-motion: no-preference) {
-  .landing .accentDoodle path { stroke-dasharray: 1 2; animation: draw 700ms 2350ms cubic-bezier(0.55, 0.1, 0.35, 1) both; }
+  .landing .accentDoodle path { stroke-dasharray: 1 2; animation: draw 700ms 1950ms cubic-bezier(0.55, 0.1, 0.35, 1) both; }
 }
 @keyframes draw {
   from { stroke-dashoffset: 1.02; }
@@ -527,7 +412,7 @@
   letter-spacing: 0.3em;
   text-transform: uppercase;
   opacity: calc(0.85 - var(--hp) * 3);
-  animation: fade-in 700ms 1900ms var(--soft) both;
+  animation: fade-in 700ms 1500ms var(--soft) both;
 }
 .scrollLine { position: relative; width: 1px; height: 38px; overflow: hidden; background: rgb(245 236 224 / 0.25); }
 .scrollLine::after {
@@ -618,11 +503,11 @@
   pointer-events: none;
   background: #12020a;
   opacity: 0;
-  animation: dimmer 650ms 1400ms ease-out both;
+  animation: dimmer 650ms 1000ms ease-out both;
 }
 @keyframes dimmer { from { opacity: 0.76; } }
 
-/* the spotlight: a soft cone of warm light from above the hero down to the cup. It clicks on
+/* the spotlight: a soft cone of warm light from above the hero down onto the wordmark. It clicks on
    with a flicker, holds, then softens into the scene's warm pool of light */
 .beamWrap {
   position: absolute;
@@ -630,7 +515,7 @@
   left: 50%;
   top: -60vh;
   width: calc(var(--W) * 0.9);
-  height: calc(60vh + var(--W) * 0.47);
+  height: calc(60vh + var(--W) * 0.44);
   translate: -50% 0;
   pointer-events: none;
   opacity: calc(1 - var(--hp) * 1.6);
@@ -656,7 +541,7 @@
   95.6%, 100% { opacity: 0.35; }
 }
 
-/* gold dust drifting in the light, above and round the cup */
+/* gold dust drifting in the light, above and round the wordmark */
 .dust {
   position: absolute;
   z-index: 3;
@@ -837,7 +722,7 @@
 .word { opacity: 1; }
 .landing[data-motion] .word { opacity: 0.18; }
 
-/* above the travelling cup: it passes behind the stamps on its way down the right gutter */
+/* the stamps */
 .stamps { position: relative; z-index: 47; min-height: clamp(360px, 38vw, 520px); }
 .stamp {
   position: absolute;
@@ -914,7 +799,6 @@
   overflow: clip;
 }
 .menuTitle {
-  /* above the travelling cup, so it passes behind the letters on its way to the slot */
   position: relative;
   z-index: 46;
   display: grid;
@@ -1340,11 +1224,8 @@
   .frameLabel { padding-inline: 8px calc(8px - 0.3em); }
   .frame [data-phone-hide], .dust [data-phone-hide] { display: none; }
   .stage { margin-block: 0.6rem 0; height: calc(var(--W) * 0.92); }
-  .wordWrap { inset-block-start: 12%; }
-  /* phones: the cup sits below the letters' line, so there is no front piece and no cast */
-  .wordFront, .cast { display: none; }
+  .wordWrap { inset: 0 -2%; margin-block: auto; height: fit-content; }
   .float:not([data-phone]) { display: none; }
-  .dish { width: 60%; top: 37%; }
   /* above the three lines (CTAs, gap, the lines at 3 × 1.2em, a little air), clear of the tagline */
   .badge { width: 80px; right: calc(var(--frame) + 16px); bottom: calc(2.4rem + 52px + 1.4rem + 3.6 * clamp(1rem, 5vw, 1.42rem) + 1.6rem); }
   .badgeRing text { font-size: 17px; }
@@ -1379,31 +1260,26 @@
   .endTableShadow { display: none; }
   .endTableIn::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: -3%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 2 6 / 0.45), transparent); }
   .script { font-size: 1.7rem; }
-  /* phones: no journey; the hero cup fades out and the menu shows its small cup */
-  .dishPar { opacity: calc(1 - var(--hp) * 1.6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter, .dishIn, .dishShadow, .dishShadowCss, .floatIn, .floatBob, .badge, .badgeRing, .heroFoot, .status, .scrollLine::after, .track, .steam, .strip::before, .strip::after, .cast, .bokehIn { animation: none !important; }
+  .letter, .floatIn, .floatBob, .badge, .badgeRing, .heroFoot, .status, .scrollLine::after, .track, .strip::before, .strip::after, .bokehIn { animation: none !important; }
   /* the luxe layer: the final state, still (the frame drawn, the beam as the warm pool, no dust, no sheen) */
   .dimmer, .beam, .frameRail, .frameLabel, .frameCorner path, .badgeSpin, .badgeGlint, .scrollCue { animation: none !important; }
   .dust, .sheen, .dimmer { display: none; }
   .pointerLight { display: none; }
-  /* the steam held still, faint */
-  .wisp { animation: none !important; opacity: 0.7; stroke-dashoffset: 0.1; }
-  .cursor, .cupTravel { display: none; }
   .ticketInner { transition: none; }
   .stamp::after, .stampPaper { transition: none; }
   .endTableIn { animation: none !important; }
   .tileFly, .tileTilt { transition: none; }
   .stickerInner { transition: none; }
-  .wordWrap, .dishPar, .floatPar, .bokehPar, .cast { transform: none !important; opacity: 1 !important; }
+  .wordWrap, .floatPar, .bokehPar { transform: none !important; opacity: 1 !important; }
   .scrollCue { opacity: 0.85; }
   .ticket, .stamp, .pillYellow, .pillOutline, .pillCream { transition: none; }
 }
 
 
-/* ═════════ v3: paper grain, doodles, the latte ripple, throwable floats, ticket tilt ═════════ */
+/* ═════════ v3: paper grain, doodles, throwable floats, ticket tilt ═════════ */
 
 /* paper grain: a static feTurbulence tile blended into each section's own background (so it sits
    under the text and never above it): overlay on wine, multiply on cream */
@@ -1433,10 +1309,6 @@
 .heartDoodle { display: inline-block; width: 0.55em; height: auto; margin-inline-start: 0.16em; vertical-align: 0.3em; color: var(--yellow); --sw: 3.4; --dd: 900ms; }
 .endSteam { position: absolute; left: 50.5%; bottom: 65.5%; width: 7%; rotate: -12deg; color: var(--wine); opacity: 0.8; --sw: 2.8; --dd: 1100ms; }
 
-/* the hero cup's latte ripple: the WebGL canvas sits exactly over the image, which it replaces */
-.dishIn canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.dishIn[data-rippling] picture img { opacity: 0; }
-.steam { transform-origin: 50% 100%; }
 
 /* the throwable floats (fine pointers): their offset from home, set by LandingMotion */
 .float { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) rotate(var(--dr, 0deg)); }

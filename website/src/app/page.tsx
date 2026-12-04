@@ -13,10 +13,9 @@ import { EndingCollage, EndingTable } from "@/components/home/landing/EndingScen
 import { LandingMotion } from "@/components/home/landing/LandingMotion";
 import { OpenStatus } from "@/components/home/landing/OpenStatus";
 import { ArrowIcon, PinIcon, Star } from "@/components/home/landing/Star";
-import { Emblem, Wordmark, WordmarkFront } from "@/components/home/landing/Wordmark";
+import { Emblem, Wordmark } from "@/components/home/landing/Wordmark";
 import { business, opening } from "@/lib/content";
-import { aboutStamps, heroBokeh, heroDish, heroFloats, hoursLine, infoFacts, landingCopy as copy, menuTickets, stickers, type Bokeh, type Float } from "@/lib/home-landing";
-import { preloadImage } from "@/lib/preload";
+import { aboutStamps, heroBokeh, heroFloats, hoursLine, infoFacts, landingCopy as copy, menuCup, menuTickets, stickers, type Bokeh, type Float } from "@/lib/home-landing";
 import s from "./home-landing.module.css";
 
 /** the homepage's display face (Bricolage Grotesque, declared in home-landing.module.css) */
@@ -30,45 +29,23 @@ const script = localFont({
   fallback: ["Georgia", "serif"],
 });
 
-const DISH_SIZES = "(max-width: 699px) 72vw, 36vw";
-
 /** the intro statement, word by word; the last three ("stay a while.") get the doodled underline */
 const introWords = copy.introStatement.split(" ");
 const UNDERLINED = 3;
 
 const vars = (values: Record<string, string | number>) => values as CSSProperties;
 
-/** the cup's cut-out at its smallest width: the hero cup's shadow on the letters is drawn from it */
-const CUP_CAST = { src: `${heroDish.image.file}-480.webp`, className: s.cast };
 /** the foil finish on both layers of the wordmark (the press filter and the sheen) */
 const FOIL = { sheenClassName: s.sheen };
 /**
  * Once the "lights on" entrance has been seen this session (HeroIntro), the hero opens on its
  * final state: every entrance animation off, and the sheen's first sweep comes sooner.
  */
-const INTRO_SEEN_CSS = `${[s.dimmer, s.beam, s.dust, s.dishIn, s.dishShadow, s.dishShadowCss, s.steam, s.letter, s.cast, s.floatIn, s.bokehIn, s.frameRail, s.frameLabel, s.status, s.heroFoot, s.badge, s.scrollCue]
+const INTRO_SEEN_CSS = `${[s.dimmer, s.beam, s.dust, s.letter, s.floatIn, s.bokehIn, s.frameRail, s.frameLabel, s.status, s.heroFoot, s.badge, s.scrollCue]
   .map((c) => `.${c}`)
   .join(",")},.${s.frameCorner} path,.${s.accentDoodle} path{animation:none!important}.${s.sheen}{animation-delay:.5s!important}`;
 /** the hero's own words for the marquee under it, so the two bands never repeat each other */
 const marqueeWords = [copy.badge[0], ...infoFacts.slice(0, 3)];
-
-/** three thin wisps of steam over the cup (SVG, softly blurred) */
-function Steam() {
-  return (
-    <svg className={s.steam} viewBox="0 0 120 150" aria-hidden="true" data-steam="">
-      <defs>
-        <filter id="landing-steam-blur" x="-50%" y="-20%" width="200%" height="140%">
-          <feGaussianBlur stdDeviation="2.6" />
-        </filter>
-      </defs>
-      <g filter="url(#landing-steam-blur)" fill="none" stroke="#f5ece0" strokeLinecap="round">
-        <path className={s.wisp} d="M40 148c-10-18 8-30-2-48s-12-30 2-48" pathLength={1} strokeWidth="7" style={vars({ "--w": 0 })} />
-        <path className={s.wisp} d="M62 150c10-20-10-32 0-52s12-30-2-52" pathLength={1} strokeWidth="8" style={vars({ "--w": 1 })} />
-        <path className={s.wisp} d="M84 148c-8-16 8-28 0-44s-10-28 4-46" pathLength={1} strokeWidth="6" style={vars({ "--w": 2 })} />
-      </g>
-    </svg>
-  );
-}
 
 function FloatItem({ item, index }: { item: Float; index: number }) {
   // drift away from the centre on the way out
@@ -171,7 +148,6 @@ function MarqueeRun({ words }: { words: string[] }) {
 }
 
 export default function HomePage() {
-  preloadImage(heroDish.image, DISH_SIZES);
   preload(DISPLAY_FONT, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   const bookingLabel = opening.book === "list" ? "Join the opening list" : "Book a table";
 
@@ -180,56 +156,26 @@ export default function HomePage() {
       <HeroIntro seenCss={INTRO_SEEN_CSS} />
       <LandingMotion />
 
-      {/* the custom cursor (fine pointers only; LandingMotion moves it) */}
-      <div className={s.cursor} data-cursor-el="" aria-hidden="true">
-        <span className={s.cursorDisc} />
-        <span className={s.cursorRing} />
-        <Star className={s.cursorStar} />
-        <span className={s.cursorLabel} data-cursor-label="" />
-      </div>
-
-      {/* the cup that travels from the hero down to the menu (a fixed layer, scrubbed by scroll) */}
-      <div className={s.cupTravel} data-cup-travel="" aria-hidden="true">
-        <Picture image={heroDish.image} sizes={DISH_SIZES} alt="" eager />
-      </div>
-
       {/* 1 · hero */}
       <section className={s.hero} data-hero="" data-loops="" data-testid="landing-hero" aria-labelledby="landing-title">
         {/* the vignette and the pointer's warm light */}
         <div className={s.vignette} aria-hidden="true" />
         <div className={s.pointerLight} data-pointer-light="" aria-hidden="true" />
         <Frame s={s} labels={copy.frameLabels} />
-        {/* "lights on": the hero starts nearly dark and brightens once the cup and the letters are lit */}
+        {/* "lights on": the hero starts nearly dark and brightens as the spotlight finds the letters */}
         <div className={s.dimmer} aria-hidden="true" />
         <OpenStatus className={s.status} testId="hero-status" />
 
-        {/* back to front: light pool, the spotlight, soft floats, the wordmark (and the cup's shadow on it),
-            the gold dust, sharp floats, the cup, the front piece of the L, the big floats,
-            the depth-of-field beans */}
+        {/* back to front: light pool, the spotlight, the wordmark, the gold dust, sharp floats,
+            the big floats, the depth-of-field beans */}
         <div className={s.stage}>
           <div className={s.pool} aria-hidden="true" />
           <Beam s={s} />
-          <h1 id="landing-title" className={s.wordWrap} data-cursor="ring" data-keep-clear="">
-            <Wordmark className={s.wordmark} letterClassName={s.letter} cast={CUP_CAST} foil={FOIL} />
+          <h1 id="landing-title" className={s.wordWrap} data-keep-clear="">
+            <Wordmark className={s.wordmark} letterClassName={s.letter} foil={FOIL} />
             <span className="sr-only"> Coffee House &amp; Bar, St Clair</span>
           </h1>
           <GoldDust s={s} />
-          <div className={s.dish} data-testid="hero-dish" data-dish="">
-            <div className={s.dishPar} data-dish-real="">
-              {heroDish.shadow ? (
-                <Picture image={heroDish.shadow} sizes={DISH_SIZES} alt="" className={s.dishShadow} eager />
-              ) : (
-                <span className={s.dishShadowCss} aria-hidden="true" />
-              )}
-              <div className={s.dishIn} data-ripple-host="">
-                <Picture image={heroDish.image} sizes={DISH_SIZES} priority />
-                {heroDish.shadow && <Steam />}
-              </div>
-            </div>
-          </div>
-          <div className={`${s.wordWrap} ${s.wordFront}`} data-word-front="" aria-hidden="true">
-            <WordmarkFront className={s.wordmark} letterClassName={s.letter} cast={CUP_CAST} foil={FOIL} />
-          </div>
           {heroFloats.map((item, i) => (
             <FloatItem key={item.image.id} item={item} index={i} />
           ))}
@@ -318,7 +264,7 @@ export default function HomePage() {
             <Star className={s.menuStar} />
             {copy.menuTitle[1]}
             <span className={s.cupSlot} data-cup-slot="" aria-hidden="true">
-              <Picture image={heroDish.image} sizes="160px" alt="" />
+              <Picture image={menuCup} sizes="160px" alt="" />
             </span>
           </span>
         </h2>

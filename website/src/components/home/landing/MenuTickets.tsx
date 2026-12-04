@@ -73,7 +73,6 @@ export function MenuTickets({ tickets }: { tickets: MenuTicket[] }) {
                 aria-label={`${ticket.name}, ${ticket.price}: show what it goes well with`}
                 onClick={() => toggle(ticket.id)}
                 inert={turned}
-                data-cursor="View"
               >
                 <span className={s.ticketPaperWrap} aria-hidden="true">
                   <span className={s.ticketPaper} />
@@ -102,14 +101,13 @@ export function MenuTickets({ tickets }: { tickets: MenuTicket[] }) {
                   aria-pressed={turned}
                   aria-label={`Turn the ${ticket.name} ticket back`}
                   onClick={() => toggle(ticket.id)}
-                  data-cursor="View"
                 />
                 <span className={s.ticketBackBody}>
                   <Star className={s.ticketBackStar} />
                   <span className={s.ticketBackTitle}>Goes well with</span>
                   <span className={s.ticketPairing}>{ticket.pairing.name}</span>
                   <span className={s.ticketDesc}>{ticket.pairing.description}</span>
-                  <Link href="/menu/" className={s.ticketMenuLink} data-cursor="View">
+                  <Link href="/menu/" className={s.ticketMenuLink}>
                     View in menu <ArrowIcon className={s.pillArrow} />
                   </Link>
                 </span>

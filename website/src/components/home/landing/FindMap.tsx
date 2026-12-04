@@ -10,7 +10,7 @@ import { findMap } from "@/lib/home-landing";
 export function FindMap({ href, s }: { href: string; s: Record<string, string> }) {
   const { pin } = findMap;
   return (
-    <a className={s.map} href={href} target="_blank" rel="noopener noreferrer" aria-label="Directions to ŚOLE in Google Maps (opens in a new tab)" data-reveal="" data-testid="find-map" data-cursor="Go">
+    <a className={s.map} href={href} target="_blank" rel="noopener noreferrer" aria-label="Directions to ŚOLE in Google Maps (opens in a new tab)" data-reveal="" data-testid="find-map">
       <svg className={s.mapSvg} viewBox={findMap.viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path className={s.mapMinor} d={findMap.minor} pathLength={1} />
         <path className={s.mapRail} d={findMap.rail} />

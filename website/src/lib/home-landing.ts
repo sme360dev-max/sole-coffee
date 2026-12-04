@@ -16,18 +16,14 @@ function landingImage(id: LandingImageId, alt: string): ImageAsset {
   return { id, ...entry, alt, source: "ai-demo", demo: true };
 }
 
-/** The hero centrepiece: swap to "hero-croissant" here to change the dish. */
-export const HERO_CENTREPIECE: "hero-cappuccino" | "hero-croissant" = "hero-cappuccino";
 
-export const heroDish =
-  HERO_CENTREPIECE === "hero-cappuccino"
-    ? { image: landingImage("hero-cappuccino", "A cappuccino with a latte-art rosetta in a cream cup and saucer"), shadow: landingImage("hero-cappuccino-shadow", "") }
-    : { image: landingImage("hero-croissant", "A golden butter croissant"), shadow: null };
+/** the small cappuccino beside "THE MENU" in the menu header (a static accent) */
+export const menuCup = landingImage("hero-cappuccino", "");
 
 /**
- * The floating ingredients round the hero dish, split across three depths (Tòpas-style layering):
+ * The floating ingredients round the wordmark, split across three depths (Tòpas-style layering):
  *  - back: behind the wordmark, smaller, softly out of focus, slower in the parallax;
- *  - mid: between the wordmark and the cup, sharp;
+ *  - mid: over the wordmark, sharp;
  *  - front: in front of everything, larger, faster in the parallax.
  * x/y place the centre (% of the stage), w is the width (% of the stage), d the depth (pointer
  * parallax and scroll drift), r the resting turn, bob the idle float (px) and t its loop (s).
@@ -39,11 +35,11 @@ export type Float = { image: ImageAsset; layer: FloatLayer; x: number; y: number
 const float = (id: LandingImageId, layer: FloatLayer, rest: Omit<Float, "image" | "layer">): Float => ({ image: landingImage(id, ""), layer, ...rest });
 
 export const heroFloats: Float[] = [
-  float("float-bean-1", "mid", { x: 15, y: 18, w: 6.2, d: 1.2, r: -18, bob: 12, t: 7.2, phone: true }),
-  float("float-orange", "mid", { x: 85, y: 16, w: 9.5, d: 1.1, r: 14, bob: 10, t: 8.4, phone: true }),
-  float("float-bean-2", "mid", { x: 69, y: 88, w: 5.4, d: 1.3, r: 24, bob: 14, t: 6.9, phone: true }),
-  float("float-mini-croissant", "front", { x: 10, y: 70, w: 13, d: 2.3, r: -8, bob: 9, t: 9.1, phone: true }),
-  float("float-cannoli", "front", { x: 84, y: 70, w: 13.5, d: 2.5, r: 10, bob: 11, t: 7.8, phone: true }),
+  float("float-bean-1", "mid", { x: 29, y: 7, w: 6.2, d: 1.2, r: -18, bob: 12, t: 7.2, phone: true }),
+  float("float-orange", "mid", { x: 73, y: 8, w: 9.5, d: 1.1, r: 14, bob: 10, t: 8.4, phone: true }),
+  float("float-bean-2", "mid", { x: 54, y: 82, w: 5.4, d: 1.3, r: 24, bob: 14, t: 6.9, phone: true }),
+  float("float-mini-croissant", "front", { x: 9, y: 70, w: 13, d: 2.3, r: -8, bob: 9, t: 9.1, phone: true }),
+  float("float-cannoli", "front", { x: 87, y: 72, w: 13.5, d: 2.5, r: 10, bob: 11, t: 7.8, phone: true }),
 ];
 
 /**
