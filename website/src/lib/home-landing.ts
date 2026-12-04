@@ -61,8 +61,8 @@ export const stickers = {
 };
 
 export const aboutStamps = [
-  { image: landingImage("about-counter", "The cream fluted counter in the afternoon light"), fallback: "Coffee house & bar" },
-  { image: landingImage("about-table", "Bentwood chairs and café tables in the afternoon light"), fallback: "St Clair Village" },
+  { image: landingImage("about-counter", "A cappuccino and a croissant on the fluted counter"), fallback: "Coffee house & bar" },
+  { image: landingImage("about-table", "An Aperol spritz and mortadella focaccia by the window"), fallback: "St Clair Village" },
 ];
 
 /** The four menu tickets: the names, descriptions and prices come from the menu. */
