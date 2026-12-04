@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import { preload } from "react-dom";
 import { Picture } from "@/components/Picture";
-import { Badge } from "@/components/home/landing/Badge";
 import { FindMap } from "@/components/home/landing/FindMap";
 import { MenuTickets } from "@/components/home/landing/MenuTickets";
 import { Doodle } from "@/components/home/landing/Doodles";
@@ -41,7 +40,7 @@ const FOIL = { sheenClassName: s.sheen };
  * Once the "lights on" entrance has been seen this session (HeroIntro), the hero opens on its
  * final state: every entrance animation off, and the sheen's first sweep comes sooner.
  */
-const INTRO_SEEN_CSS = `${[s.dimmer, s.beam, s.dust, s.letter, s.floatIn, s.bokehIn, s.frameRail, s.frameLabel, s.status, s.heroFoot, s.badge, s.scrollCue]
+const INTRO_SEEN_CSS = `${[s.dimmer, s.beam, s.dust, s.letter, s.floatIn, s.bokehIn, s.frameRail, s.frameLabel, s.status, s.heroFoot]
   .map((c) => `.${c}`)
   .join(",")},.${s.frameCorner} path,.${s.accentDoodle} path{animation:none!important}.${s.sheen}{animation-delay:.5s!important}`;
 /** the hero's own words for the marquee under it, so the two bands never repeat each other */
@@ -184,7 +183,6 @@ export default function HomePage() {
           ))}
         </div>
 
-        <Badge words={copy.badge} s={s} />
 
         <div className={s.heroFoot}>
           <p className={s.heroLines} data-keep-clear="">
@@ -197,10 +195,6 @@ export default function HomePage() {
             <Link href="/book/" className={s.pillOutline} data-testid="hero-book">{bookingLabel}</Link>
           </div>
         </div>
-        <a href="#landing-marquee" className={s.scrollCue} aria-label="Scroll to the next section">
-          <span>Scroll</span>
-          <span className={s.scrollLine} aria-hidden="true" />
-        </a>
       </section>
 
       {/* 2 · marquee */}
