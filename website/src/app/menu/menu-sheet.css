@@ -1,0 +1,197 @@
+/* The item drawer of the menu, and the dish in its arch. */
+
+/* the dish in its niche (the item sheet) */
+.nt-arch {
+  display: block;
+  width: 100%;
+  transition: transform 0.45s var(--ease);
+}
+.nt-arch .arch-mask {
+  background: #14040a;
+}
+/* in darkness: the photo dimmed towards its edges (its own arch light to about 30%), the dish still clear */
+.nt-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(64% 46% at 50% 72%, rgb(20 4 8 / 0) 0%, rgb(20 4 8 / 0.4) 62%, rgb(20 4 8 / 0.7) 100%);
+  transition: opacity 0.3s var(--ease);
+  pointer-events: none;
+}
+/* the beam on the dish, and the pool on the marble stand */
+.nt-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+  --cone-a: 11deg;
+  --cone-o: 0.5;
+  --pool-y: 10%;
+  --pool-w: 78%;
+  --pool-o: 0.55;
+}
+/* no photo: a dark arch, the name large in the light, the price under it */
+.nt-arch--type {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  border-radius: 999px 999px 4px 4px;
+  background: linear-gradient(180deg, #230910 0%, #1c060b 100%);
+  box-shadow: inset 0 0 0 1.5px rgb(232 185 135 / 0.3);
+}
+.nt-type {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  padding: 0 0.8rem 18%;
+  text-align: center;
+}
+.nt-type-tab {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgb(217 181 122 / 0.8);
+}
+.nt-type-name {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.5vw, 2.3rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ivory);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.nt-type-price {
+  font-size: 0.95rem;
+  color: var(--sand);
+}
+
+/* ── item drawer: from the right on desktop, a bottom sheet on phones ── */
+.isheet {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+}
+.isheet-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: rgb(42 7 16 / 0.55);
+  cursor: default;
+  animation: scrim-in 0.3s var(--ease) both;
+}
+.isheet-panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 460px);
+  overflow-y: auto;
+  background: var(--ivory);
+  border-left: 1px solid var(--gold);
+  outline: none;
+  animation: drawer-in 0.4s var(--ease) both;
+}
+.isheet-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  background: var(--ivory);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.isheet-body {
+  flex: 1;
+  padding: 1.5rem 1.5rem 1rem;
+}
+.isheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.isheet-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.1rem;
+  line-height: 1.05;
+  color: var(--burgundy);
+}
+.isheet-price {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.isheet-desc {
+  margin-top: 0.8rem;
+  color: var(--ink-soft);
+}
+.isheet-foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem max(1.2rem, env(safe-area-inset-bottom));
+  background: var(--ivory);
+  border-top: 1px solid var(--rule);
+}
+.isheet-add {
+  flex: 1;
+  min-height: 52px;
+  padding-inline: 1rem;
+  letter-spacing: 0.16em;
+}
+@media (max-width: 767px) {
+  .isheet-panel {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 92svh;
+    border-left: 0;
+    border-top: 1px solid var(--gold);
+    animation-name: isheet-up;
+  }
+}
+@keyframes isheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* the drawer's arch: the tile's arch, zoomed */
+.isheet-photo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 2.4rem 0 0.4rem;
+  background: radial-gradient(120% 90% at 50% 0%, #2a0a10 0%, #1a0609 72%);
+}
+.isheet-photo .nt-arch {
+  width: min(300px, 60vw);
+}
+@media (max-width: 767px) {
+  .isheet-photo {
+    padding-top: 1.6rem;
+  }
+  .isheet-photo .nt-arch {
+    width: min(190px, 44vw);
+  }
+}
+
+/* live mode: marked sold out in the admin; plain small caps, no badge */
+.add-soldout {
+  font-family: var(--font-jost-medium), var(--font-jost), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-deep, #84643a);
+}

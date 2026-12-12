@@ -7,7 +7,7 @@
 import { z } from "zod";
 import homeJson from "@/data/home.json";
 import landingImages from "@/data/home-landing-images.json";
-import { business, formatPrice, menuItems, site, type ImageAsset } from "@/lib/content";
+import { business, menuItems, printPrice, site, type ImageAsset } from "@/lib/content";
 import { cmsImage, withCms } from "@/lib/cms";
 import { daysOf } from "@/lib/hours";
 
@@ -71,10 +71,10 @@ export const aboutStamps = [
 /** The four menu tickets: the names, descriptions and prices come from the menu. */
 /** [the item, its image, what it goes well with]: both names must be on the menu */
 const ticketItems: Array<[string, LandingImageId, string]> = [
-  ["Espresso Martini", "menu-espresso-martini", "Cannoli"],
-  ["Aperol Spritz", "menu-aperol-spritz", "Mortadella Focaccia"],
-  ["Eggs on Toast", "menu-eggs-on-toast", "Flat White"],
-  ["Mortadella Focaccia", "menu-focaccia", "Aperol Spritz"],
+  ["Espresso Martini", "menu-espresso-martini", "Biscoff Waffles"],
+  ["Aperol/Limoncello Spritz", "menu-aperol-spritz", "Mortadella"],
+  ["Chilli Scrambled Eggs", "menu-eggs-on-toast", "Flat White"],
+  ["Mortadella", "menu-focaccia", "Aperol/Limoncello Spritz"],
 ];
 
 const onMenu = (name: string) => {
@@ -88,7 +88,7 @@ export type MenuTicket = { id: string; name: string; description: string; price:
 export const menuTickets: MenuTicket[] = ticketItems.map(([name, imageId, pairsWith]) => {
   const item = onMenu(name);
   const pairing = onMenu(pairsWith);
-  return { id: item.id, name: item.name, description: item.description, price: formatPrice(item.price), amount: item.price, image: landingImage(imageId, item.name), pairing: { name: pairing.name, description: pairing.description } };
+  return { id: item.id, name: item.name, description: item.description, price: printPrice(item.price), amount: item.price, image: landingImage(imageId, item.name), pairing: { name: pairing.name, description: pairing.description } };
 });
 
 /* ── facts, from the business content ── */

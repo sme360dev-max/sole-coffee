@@ -426,6 +426,21 @@ html:has(main.spot--stage) .nav-links {
   margin-top: auto;
   padding-top: 1.6rem;
 }
+.sheet-book {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 0.6rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy-deep);
+}
 .sheet-small {
   display: inline-flex;
   align-items: center;
@@ -1383,15 +1398,6 @@ html[data-lang-fade="out"] .nav-links {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--burgundy-deep);
-  opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
-  pointer-events: none;
-}
-.nav[data-glass] .nav-book {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
 }
 .nav-book:hover {
   background: var(--gold-light);
@@ -1411,8 +1417,7 @@ html[data-lang-fade="out"] .nav-links {
 @media (prefers-reduced-motion: reduce) {
   .nav::before,
   .nav .nav-inner,
-  .nav .nav-logo,
-  .nav-book {
+  .nav .nav-logo {
     transition: none;
   }
 }

@@ -136,12 +136,12 @@ describe("cart against the menu", () => {
 
   it("totals menu items exactly", () => {
     const cart: Cart = [
-      { id: "coffee--iced-matcha", qty: 2 }, // 7.50
-      { id: "brunch--chilli-eggs", qty: 1 }, // 23.00
-      { id: "deli--biscotti", qty: 3 }, // 3.50
+      { id: "drinks--iced-matcha", qty: 2 }, // 10.90
+      { id: "breakfast--chilli-scrambled-eggs", qty: 1 }, // 24.90
+      { id: "deli--mortadella", qty: 3 }, // 18.90
     ];
     const total = cartTotalCents(cart, (id) => menuItem(id)?.price);
-    expect(total).toBe(2 * 750 + 2300 + 3 * 350);
-    expect(formatCents(total)).toBe("$48.50");
+    expect(total).toBe(2 * 1090 + 2490 + 3 * 1890);
+    expect(formatCents(total)).toBe("$103.40");
   });
 });

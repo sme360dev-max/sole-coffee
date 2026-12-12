@@ -1,9 +1,30 @@
 {
-  "_note": "Functions & catering (demo). Built ONLY from items in menu.json, referenced as \"<section id>/<Name>\". A package's per-person price is the sum of its cheapest choice in each course; a platter's per-person price is the sum of its serve (item price x share per person). Both are rounded to the nearest $0.50 and shown as 'from $X pp'. Demo pricing: confirm with ŚOLE before launch.",
+  "_note": "Functions & catering (demo). Built ONLY from \"dishes\" below, the sample dishes and prices these packages were drafted with: they are NOT the printed menu (real-menu.json). Replace them when the venue confirms its packages. A package's per-person price is the sum of its cheapest choice in each course; a platter's per-person price is the sum of its serve (item price x share per person). Both are rounded to the nearest $0.50 and shown as 'from $X pp'. Demo pricing: confirm with ŚOLE before launch.",
   "demo": true,
   "occasions": ["birthday", "baby shower", "work event", "long lunch", "other"],
   "functionGuests": { "min": 9, "max": 40 },
   "cateringPeople": { "min": 10, "max": 200 },
+  "dishes": [
+    { "ref": "treats/Pistachio Croissant", "price": 7.5 },
+    { "ref": "treats/Cannoli", "price": 6 },
+    { "ref": "treats/Biscotti", "price": 3.5 },
+    { "ref": "coffee/Cappuccino", "price": 5.5 },
+    { "ref": "coffee/Flat White", "price": 5.5 },
+    { "ref": "coffee/Pot of Tea", "price": 5.5 },
+    { "ref": "brunch/Eggs on Toast", "price": 19 },
+    { "ref": "brunch/Smashed Avocado", "price": 22 },
+    { "ref": "brunch/Chilli Eggs", "price": 23 },
+    { "ref": "brunch/Brunch Bagel", "price": 18 },
+    { "ref": "coffee/Iced Latte", "price": 7 },
+    { "ref": "deli/Mortadella Focaccia", "price": 17 },
+    { "ref": "deli/Caprese Focaccia", "price": 15 },
+    { "ref": "deli/Steak Sandwich", "price": 26 },
+    { "ref": "brunch/Caesar Salad", "price": 21 },
+    { "ref": "bar/Aperol Spritz", "price": 16 },
+    { "ref": "treats/Basque Cheesecake", "price": 9 },
+    { "ref": "deli/Mezze Board", "price": 26 },
+    { "ref": "deli/Bruschetta", "price": 16 }
+  ],
   "packages": [
     {
       "id": "morning-coffee",

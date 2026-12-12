@@ -13,6 +13,7 @@
     "content:pull": "node scripts/pull-content.mjs --dev",
     "content:schema": "node scripts/build-content-schema.mjs",
     "images": "node scripts/build-images.mjs && node scripts/prune-webp.mjs",
+    "menu": "node scripts/build-menu.mjs",
     "fonts": "node scripts/build-fonts.mjs",
     "check:content": "node scripts/check-content.mjs",
     "e2e": "playwright test",

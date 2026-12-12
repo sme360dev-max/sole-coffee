@@ -21,6 +21,8 @@ export const LANGS: { id: Lang; label: string }[] = [
   { id: "es", label: "Español" },
 ];
 const KEY = "sole.lang";
+/** Spanish is off for now: the EN / ES switch is not shown and a saved "es" is ignored. Set to true to bring both back. */
+export const SPANISH_ON: boolean = false;
 
 type Dict = { strings: Record<string, string>; patterns: [string, string][] };
 const BASE = es as unknown as Dict;
@@ -31,6 +33,7 @@ const PATTERNS = ES.patterns.map(([from, to]) => [new RegExp(`^${from}$`), to] a
 const listeners = new Set<() => void>();
 let current: Lang | null = null;
 const read = (): Lang => {
+  if (!SPANISH_ON) return "en";
   if (current) return current;
   try {
     current = window.localStorage.getItem(KEY) === "es" ? "es" : "en";

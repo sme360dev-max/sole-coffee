@@ -41,8 +41,8 @@ class HealthAndMenu(Api):
     def test_menu_is_seeded_with_website_ids(self):
         res = self.client.get("/api/menu/").json()
         ids = {item["id"] for item in res["items"]}
-        self.assertIn("coffee--cappuccino", ids)
-        self.assertIn("acai--classic-acai-bowl", ids)
+        self.assertIn("drinks--cappuccino", ids)
+        self.assertIn("sweet--original-pancakes", ids)
         self.assertEqual(len(ids), MenuItem.objects.count())
 
     @override_settings(CORS_ALLOWED_ORIGINS=["http://localhost:3220"])
@@ -207,7 +207,7 @@ class Notifications(Api):
         token = self.signup()
         with patch.object(email, "notify") as notify:
             with self.captureOnCommitCallbacks(execute=True):
-                self.call("post", "/api/orders/", {"lines": [{"id": "coffee--flat-white", "qty": 2}]}, token=token)
+                self.call("post", "/api/orders/", {"lines": [{"id": "drinks--flat-white", "qty": 2}]}, token=token)
                 self.call("post", "/api/enquiries/", {"kind": "catering", "summary": "Catering for 30", "people": 30, "date": self.tomorrow(), "time": "11:00", "phone": "0412345678", "details": {"method": "pick-up", "Mixed platter": 3}})
         self.assertEqual([c.args[1] for c in notify.call_args_list], ["order", "enquiry"])
         from django.template.loader import render_to_string
@@ -219,12 +219,12 @@ class Notifications(Api):
 
 class OrdersAndSociety(Api):
     def order(self, token, lines=None):
-        return self.call("post", "/api/orders/", {"lines": lines or [{"id": "coffee--flat-white", "qty": 2}]}, token=token)
+        return self.call("post", "/api/orders/", {"lines": lines or [{"id": "drinks--flat-white", "qty": 2}]}, token=token)
 
     def test_order_needs_sign_in_and_is_priced_by_the_server(self):
         self.assertEqual(self.order(None).status_code, 401)
         token = self.signup()
-        item = MenuItem.objects.get(item_id="coffee--flat-white")
+        item = MenuItem.objects.get(item_id="drinks--flat-white")
         item.price = "5.50"
         item.save()
         res = self.order(token)
@@ -237,7 +237,7 @@ class OrdersAndSociety(Api):
     def test_unknown_and_sold_out_items(self):
         token = self.signup()
         self.assertEqual(self.order(token, [{"id": "nope--nothing", "qty": 1}]).status_code, 400)
-        MenuItem.objects.filter(item_id="coffee--flat-white").update(is_available=False)
+        MenuItem.objects.filter(item_id="drinks--flat-white").update(is_available=False)
         self.assertEqual(self.order(token).status_code, 409)
 
     def test_card_fills_redeems_and_cancel_returns_a_stamp(self):

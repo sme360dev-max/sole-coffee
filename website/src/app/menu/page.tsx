@@ -1,12 +1,11 @@
+import "./menu-sheet.css";
 import "./menu.css";
 import type { Metadata } from "next";
-import { business, clipImages, menu, menuIsDemo, opening, site } from "@/lib/content";
+import Link from "next/link";
+import { business, opening, site } from "@/lib/content";
 import { MenuApp } from "@/components/MenuApp";
-import { HostBanner } from "@/components/HostBanner";
-import { Pill } from "@/components/graphic/Pill";
-import { Spotlight } from "@/components/graphic/Spotlight";
 import { IconArrowUpRight } from "@/components/Icons";
-import { Button } from "@/components/Button";
+import { WORDMARK_VIEWBOX, wordmarkLetters } from "@/components/home/landing/Wordmark";
 
 export const metadata: Metadata = {
   title: "Menu",
@@ -14,55 +13,36 @@ export const metadata: Metadata = {
   alternates: { canonical: "/menu/" },
 };
 
-/** The menu, on the dark gallery stage: the condensed title with two image pills, sticky category tabs, and each dish in its niche under its own light. */
+/** the official wordmark's own outlines, in the menu's copper ink */
+const mark = (
+  <svg className="pm-mark" viewBox={WORDMARK_VIEWBOX} fill="currentColor" role="img" aria-label="ŚOLE">
+    <path d={wordmarkLetters.join("")} />
+  </svg>
+);
+
+/** The café's printed menu, as a book on a table (components/MenuApp). */
 export default function MenuPage() {
-  const [first, second] = site.menu.title.toUpperCase().replace(".", "").split(" TO ");
   return (
-    <Spotlight as="main" className="mpage">
-      <header className="split-head container">
-        <div>
-          <p className="label">{site.menu.kicker}</p>
-          <h1 className="cond mpage-title">
-            <span className="mpage-line">
-              {first} <Pill image={clipImages.pills.beans} eager /> <span className="tone-terra">to</span>
-            </span>{" "}
-            <span className="mpage-line">
-              <Pill image={clipImages.pills.focaccia} eager /> <span className="tone-sand">{second}</span>
-            </span>
-          </h1>
-        </div>
-        <div className="split-intro">
-          <p className="mpage-sub">{site.menu.sub}</p>
-          {opening.menuPreview && (
-            <p className="mhead-preview" data-testid="menu-preview">
-              {opening.menuPreview}
-            </p>
-          )}
-          {menuIsDemo && (
-            <p className="note mhead-note" data-testid="menu-demo-note">
-              {site.menu.demoNote}
-            </p>
-          )}
+    <main className="mpage" id="main-content" tabIndex={-1}>
+      <h1 className="sr-only">Menu</h1>
+      {(opening.menuPreview || business.orderUrl) && (
+        <div className="mb-notes">
+          {opening.menuPreview && <p data-testid="menu-preview">{opening.menuPreview}</p>}
           {business.orderUrl && (
-            <Button external className="mhead-order" href={business.orderUrl} target="_blank" rel="noreferrer" data-testid="order-link">
+            <a href={business.orderUrl} target="_blank" rel="noreferrer" data-testid="order-link">
               Order online <IconArrowUpRight size={15} />
               <span className="sr-only"> (opens in a new tab)</span>
-            </Button>
+            </a>
           )}
         </div>
-      </header>
-
-      <MenuApp groups={menu} />
-
-      <aside className="mhost container" aria-label="Functions and catering">
-        <HostBanner />
-        {menuIsDemo && (
-          <p className="note mnote">
-            {site.menu.demoNote}
-            {opening.shop && " The cart on this site is a demo: nothing is ordered or charged."}
-          </p>
-        )}
+      )}
+      <MenuApp mark={mark} />
+      <aside className="mb-host" aria-label="Functions and catering">
+        <p>{site.menu.hostQuestion}</p>
+        <Link href="/book/?type=function" data-testid="menu-host">
+          {site.menu.hostAnswer}
+        </Link>
       </aside>
-    </Spotlight>
+    </main>
   );
 }

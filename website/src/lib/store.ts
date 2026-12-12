@@ -157,7 +157,7 @@ const todayIso = () => {
 };
 
 /** Menu items for stamps that have no purchase behind them (the demo button, older stamps). */
-const STAMP_ITEMS = ["Flat White", "Cappuccino", "Eggs on Toast", "Iced Latte", "Mortadella Focaccia", "Espresso", "Classic Açaí Bowl", "Cannoli"].filter((name) =>
+const STAMP_ITEMS = ["Flat White", "Cappuccino", "Smashed Avocado", "Iced Latte", "Mortadella", "Espresso", "Eggs Benedict", "Original Pancakes"].filter((name) =>
   menuItems.some((item) => item.name === name),
 );
 export const stampFallback = (index: number): StampEntry => ({ item: STAMP_ITEMS[index % STAMP_ITEMS.length] ?? "Coffee", date: todayIso() });

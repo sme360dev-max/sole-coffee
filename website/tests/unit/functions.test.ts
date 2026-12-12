@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { type EnquiryInput, enquirySummary, formatPP, menuRef, packages, platters, plattersFor, toHalfDollar, validateEnquiry } from "@/lib/functions";
 
 describe("functions & catering pricing (demo)", () => {
-  it("prices every package from menu items, to the nearest 50c", () => {
+  it("prices every package from its dishes, to the nearest 50c", () => {
     const byId = Object.fromEntries(packages.map((p) => [p.id, p.perPerson]));
     // Biscotti 3.50 + Cappuccino 5.50 = 9.00
     expect(byId["morning-coffee"]).toBe(9);
@@ -26,10 +26,9 @@ describe("functions & catering pricing (demo)", () => {
     expect(platters[0].name).toBe("Focaccia Tray");
   });
 
-  it("only uses items that are on the menu, and says so in the price label", () => {
-    expect(() => menuRef("coffee/Unicorn Latte")).toThrow(/not on the menu/);
+  it("only uses its own dishes, and says so in the price label", () => {
+    expect(() => menuRef("coffee/Unicorn Latte")).toThrow(/not one of its dishes/);
     expect(menuRef("coffee/Cappuccino").price).toBe(5.5);
-    expect(menuRef("treats/Cannoli").tab).toBe("deli");
     expect(toHalfDollar(15.88)).toBe(16);
     expect(toHalfDollar(14.74)).toBe(14.5);
     expect(formatPP(16)).toBe("from $16 pp");

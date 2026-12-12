@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { business, clipImages, findUs, hasDemoContent, image, moments, menu, menuItems, menuTabs, signatures, site, slugify } from "@/lib/content";
+import { business, clipImages, findUs, hasDemoContent, image, moments, menuItems, menuTabs, signatures, site, slugify } from "@/lib/content";
+import { entries, find, pageOf, printPrice, printedPages } from "@/lib/menu-book";
+import { buildMenu } from "../../scripts/build-menu.mjs";
 import { LIP_BAND, tearLeft, tearRight } from "@/lib/tear";
 import { memberNumber, stampDate, stampTilt } from "@/lib/society";
 
@@ -14,7 +16,7 @@ describe("the content layer", () => {
     expect(business.fullName).toBe("ŚOLE Coffee House & Bar");
     expect(slugify("ŚOLE Society")).toBe("sole-society");
     // no page or component spells it without the accent
-    const sources = ["src/data/site.json", "src/data/functions.json", "src/data/menu.json"].map(read).join("\n");
+    const sources = ["src/data/site.json", "src/data/functions.json", "src/data/menu.json", "src/data/real-menu.json"].map(read).join("\n");
     expect(sources).not.toMatch(/\bSOLE\b/);
   });
 
@@ -59,26 +61,42 @@ describe("the content layer", () => {
     expect(business.email.demo).toBe(true);
     expect(business.hours.demo).toBeFalsy();
     expect(business.orderUrl).toBeNull();
-    expect(menuItems.every((item) => item.demo)).toBe(true);
+    // the dishes are the printed menu's (Dec 2026)
+    expect(menuItems.some((item) => item.demo)).toBe(false);
     expect(hasDemoContent).toBe(true);
     // only Instagram is real contact data
     expect(business.instagramUrl).toBe("https://www.instagram.com/sole.coffee.house.bar/");
   });
 
-  it("groups the menu under its tabs, with Little Treats under Deli", () => {
-    expect(menuTabs.map((tab) => tab.label)).toEqual(["Coffee", "Brunch", "Deli", "Açaí", "Bar"]);
-    expect(menu.map((group) => group.items.length)).toEqual([7, 6, 10, 3, 4]);
-    expect(menuItems).toHaveLength(30);
-    expect(menuItems.find((item) => item.name === "Cannoli")).toMatchObject({ tab: "deli", section: "Little Treats", id: "deli--cannoli" });
-    expect(signatures.map((item) => item.name)).toEqual(["Cappuccino", "Iced Latte", "Aperol Spritz"]);
+  it("groups the menu under its printed pages", () => {
+    expect(menuTabs.map((tab) => tab.label)).toEqual(["Breakfast", "Lunch", "Something Sweet", "Deli", "Drinks", "Bar"]);
+    expect(menuItems).toHaveLength(155);
+    expect(menuItems.find((item) => item.name === "Mortadella")).toMatchObject({ tab: "deli", price: 18.9, id: "deli--mortadella" });
+    expect(signatures.map((item) => item.name)).toEqual(["Cappuccino", "Iced Latte", "Aperol/Limoncello Spritz"]);
   });
 
-  it("gives the twelve niche photos to their items; the rest get the typographic niche", () => {
+  it("builds menu.json and the backend's copy from the printed menu (npm run menu)", () => {
+    const built = JSON.parse(JSON.stringify(buildMenu(JSON.parse(read("src/data/real-menu.json")))));
+    expect(JSON.parse(read("src/data/menu.json"))).toEqual(built);
+    expect(JSON.parse(read("../backend/menu/data/menu.json"))).toEqual(built);
+  });
+
+  it("puts the whole printed menu in the book, and a + only on dishes with one price", () => {
+    expect(entries).toHaveLength(190); // 189 entries and the spirits line
+    const items = printedPages.flatMap((page) => page.sections.flatMap((section) => section.items));
+    expect(items.filter((item) => item.dish)).toHaveLength(menuItems.length);
+    expect(items.filter((item) => item.price === undefined).every((item) => !item.dish)).toBe(true);
+    expect(new Set(entries.map((entry) => entry.key)).size).toBe(entries.length);
+    expect([printPrice(18.9), printPrice(21)]).toEqual(["$18.9", "$21.0"]);
+    expect([pageOf("#breakfast"), pageOf("#coffee"), pageOf("#nope"), pageOf("")]).toEqual([2, 6, 0, 0]);
+    expect(find("pistachio", "menu")[0].name).toMatch(/Pistachio/);
+    expect(find("", "low")[0].price).toBe(Math.min(...menuItems.map((item) => item.price)));
+  });
+
+  it("gives ten dishes their photo; the rest get the typographic niche", () => {
     const withPhoto = menuItems.filter((item) => item.tile).map((item) => `${item.name}=${item.tile?.id}`);
-    expect(withPhoto).toHaveLength(12);
+    expect(withPhoto).toHaveLength(10);
     expect(withPhoto).toContain("Espresso Martini=niche-espresso-martini-tile");
-    expect(withPhoto).toContain("Mezze Board=niche-mezze-board-tile");
-    expect(menuItems.filter((item) => !item.tile)).toHaveLength(18);
   });
 
   it("uses only the approved image sets (v2 and the clip set), each logged with its source", () => {

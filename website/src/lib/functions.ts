@@ -1,20 +1,20 @@
 /**
  * Functions & catering: packages and platters (src/data/functions.json, zod
- * checked at build time) priced from the (demo) menu, and validation for a
+ * checked at build time) priced from their own sample dishes, and validation for a
  * quote request. Pure; no browser APIs. Demo pricing.
  */
 import { z } from "zod";
 import functionsJson from "@/data/functions.json";
-import { type MenuItem, menuItems } from "@/lib/content";
 import { normalisePhone } from "@/lib/booking";
 
-const ref = z.string().regex(/^[^/]+\/[^/]+$/, "a menu reference is \"section-id/Name\"");
+const ref = z.string().regex(/^[^/]+\/[^/]+$/, "a dish reference is \"section-id/Name\"");
 
 const functionsSchema = z.object({
   demo: z.literal(true),
   occasions: z.array(z.string().min(1)).min(1),
   functionGuests: z.object({ min: z.number().int().positive(), max: z.number().int().positive() }),
   cateringPeople: z.object({ min: z.number().int().positive(), max: z.number().int().positive() }),
+  dishes: z.array(z.object({ ref, price: z.number().positive() })).min(1),
   packages: z
     .array(
       z.object({
@@ -40,12 +40,13 @@ const functionsSchema = z.object({
 
 const data = functionsSchema.parse(functionsJson);
 
-/** "section-id/Name" → the menu item; a reference that isn't on the menu fails the build. */
-export function menuRef(reference: string): MenuItem {
-  const [section, name] = reference.split("/");
-  const item = menuItems.find((entry) => entry.sectionId === section && entry.key === name);
-  if (!item) throw new Error(`functions.json: "${reference}" is not on the menu`);
-  return item;
+export type FunctionDish = { name: string; price: number };
+
+/** "section-id/Name" → the dish; a reference that isn't in "dishes" fails the build. */
+export function menuRef(reference: string): FunctionDish {
+  const dish = data.dishes.find((entry) => entry.ref === reference);
+  if (!dish) throw new Error(`functions.json: "${reference}" is not one of its dishes`);
+  return { name: reference.split("/")[1], price: dish.price };
 }
 
 /** Rounded to the nearest 50c. */
@@ -56,7 +57,7 @@ export type FunctionPackage = {
   id: string;
   name: string;
   line: string;
-  courses: Array<{ label: string; choices: MenuItem[] }>;
+  courses: Array<{ label: string; choices: FunctionDish[] }>;
   /** per person: the cheapest choice of every course, summed, to the nearest $0.50 */
   perPerson: number;
 };
@@ -66,7 +67,7 @@ export type Platter = {
   name: string;
   line: string;
   serves: number;
-  serve: Array<{ item: MenuItem; share: number }>;
+  serve: Array<{ item: FunctionDish; share: number }>;
   /** per person: the serve's real item prices x shares, summed, to the nearest $0.50 */
   perPerson: number;
 };

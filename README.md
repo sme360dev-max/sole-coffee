@@ -74,7 +74,7 @@ Quy tắc The ŚOLE Society giống website (`website/src/lib/society.ts`): 1 đ
 - **Website content**: sửa chữ và hình của website, xem phần dưới.
 - **Members**: thẻ Society (8 ô), hạng, số đơn; Society stamps (cho stamp khi mua tại quầy) và Free coffees.
 
-Cập nhật menu từ `website/src/data/menu.json`: `make sync_menu` (thêm `--keep-prices` để giữ giá, `--keep-text` để giữ tên và mô tả đã sửa trong admin).
+Menu in của quán nằm ở `website/src/data/real-menu.json`; sửa xong chạy `npm run menu` (trong `website/`) để tạo lại `menu.json` cho website và backend. Cập nhật menu trong database từ `website/src/data/menu.json`: `make sync_menu` (thêm `--keep-prices` để giữ giá, `--keep-text` để giữ tên và mô tả đã sửa trong admin).
 
 ## Sửa nội dung website (Website content)
 

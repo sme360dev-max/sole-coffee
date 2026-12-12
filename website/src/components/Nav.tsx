@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { business, clipImages, crew, image, opening, site } from "@/lib/content";
+import { business, clipImages, image, opening, site } from "@/lib/content";
 import { NAV_MAIN } from "@/lib/nav";
 import { useSession } from "@/lib/auth";
 import { AccountMenu } from "@/components/AccountMenu";
@@ -11,7 +11,10 @@ import { CartButton } from "@/components/CartButton";
 import { RoundMark } from "@/components/graphic/RoundMark";
 import { Picture } from "@/components/Picture";
 import { LangSwitch } from "@/components/LangSwitch";
-import { useTk } from "@/lib/i18n";
+import { SPANISH_ON, useTk } from "@/lib/i18n";
+
+/** the booking button, as on every page: the opening list while the café is not open yet */
+const bookLabel = opening.book === "list" ? "Opening list" : "Book a table";
 
 const isCurrent = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname === href.slice(0, -1));
 
@@ -26,18 +29,6 @@ function Preview({ href }: { href: string }) {
   switch (href) {
     case "/menu/":
       return <Picture image={image("niche-espresso")} sizes={sizes} alt="" imgClassName="nav-pv-img nav-pv-img--dish" />;
-    case "/book/":
-      return (
-        <span className="nav-pv-crew">
-          {(["burgundy", "sand", "terracotta"] as const).map((who) => (
-            <Picture key={who} image={crew(who, "stand")} sizes="60px" alt="" />
-          ))}
-          <svg className="nav-pv-table" viewBox="0 0 200 40" aria-hidden="true">
-            <ellipse cx="100" cy="12" rx="80" ry="10" fill="#ece6dd" />
-            <path d="M96 20h8l2 18h-12z" fill="#9a7a4a" />
-          </svg>
-        </span>
-      );
     case "/society/":
       return (
         <span className="nav-pv-card">
@@ -196,11 +187,11 @@ export function Nav() {
             </span>
           </nav>
           <div className="nav-end">
-            <LangSwitch className="nav-lang" />
+            {SPANISH_ON && <LangSwitch className="nav-lang" />}
             {opening.shop && <CartButton />}
             <AccountMenu />
             <Link href="/book/" className="nav-book" data-testid="nav-book">
-              {site.nav.book}
+              {bookLabel}
             </Link>
             <button type="button" className="nav-menu-btn" aria-expanded={open} aria-controls="nav-sheet" onClick={() => setOpen(true)} data-testid="menu-button" data-no-tr="" aria-label={menuLabel}>
               <svg className="nav-burger" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -268,7 +259,10 @@ function Sheet({ onClose }: { onClose: () => void }) {
         ))}
       </ul>
       <div className="sheet-foot">
-        <LangSwitch className="sheet-lang" />
+        <Link href="/book/" className="sheet-book" onClick={onClose} data-testid="sheet-book">
+          {bookLabel}
+        </Link>
+        {SPANISH_ON && <LangSwitch className="sheet-lang" />}
         <Link href={session ? "/account/" : "/login/"} className="sheet-small" onClick={onClose}>
           {session ? "Your account" : "Sign in"}
         </Link>

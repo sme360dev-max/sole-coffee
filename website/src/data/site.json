@@ -62,23 +62,27 @@
     "hostMarquee": "FUNCTIONS & CATERING · BIRTHDAYS · LONG LUNCHES · PLATTERS ·",
     "tabs": [
       {
-        "id": "coffee",
-        "label": "Coffee"
+        "id": "breakfast",
+        "label": "Breakfast"
       },
       {
-        "id": "brunch",
-        "label": "Brunch"
+        "id": "lunch",
+        "label": "Lunch"
+      },
+      {
+        "id": "sweet",
+        "label": "Something Sweet"
       },
       {
         "id": "deli",
         "label": "Deli"
       },
       {
-        "id": "acai",
-        "label": "Açaí"
+        "id": "drinks",
+        "label": "Drinks"
       },
       {
-        "id": "bar",
+        "id": "house-bar",
         "label": "Bar"
       }
     ]

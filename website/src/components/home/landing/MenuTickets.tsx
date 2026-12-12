@@ -86,7 +86,7 @@ export function MenuTickets({ tickets }: { tickets: MenuTicket[] }) {
                 </span>
                 <span className={s.ticketFoot}>
                   {/* the admin's price in live mode, menu.json's in the demo */}
-                  <LivePrice id={ticket.id} price={ticket.amount} className={s.price} />
+                  <LivePrice id={ticket.id} price={ticket.amount} className={s.price} print />
                   <span className={s.barcode} aria-hidden="true" />
                 </span>
               </button>

@@ -1,0 +1,485 @@
+{
+  "_notes": [
+    "Transcribed from photos of the real printed ŚOLE menu (Dec 2026). Prices are AUD numbers; display them like the print: one decimal ($18.9, $21.0).",
+    "Obvious print typos corrected: Machiatto→Macchiato, Cappucino→Cappuccino, bettrot→beetroot, fresh mints→fresh mint.",
+    "Items with \"verify\": true were hard to read in the photo (mainly wine). Show them, but list them in the report so the owner can confirm.",
+    "This file is the source for the menu book. After editing it run `npm run menu`: it writes the dishes that can be ordered (one single price) to menu.json and to backend/menu/data/menu.json.",
+    "\"order\" is the name in the cart and the admin, where the printed name alone would be unclear. \"tab\" and the name make the dish id the backend knows: do not change them."
+  ],
+  "legend": { "V": "Vegetarian", "GF": "Gluten free", "GFO": "Gluten free option", "N": "Contains nuts" },
+  "footnotes": { "kitchen": "Kitchen closes at 3pm" },
+  "journey": {
+    "title": "The Journey of ŚOLE",
+    "paragraphs": [
+      "Inspired by the charm of European cafés, the warmth of Mediterranean hospitality, and the love of bringing people together, ŚOLE was created to be more than just a place to eat.",
+      "From freshly brewed coffee and beautifully crafted breakfasts to artisan focaccias and indulgent little treats, everything at ŚOLE is made with passion, quality and a touch of something special.",
+      "We believe the best moments happen around a table — over good food, great coffee, and even better company.",
+      "Whether you're stopping by for your morning ritual, sharing a long lunch, or simply taking a moment for yourself, there's always a place for you at ŚOLE.",
+      "We hoped to create a home away from home."
+    ],
+    "signoff": "With love, ŚOLE ♡"
+  },
+  "pages": [
+    {
+      "page": "breakfast",
+      "footnote": "kitchen",
+      "legend": true,
+      "sections": [
+        {
+          "title": "Breakfast",
+          "items": [
+            { "name": "Big Breakfast", "price": 29.9, "desc": "Eggs your way, chargrilled bacon, chorizo, sauteed mushrooms, cherry tomatoes, baby spinach, hashbrown and baked beans, served on sourdough toast.", "tags": [ "GFO" ] },
+            { "name": "Vegetarian Breakfast", "price": 29.9, "desc": "Avocado, poached eggs, sauteed mushrooms, cherry tomatoes, baby spinach, hashbrown, feta, za'atar and hollandaise sauce, served on sourdough.", "tags": [ "V", "GFO" ], "addons": "Add bacon (2) $6.0" },
+            { "name": "Smashed Avocado", "price": 24.9, "desc": "Smashed avocado, in-house beetroot hummus, feta, cherry tomatoes and za'atar, served on sourdough.", "tags": [ "V", "GFO" ], "addons": "Add poached egg $3.0 | Add bacon (2) $6.0", "image": "niche-smashed-avocado" },
+            { "name": "Mediterranean Omelette", "price": 24.9, "desc": "Egg omelette, sauteed mushrooms, cherry tomatoes, baby spinach and cheese, served on sourdough.", "tags": [ "V", "GFO" ], "image": "niche-mediterranean-omelette" },
+            { "name": "Chilli Scrambled Eggs", "price": 24.9, "desc": "Served on sourdough or croissant. Scrambled eggs, cherry tomatoes, parmesan cheese and chilli jam.", "tags": [ "V", "GFO" ], "addons": "Add bacon (2) $6.0", "image": "niche-eggs-on-toast" },
+            { "name": "Truffle Mushroom", "price": 24.9, "desc": "Truffle mushroom, sauteed baby spinach, whipped feta, cherry tomatoes, served on rye.", "tags": [ "V", "GFO" ] },
+            { "name": "Eggs Benedict", "price": 26.9, "desc": "Served on sourdough or croissant. Choice of chargrilled bacon or salmon, poached eggs, sauteed spinach, hollandaise sauce and hashbrown.", "tags": [ "GFO" ] },
+            { "name": "Chicken & Waffles", "price": 29.9, "desc": "Golden waffles, crispy sweet and spicy chicken, poached eggs served with red cabbage and house sauce." },
+            { "name": "Labneh Eggs", "price": 21.9, "desc": "Poached eggs, labneh, topped with sumac, mint, za'atar, and pine nuts, served on rye.", "tags": [ "V", "GFO" ] },
+            { "name": "Eggs Your Way", "price": 15.9, "desc": "Eggs your way served on sourdough.", "tags": [ "GFO" ], "addons": "Add bacon (2) $6.0 | Add beef sausage (2) $6.0" }
+          ],
+          "id": "breakfast"
+        },
+        {
+          "title": "Manoush",
+          "items": [
+            { "name": "Za'atar", "price": 13.9, "desc": "Served with cherry tomatoes and labneh.", "order": "Za'atar Manoush" },
+            { "name": "Cheese", "price": 13.9, "desc": "Served with Lebanese cucumber and olives.", "order": "Cheese Manoush" },
+            { "name": "Labneh & Za'atar Wrap", "price": 17.9, "desc": "Zayt w za'atar, labneh, cherry tomatoes, Lebanese cucumber, olives and fresh mint." },
+            { "name": "Chicken & Za'atar Wrap", "price": 18.9, "desc": "Zayt w za'atar, fresh tomato, wild pickled cucumbers, pickled turnips, seasoned chicken strips and our signature garlic sauce." }
+          ],
+          "id": "manoush"
+        },
+        {
+          "title": "B & B",
+          "subtitle": "Choice of bagel or brioche. GFO",
+          "items": [
+            { "name": "OG Bagel", "price": 10.9, "desc": "Served with cream cheese." },
+            { "name": "Bacon & Egg", "price": 16.9, "desc": "Double egg and double bacon with choice of sauce.", "image": "niche-brunch-bagel" },
+            { "name": "Sausage & Egg", "price": 16.9, "desc": "Double egg and double sausage with choice of sauce." },
+            { "name": "Smoked Salmon", "price": 21.9, "desc": "Served with tomato, cucumber and red onion." },
+            { "name": "Big Brekky Roll", "price": 19.9, "desc": "Chargrilled bacon, egg, tomato, onion, cheese, hashbrown, with choice of sauce." },
+            { "name": "Halloumi Burger", "price": 19.9, "desc": "Chargrilled bacon, egg, halloumi, tomato relish." },
+            { "name": "Double Trouble", "price": 23.9, "desc": "Double egg, bacon, beef sausage, cheese, hashbrown with bbq sauce and aioli." },
+            { "name": "Loaded Lisa", "price": 23.9, "desc": "Scrambled eggs, bacon, mushroom, halloumi, avocado, tomato relish and rocket." }
+          ],
+          "id": "b-and-b"
+        },
+        {
+          "title": "Build Your Own",
+          "style": "boxed-grid",
+          "items": [
+            { "name": "Chargrilled Bacon (2)", "price": 6.0, "order": "Chargrilled Bacon (2) (side)" },
+            { "name": "Chorizo", "price": 6.0, "order": "Chorizo (side)" },
+            { "name": "Beef Sausage (2)", "price": 6.0, "order": "Beef Sausage (2) (side)" },
+            { "name": "Smoked Salmon", "price": 8.0, "order": "Smoked Salmon (side)" },
+            { "name": "Chargrilled Chicken Tenders (2)", "price": 8.0, "order": "Chargrilled Chicken Tenders (2) (side)" },
+            { "name": "Halloumi", "price": 6.0, "order": "Halloumi (side)" },
+            { "name": "Egg", "price": 3.0, "order": "Egg (side)" },
+            { "name": "Avocado", "price": 5.0, "order": "Avocado (side)" },
+            { "name": "Sauteed Mushrooms", "price": 6.0, "order": "Sauteed Mushrooms (side)" },
+            { "name": "Sauteed Spinach", "price": 5.0, "order": "Sauteed Spinach (side)" },
+            { "name": "Cherry Tomatoes", "price": 5.0, "order": "Cherry Tomatoes (side)" },
+            { "name": "Hashbrown", "price": 5.0, "order": "Hashbrown (side)" },
+            { "name": "Pickled Turnips", "price": 5.0, "order": "Pickled Turnips (side)" },
+            { "name": "Baked Beans", "price": 5.0, "order": "Baked Beans (side)" },
+            { "name": "Labneh", "price": 5.0, "order": "Labneh (side)" },
+            { "name": "Falafel", "price": 5.0, "order": "Falafel (side)" },
+            { "name": "Hollandaise Sauce", "price": 4.0, "order": "Hollandaise Sauce (side)" },
+            { "name": "Hot Honey", "price": 4.0, "order": "Hot Honey (side)" },
+            { "name": "Sourdough/Rye Bread", "price": 4.0, "order": "Sourdough/Rye Bread (side)" },
+            { "name": "Gluten Free Bread", "price": 5.0, "order": "Gluten Free Bread (side)" }
+          ],
+          "id": "build-your-own"
+        }
+      ],
+      "tab": "breakfast"
+    },
+    {
+      "page": "lunch",
+      "footnote": "kitchen",
+      "sections": [
+        {
+          "title": "Lunch",
+          "items": [
+            { "name": "Chargrilled Chicken", "price": 31.9, "desc": "300g house-seasoned chicken breasts served with chips, mushroom sauce and fattoush salad.", "tags": [ "GF" ] },
+            { "name": "Pollo Avocado", "price": 32.9, "desc": "300g chicken breast served with chips and topped with creamy mushroom sauce and garden salad.", "tags": [ "GF" ] },
+            { "name": "Chicken Schnitzel", "price": 29.9, "desc": "300g chicken schnitzel, chips and garden salad with choice of gravy or mushroom gravy.", "tags": [ "GF" ], "addons": "Add Parmi $6.0" },
+            { "name": "Salt and Pepper Squid", "price": 29.9, "desc": "Served with chips, garden salad and tartare sauce.", "tags": [ "GF" ] },
+            { "name": "Fritto Misto", "price": 38.9, "desc": "Grilled fish, crispy prawns, salt and pepper squid, served with chips, rocket & walnut salad and tartare sauce.", "tags": [ "N" ] },
+            { "name": "Falafel Feast", "price": 26.9, "desc": "Falafel, beetroot hummus, fattoush salad and pickles served with garlic bread.", "tags": [ "V", "GFO" ] },
+            { "name": "Cauliflower Delight", "price": 26.9, "desc": "Crispy cauliflower, tahini, hummus, parsley and pomegranate glaze, served with garlic bread.", "tags": [ "GFO", "V", "N" ] },
+            { "name": "Gnocchi", "price": 26.9, "desc": "Choice of alla panna or napoletana." },
+            { "name": "Lasagna", "price": 28.9, "desc": "Choice of beef or spinach and ricotta, served with garden salad." }
+          ],
+          "id": "lunch"
+        },
+        {
+          "title": "Small Bites",
+          "items": [
+            { "name": "Chips", "price": 14.9, "desc": "Served with tomato sauce.", "tags": [ "V", "GF" ] },
+            { "name": "Sweet Potato Fries", "price": 17.9, "desc": "Served with aioli.", "tags": [ "V", "GF" ] },
+            { "name": "Wedges", "price": 15.9, "desc": "Served with sweet chilli sauce and sour cream.", "tags": [ "V", "GF" ] },
+            { "name": "Southern Fried Chicken Tenders", "price": 15.9, "desc": "Served with house sauce." },
+            { "name": "Corn Ribs", "price": 15.9, "desc": "Served with house sauce.", "tags": [ "V", "GF" ] },
+            { "name": "Beirut Bruschetta", "price": 22.9, "desc": "Labneh, grilled halloumi, cherry tomatoes, fresh mint, zayt w za'atar and rocket, served on sourdough.", "tags": [ "V" ] }
+          ],
+          "id": "small-bites"
+        },
+        {
+          "title": "Salads",
+          "items": [
+            { "name": "Fattoush Salad", "price": 21.9, "desc": "Lettuce, cherry tomatoes, Lebanese cucumbers, onion, radish, parsley, fresh mint, green capsicum served with fried Lebanese bread and pomegranate molasses." },
+            { "name": "Caesar Salad", "price": 23.9, "desc": "Lettuce, bacon, parmesan cheese, poached egg, Lebanese croutons, dressed with caesar sauce.", "addons": "Add grilled chicken $8.0" },
+            { "name": "Rocket and Walnut", "price": 22.9, "desc": "Rocket, pear, walnut, parmesan cheese and balsamic glaze.", "tags": [ "N" ] },
+            { "name": "Chicken Crunch Salad", "price": 26.9, "desc": "Crispy chicken, cabbage and carrot slaw lightly dressed in chipotle mayo, avocado, cherry tomatoes and crispy bacon." },
+            { "name": "Loaded Power Bowl", "price": 29.9, "desc": "Chargrilled steak, chargrilled chicken, avocado and fried egg, on a bed of salad and chipotle dressing." }
+          ],
+          "id": "salads"
+        },
+        {
+          "title": "Burgers & More",
+          "subtitle": "Served with a side of chips. GFO available.",
+          "items": [
+            { "name": "Angus Beef Burger", "price": 25.9, "desc": "200g chargrilled Angus beef, cheese, tomato, lettuce, pickles, caramelised onions, mayo and tomato sauce." },
+            { "name": "Chargrilled Chicken Burger", "price": 25.9, "desc": "Lettuce, tomato, cheese and lemon herbed mayo." },
+            { "name": "Cheeky Chicken Burger", "price": 25.9, "desc": "Crispy southern fried chicken, avocado, slaw and chipotle sauce." },
+            { "name": "Steak Sando", "price": 29.9, "desc": "Choice of Turkish sando or wrap. Chargrilled scotch fillet, bacon, onion, cheese, tomato, rocket and chipotle sauce." },
+            { "name": "Double Sando", "price": 31.9, "desc": "Scotch fillet steak and southern fried chicken, packed in a Turkish sando, with crispy bacon, rocket, tomato, onion and chipotle sauce." },
+            { "name": "B.L.A.T.", "price": 21.9, "desc": "Bacon, lettuce, avocado, tomato and mayonnaise." }
+          ],
+          "id": "burgers"
+        }
+      ],
+      "tab": "lunch"
+    },
+    {
+      "page": "sweet",
+      "footnote": "kitchen",
+      "sections": [
+        {
+          "title": "Something Sweet",
+          "items": [
+            { "name": "Raisin Toast", "price": 10.9, "desc": "Served with butter and jam." },
+            { "name": "Original Pancakes", "price": 21.9, "desc": "Triple-stacked pancakes served with butter and maple syrup." },
+            { "name": "Berry Compote Pancakes", "price": 24.9, "desc": "Triple-stacked pancakes served with vanilla soft serve, rose water syrup, seasonal berries and Parisian fairy floss." },
+            { "name": "Cinnamon Waffles", "price": 25.9, "desc": "Belgian waffles served with vanilla soft serve, caramel sauce, biscoff crumb and seasonal berries, finished with Parisian fairy floss." },
+            { "name": "Biscoff Waffles", "price": 25.9, "desc": "Served with vanilla soft serve, biscoff sauce, biscoff crumbs and seasonal berries." },
+            { "name": "Kanefe French Toast", "price": 25.9, "desc": "Served with vanilla soft serve, rose water syrup, seasonal berries, crushed pistachios and Parisian fairy floss.", "tags": [ "N" ] }
+          ],
+          "id": "something-sweet"
+        },
+        {
+          "title": "Açai",
+          "subtitle": "Small $15 | Large $18 | Bowl $20",
+          "numbered": true,
+          "items": [
+            {
+              "name": "Śole Açai",
+              "desc": "Strawberry, banana, granola & honey.",
+              "sizes": { "Small": 15, "Large": 18, "Bowl": 20 }
+            },
+            {
+              "name": "Nutella",
+              "desc": "Strawberry, banana, blueberries, granola, chocolate drops & Nutella drizzle.",
+              "sizes": { "Small": 15, "Large": 18, "Bowl": 20 }
+            },
+            {
+              "name": "Biscoff",
+              "desc": "Strawberry, banana, granola, Biscoff crumb, lotus cookie & Biscoff drizzle.",
+              "sizes": { "Small": 15, "Large": 18, "Bowl": 20 }
+            },
+            {
+              "name": "Pistachio",
+              "desc": "Strawberry, kiwi, granola, coconut, pistachio crumb & pistachio drizzle.",
+              "sizes": { "Small": 15, "Large": 18, "Bowl": 20 }
+            },
+            {
+              "name": "Bueno",
+              "desc": "Strawberry, banana, granola, Kinder Bueno & Bueno drizzle.",
+              "sizes": { "Small": 15, "Large": 18, "Bowl": 20 }
+            }
+          ],
+          "id": "acai"
+        },
+        {
+          "title": "Build Your Own",
+          "style": "boxed-small",
+          "items": [
+            { "name": "Toppings", "price": 2.0, "desc": "Chocolate Drops, Biscoff Crumb, Pistachio Crumb, Kinder Bueno, Lotus Cookie, Coconut", "order": "Açai Toppings" },
+            { "name": "Fruits", "price": 2.0, "desc": "Strawberry, Banana, Blueberries, Kiwi", "order": "Açai Fruits" },
+            { "name": "Sauces", "price": 2.0, "desc": "Nutella, Biscoff, Pistachio, Bueno, Honey, Peanut butter", "order": "Açai Sauces" }
+          ],
+          "id": "build-your-own-acai"
+        },
+        {
+          "title": "Little Śoles",
+          "style": "boxed-feature",
+          "items": [
+            { "name": "Ham and Cheese Toastie", "price": 9.9, "tags": [ "GFO" ] },
+            { "name": "Eggs on Toast", "price": 9.9, "tags": [ "GFO" ] },
+            { "name": "Penne Pasta", "price": 12.9, "desc": "Choice of alla panna or napoletana." },
+            { "name": "Chicken Nuggets and Chips", "price": 10.9, "desc": "Served with tomato sauce." },
+            { "name": "Fish and Chips", "price": 12.9, "desc": "Served with tomato sauce." },
+            { "name": "Pancakes", "price": 10.9, "desc": "Served with fresh whipped cream and maple syrup." },
+            { "name": "Soft Serve", "price": 5.0, "desc": "Choice of Nutella, Biscoff, Pistachio or Bueno sauce." }
+          ],
+          "id": "little-soles"
+        }
+      ],
+      "tab": "sweet"
+    },
+    {
+      "page": "deli",
+      "footnote": "kitchen",
+      "sections": [
+        {
+          "title": "Deli Menu",
+          "subtitle": "Freshly made to order.",
+          "numbered": true,
+          "style": "deli-grid",
+          "items": [
+            { "name": "Mortadella", "price": 18.9, "desc": "Tapenade, fior di latte, tomato, rocket & truffle mayo.", "image": "niche-mortadella-focaccia" },
+            { "name": "Prosciutto", "price": 18.9, "desc": "Basil pesto, fior di latte, tomato, rocket, balsamic glaze & EVO." },
+            { "name": "Sopressa", "price": 18.9, "desc": "Pistachio pesto, whipped ricotta, hot honey & rocket." },
+            { "name": "The Trio", "price": 23.9, "desc": "Mortadella, prosciutto, sopressa, provolone, basil pesto, rocket & EVO." },
+            { "name": "Turkey", "price": 18.9, "desc": "Cream cheese, pear, cranberry, rocket & parmesan." },
+            { "name": "The Reuben", "price": 18.9, "desc": "Pastrami, Swiss cheese, pickles & house sauce." },
+            { "name": "Steakhouse", "price": 23.9, "desc": "Scotch fillet steak, caramelised onions, Swiss cheese, mayo, ketchup & rocket." },
+            { "name": "Tuna Melt", "price": 18.9, "desc": "Mozzarella, cheddar, pickles, red onion, Dijon mustard & mayo." },
+            { "name": "La Beirut", "price": 18.9, "desc": "Zayt w za'atar, labneh, tomato, cucumber, olives & fresh mint.", "tags": [ "V" ] },
+            { "name": "Labneh Makdous", "price": 18.9, "desc": "Za'atar, grilled tomatoes, spring onion & EVO.", "tags": [ "V" ] }
+          ],
+          "id": "deli"
+        },
+        {
+          "title": "French Fries",
+          "style": "boxed-sizes",
+          "items": [
+            {
+              "name": "French Fries",
+              "sizes": { "Small": 8, "Large": 15 }
+            }
+          ],
+          "id": "french-fries"
+        },
+        { "note": "Gluten free option available on request." }
+      ],
+      "tab": "deli"
+    },
+    {
+      "page": "drinks",
+      "sections": [
+        {
+          "title": "Coffee",
+          "compact": true,
+          "items": [
+            { "name": "Espresso", "price": 4.0, "image": "niche-espresso" },
+            { "name": "Double Espresso", "price": 5.0 },
+            { "name": "Short Macchiato", "price": 4.8 },
+            { "name": "Long Macchiato", "price": 4.8 },
+            { "name": "Piccolo", "price": 5.0 },
+            { "name": "Long Black", "price": 5.2 },
+            { "name": "Cafe Latte", "price": 5.2 },
+            { "name": "Cappuccino", "price": 5.2, "image": "niche-cappuccino" },
+            { "name": "Flat White", "price": 5.2 }
+          ],
+          "id": "coffee"
+        },
+        {
+          "title": "Specialty Coffee",
+          "compact": true,
+          "items": [
+            { "name": "Matcha", "price": 6.0 },
+            { "name": "Mocha", "price": 5.8 },
+            { "name": "Spanish Latte", "price": 5.8 },
+            { "name": "Chai Latte", "price": 5.8 },
+            { "name": "Dirty Chai Latte", "price": 6.0 },
+            { "name": "Hot Chocolate", "price": 5.8 },
+            { "name": "Babycino", "price": 4.0 },
+            { "name": "Puppacino", "price": 5.0, "desc": "Frothed lactose free milk served with treat.", "icon": "paw" }
+          ],
+          "id": "specialty-coffee"
+        },
+        {
+          "title": "Loose Leaf Tea",
+          "compact": true,
+          "subtitle": "Cup $4.8 | Pot for two $7.9",
+          "items": [
+            { "name": "English Breakfast" },
+            { "name": "Green Tea" },
+            { "name": "Peppermint Tea" },
+            { "name": "Blue Flower Earl Grey" },
+            { "name": "Camomile" },
+            { "name": "Lemongrass and Ginger" }
+          ],
+          "id": "loose-leaf-tea"
+        },
+        {
+          "title": "Extras",
+          "compact": true,
+          "items": [
+            { "name": "Extra Shot", "price": 1.2 },
+            { "name": "Mug", "price": 1.2 },
+            { "name": "Decaf", "price": 1.2 },
+            { "name": "Honey", "price": 1.2 },
+            { "name": "Fresh Whipped Cream", "price": 1.2 },
+            { "name": "Flavoured Syrups", "price": 1.2, "desc": "Vanilla, caramel, hazelnut." },
+            { "name": "Alternative Milks", "price": 1.2, "desc": "Almond, lactose free, soy, oat." }
+          ],
+          "id": "extras"
+        },
+        {
+          "title": "Cold Foams",
+          "compact": true,
+          "items": [
+            { "name": "French Vanilla", "price": 2.0, "order": "French Vanilla Cold Foam" },
+            { "name": "Strawberry", "price": 2.0, "order": "Strawberry Cold Foam" },
+            { "name": "Salted Caramel", "price": 2.0, "order": "Salted Caramel Cold Foam" },
+            { "name": "Pistachio", "price": 2.0, "order": "Pistachio Cold Foam" }
+          ],
+          "id": "cold-foams"
+        },
+        {
+          "title": "Iced Drinks",
+          "compact": true,
+          "items": [
+            { "name": "Iced Coffee", "price": 9.9, "desc": "Served with cream and ice cream." },
+            { "name": "Iced Long Black", "price": 7.9 },
+            { "name": "Iced Latte", "price": 7.9, "image": "niche-iced-latte" },
+            { "name": "Iced Spanish Latte", "price": 8.9 },
+            { "name": "Iced Chai", "price": 9.9 },
+            { "name": "Iced Dirty Chai", "price": 10.9 },
+            { "name": "Iced Mocha", "price": 10.9 },
+            { "name": "Iced Matcha", "price": 10.9 },
+            { "name": "Iced Strawberry Matcha", "price": 11.9 },
+            { "name": "Iced Chocolate", "price": 9.9 }
+          ],
+          "verify": true,
+          "id": "iced-drinks"
+        },
+        {
+          "title": "Shakes",
+          "compact": true,
+          "subtitle": "Milkshake $8.9 | Thickshake $10.9",
+          "items": [
+            { "name": "Coffee" },
+            { "name": "Vanilla" },
+            { "name": "Chocolate" },
+            { "name": "Strawberry" },
+            { "name": "Banana" },
+            { "name": "Caramel" },
+            { "name": "Lime" }
+          ],
+          "id": "shakes"
+        },
+        {
+          "title": "Smoothies",
+          "items": [
+            { "name": "Berry Bliss", "price": 12.9, "desc": "Strawberries, blueberries, raspberries, blackberries, milk, vanilla soft serve and honey.", "order": "Berry Bliss Smoothie" },
+            { "name": "Mango Magic", "price": 12.9, "desc": "Mango, milk, vanilla soft serve and honey.", "order": "Mango Magic Smoothie" },
+            { "name": "Salted Caramel", "price": 12.9, "desc": "Caramel sauce, sea salt, banana, vanilla soft serve and milk.", "order": "Salted Caramel Smoothie" },
+            { "name": "Avocado Dream", "price": 12.9, "desc": "Avocado, banana, yogurt, honey and milk.", "order": "Avocado Dream Smoothie" },
+            { "name": "PB & Banana", "price": 12.9, "desc": "Banana, peanut butter, yogurt and milk.", "order": "PB & Banana Smoothie" }
+          ],
+          "addons": "Add protein powder $5.0",
+          "id": "smoothies"
+        },
+        {
+          "title": "Fresh Juice",
+          "items": [
+            { "name": "Orange Juice", "price": 10.9 },
+            { "name": "Rosewater Lemonade", "price": 10.9 },
+            { "name": "Minted Lemonade", "price": 10.9, "desc": "Fresh or frozen." },
+            { "name": "Jaleb", "price": 12.9, "desc": "Served with pine nuts and golden raisins." }
+          ],
+          "id": "fresh-juice"
+        }
+      ],
+      "tab": "drinks"
+    },
+    {
+      "page": "bar",
+      "sections": [
+        {
+          "title": "Wine",
+          "columns": [ "Glass", "Bottle" ],
+          "verify": true,
+          "groups": [
+            {
+              "title": "Red",
+              "items": [
+                { "name": "Wicks Estate Pinot Noir, Adelaide Hills, SA", "glass": null, "bottle": 42 },
+                { "name": "Amadio Wines GSM, Adelaide Hills, SA", "glass": 14, "bottle": 52 },
+                { "name": "Majella \"The Composer\" Cabernet Sauvignon, Coonawarra, SA", "glass": 15, "bottle": 58 },
+                { "name": "Amadio Wines Black Label Shiraz, Adelaide Hills, SA", "glass": 15, "bottle": 56 },
+                { "name": "Hentley Farm \"Villain & Vixen\" Shiraz, Barossa Valley, SA", "glass": 16, "bottle": 62 }
+              ]
+            },
+            {
+              "title": "White",
+              "items": [
+                { "name": "Sauvignon Blanc, Amadio Wines, Adelaide Hills, SA", "glass": 13, "bottle": 38 },
+                { "name": "Shaw & Smith Sauvignon Blanc, Adelaide Hills, SA", "glass": null, "bottle": 58 },
+                { "name": "Pecorino, Amadio Wines, Adelaide Hills, SA", "glass": 14, "bottle": 45 },
+                { "name": "Chardonnay, Amadio Wines, Adelaide Hills, SA", "glass": 16, "bottle": 52 }
+              ]
+            },
+            {
+              "title": "Sparkling",
+              "items": [
+                { "name": "The Lane Lois Blanc de Blanc 200ml, Adelaide Hills, SA", "bottle": 13 },
+                { "name": "Aurelia Prosecco 200ml, South East Australia", "bottle": 13 },
+                { "name": "Hancock & Hancock Shiraz Cuvée 200ml, McLaren Vale, SA", "bottle": 12 }
+              ]
+            },
+            {
+              "title": "Moscato & Rosé",
+              "items": [
+                { "name": "Long Row Moscato, South Australia", "glass": 13, "bottle": null },
+                { "name": "Ruby Rose, Amadio Wines, Adelaide Hills, SA", "glass": 15, "bottle": 45 },
+                { "name": "Rockford Alicante Rosé, Barossa Valley, SA", "glass": null, "bottle": 60 }
+              ]
+            }
+          ],
+          "id": "wine"
+        },
+        {
+          "title": "Cocktails",
+          "items": [
+            { "name": "Mimosa", "price": 22.0, "desc": "Prosecco and fresh orange juice. A timeless brunch favourite." },
+            { "name": "Margarita", "price": 22.0, "desc": "Tequila, triple sec and fresh lime. Served with a salted rim." },
+            { "name": "Mojito", "price": 22.0, "desc": "White rum, mint, lime, sugar and soda." },
+            { "name": "Long Island Iced Tea", "price": 23.0, "desc": "Vodka, gin, tequila, rum, triple sec, lemon and cola." },
+            { "name": "Espresso Martini", "price": 21.0, "desc": "Vodka, coffee liqueur and fresh espresso. Rich, smooth and the perfect pick-me-up.", "image": "niche-espresso-martini" },
+            { "name": "Berry Blush", "price": 22.0, "desc": "Vodka, lychee, strawberry, lemon and soda. A light, refreshing signature cocktail." },
+            { "name": "Strawberry Sour", "price": 22.0, "desc": "Vodka, strawberry, lemon and egg white." },
+            { "name": "Aperol/Limoncello Spritz", "price": 21.0, "desc": "Aperol OR Limoncello, prosecco and soda.", "image": "niche-aperol-spritz" }
+          ],
+          "id": "cocktails"
+        },
+        {
+          "title": "Mocktails",
+          "items": [
+            { "name": "Śole Bloom", "price": 15.0, "desc": "Lychee, strawberry and lemonade." },
+            { "name": "Berry Breeze", "price": 15.0, "desc": "Strawberry, mint, lime and soda." },
+            { "name": "Lemon, Lime & Bitters", "price": 11.0, "desc": "Lime, aromatic bitters and lemonade." }
+          ],
+          "id": "mocktails"
+        },
+        { "title": "Spirits", "subtitle": "Single $10 | Double $15", "text": "Vodka • Gin • Tequila • White Rum • Bourbon • Scotch Whisky", "note": "Served with your choice of: Coke, Coke No Sugar, Lemonade, Red Bull, Soda Water.", "id": "spirits" },
+        {
+          "title": "Beers & Seltzers",
+          "items": [
+            { "name": "Corona", "price": 10.0 },
+            { "name": "Peroni Red", "price": 10.0 },
+            { "name": "South Ave Seltzers", "price": 11.0, "desc": "Sour Watermelon • Sour Blue Raspberry" }
+          ],
+          "id": "beers-and-seltzers"
+        }
+      ],
+      "tab": "house-bar"
+    }
+  ]
+}
