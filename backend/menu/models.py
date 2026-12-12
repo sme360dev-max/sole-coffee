@@ -25,6 +25,7 @@ class MenuItem(models.Model):
     item_id = models.CharField("Website id", max_length=120, unique=True)
     name = models.CharField(max_length=80)
     description = models.TextField(blank=True)
+    description_es = models.TextField("Description in Spanish", blank=True, help_text="For visitors who switch the website to Spanish. Empty: they see the English.")
     price = models.DecimalField(max_digits=7, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
     is_available = models.BooleanField("Available", default=True, help_text="Untick to show it as sold out on the website.")
     order = models.PositiveSmallIntegerField(default=0)

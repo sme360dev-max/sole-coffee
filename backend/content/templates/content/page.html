@@ -1,0 +1,119 @@
+{% extends "admin/base_site.html" %}
+{% load static admin_ui %}
+{% comment %}
+  One page of the website: its words, then its photos, section by section (content/admin.py).
+  The state line asks the server whether the website already shows what is saved here.
+{% endcomment %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Overview</a> &rsaquo;
+  <a href="{% url 'admin:content_contenttext_changelist' %}">Website content</a> &rsaquo; {{ page.label }}
+</div>
+{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="hv-page wc">
+  <header class="hv-page-head">
+    <div>
+      <h1>Website content</h1>
+      <p class="hv-lead">Save keeps your changes here. Publish puts everything saved on the website, which takes a few minutes. A line left empty goes back to the original.</p>
+    </div>
+    <div class="hv-page-tools">
+      <a class="hv-btn hv-btn-ghost" href="{{ website_url }}{{ page.path }}" target="_blank" rel="noopener">{% icon 'external' %}Open this page</a>
+    </div>
+  </header>
+
+  <section class="hv-card wc-state" data-wc-state="{% url 'admin:content_state' %}" aria-live="polite">
+    <div>
+      <p class="wc-state-line" data-wc-line>Checking the website…</p>
+      <p class="hv-card-sub">
+        {% if last_publish %}Last published {{ last_publish.created_at|date:"j M Y, g:i A" }}{% if last_publish.user %} by {{ last_publish.user }}{% endif %}{% if not last_publish.ok %} (it did not go through){% endif %}.
+        {% else %}Nothing has been published from here yet.{% endif %}
+        {% if not can_publish %}
+          {% if local %}On this computer, restart the website (npm run dev) to see what is saved here.
+          {% else %}Publish is off until WEBSITE_DEPLOY_HOOK_URL is set on the server.{% endif %}
+        {% endif %}
+      </p>
+    </div>
+    {% if can_publish %}
+      <form method="post" action="{% url 'admin:content_publish' %}">
+        {% csrf_token %}
+        <input type="hidden" name="page" value="{{ page.id }}">
+        <button type="submit" class="hv-btn hv-btn-ghost" data-wc-publish>Publish what is saved</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <nav class="wc-tabs" aria-label="Pages of the website">
+    {% for p in pages %}
+      <a href="{% url 'admin:content_page' p.id %}"{% if p.id == page.id %} aria-current="page"{% endif %}>{{ p.label }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if page.intro %}<p class="hv-lead">{{ page.intro }}{% if page.id == "menu" and perms.menu.view_menuitem %} <a href="{% url 'admin:menu_menuitem_changelist' %}">Open Items &amp; prices</a>{% endif %}</p>{% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="wc-form" novalidate data-wc-form>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for section in sections %}
+      <section class="hv-card" aria-labelledby="wc-{{ forloop.counter }}">
+        <div class="hv-card-head"><div>
+          <h2 id="wc-{{ forloop.counter }}">{{ section.title }}</h2>
+          {% if section.note %}<p class="hv-card-sub">{{ section.note }}</p>{% endif %}
+        </div></div>
+
+        {% for line in section.lines %}
+          <div class="wc-line{% if line.field.errors or line.es.errors %} is-wrong{% endif %}">
+            {% if line.kind == "flag" %}
+              <label class="wc-check">{{ line.field }} <span>{{ line.field.label }}</span></label>
+              {{ line.field.errors }}
+            {% else %}
+              {% if line.kind == "hours" %}<p class="wc-label">{{ line.field.label }}</p>{% else %}<label class="wc-label" for="{{ line.field.id_for_label }}">{{ line.field.label }}</label>{% endif %}
+              <div class="wc-inputs">
+                <div>{{ line.field }}{{ line.field.errors }}</div>
+                {% if line.es %}
+                  <div>{{ line.es }}<small class="wc-lang">{% if line.es.value %}Spanish{% else %}Spanish: empty, so visitors see the English{% endif %}</small>{{ line.es.errors }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+            {% if line.original %}<p class="wc-note">Original: {{ line.original }}</p>{% endif %}
+            {% if line.field.help_text %}<p class="wc-note">{{ line.field.help_text }}</p>{% endif %}
+          </div>
+        {% endfor %}
+
+        {% if section.pictures %}
+          <div class="wc-pictures">
+            {% for pic in section.pictures %}
+              <fieldset class="wc-picture" data-wc-picture>
+                <legend>{{ pic.info.label }}</legend>
+                <div class="wc-frame{% if pic.info.cutout %} is-cutout{% endif %}"{% if pic.ratio %} style="aspect-ratio: {{ pic.ratio }}"{% endif %}>
+                  <img src="{{ pic.src }}" alt="" loading="lazy" style="object-position: {{ pic.focus_css }}" data-wc-img>
+                </div>
+                <p class="wc-note">{{ pic.info.where }}.{% if pic.info.cutout %} Needs a PNG or WebP with a transparent background.{% endif %}</p>
+                <label class="wc-label" for="{{ pic.upload.id_for_label }}">New picture</label>
+                {{ pic.upload }}{{ pic.upload.errors }}
+                {% if pic.focus %}
+                  <label class="wc-label" for="{{ pic.focus.id_for_label }}">{{ pic.focus.label }}</label>
+                  {{ pic.focus }}
+                  <label class="wc-label" for="{{ pic.alt.id_for_label }}">{{ pic.alt.label }}</label>
+                  {{ pic.alt }}{{ pic.alt.errors }}
+                {% endif %}
+                {% if pic.remove %}<label class="wc-check">{{ pic.remove }} <span>{{ pic.remove.label }}</span></label>{% endif %}
+              </fieldset>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </section>
+    {% endfor %}
+
+    <div class="wc-save">
+      <button type="submit" name="_save" class="hv-btn {% if can_publish %}hv-btn-ghost{% else %}hv-btn-primary{% endif %}">Save</button>
+      {% if can_publish %}<button type="submit" name="_publish" class="hv-btn hv-btn-primary">Save and publish</button>{% endif %}
+    </div>
+  </form>
+</div>
+<script src="{% static 'content/website-content.js' %}" defer></script>
+{% endblock %}

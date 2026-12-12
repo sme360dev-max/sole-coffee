@@ -1,0 +1,18 @@
+<div class="wc-hours">
+  {% for row in rows %}
+    <div class="wc-hours-row">
+      <select name="{{ widget.name }}-{{ row.n }}-from" aria-label="Line {{ forloop.counter }}, first day">
+        <option value="">No day</option>
+        {% for day in days %}<option{% if day == row.from %} selected{% endif %}>{{ day }}</option>{% endfor %}
+      </select>
+      <span>to</span>
+      <select name="{{ widget.name }}-{{ row.n }}-to" aria-label="Line {{ forloop.counter }}, last day">
+        <option value="">No day</option>
+        {% for day in days %}<option{% if day == row.to %} selected{% endif %}>{{ day }}</option>{% endfor %}
+      </select>
+      <input type="time" name="{{ widget.name }}-{{ row.n }}-open" value="{{ row.open }}" aria-label="Line {{ forloop.counter }}, opens">
+      <span>to</span>
+      <input type="time" name="{{ widget.name }}-{{ row.n }}-close" value="{{ row.close }}" aria-label="Line {{ forloop.counter }}, closes">
+    </div>
+  {% endfor %}
+</div>

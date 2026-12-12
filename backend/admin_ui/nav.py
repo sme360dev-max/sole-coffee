@@ -23,6 +23,7 @@ SECTIONS = (
     ("Bookings", ("bookings.tablebooking", "bookings.enquiry", "bookings.openinglistentry")),
     ("Orders", ("orders.order", "desk:kitchen")),
     ("Menu", ("menu.menuitem", "menu.menusection")),
+    ("Website", ("content.contenttext",)),
     ("Members", ("accounts.account", "society.stamp", "society.redemption")),
     ("Team", ("auth.user", "auth.group")),
 )
@@ -34,6 +35,7 @@ MODEL_ICONS = {
     "orders.order": "clipboard",
     "menu.menuitem": "bowl",
     "menu.menusection": "list",
+    "content.contenttext": "edit",
     "accounts.account": "users",
     "bookings.openinglistentry": "mail",
     "society.stamp": "star",
@@ -49,6 +51,7 @@ MODEL_LABELS = {
     "orders.order": "Pickup orders",
     "menu.menuitem": "Items & prices",
     "menu.menusection": "Sections",
+    "content.contenttext": "Website content",
     "accounts.account": "Members",
     "bookings.openinglistentry": "Opening list",
     "society.stamp": "Society stamps",
