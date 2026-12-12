@@ -1,15 +1,14 @@
-# CMS (ready, not connected)
+# Website content
 
-`cms/schemas/index.ts` holds Sanity v3 schemas that match `src/data/*.json` field for field
-(`siteSettings`, `business`, `menuSection`, `menuItem` with image and demo flag, `heroRotation`).
-Sanity is **not** installed and no project exists; this folder is not part of the build.
+The café edits the website in the Django admin (**Website content**), not here. `fields.json` lists what
+can be edited: each page's fields (`<file>.<path in src/data>`) and photo slots.
 
-To connect it later:
+1. Saved changes live in the backend (`backend/content`), only where they differ from `src/data/*.json`.
+2. `scripts/pull-content.mjs` runs before `next build` and `next dev`: it fetches `/api/content/`, prepares
+   the photos into `public/cms/` and writes `.cms/content.json` (neither is committed).
+3. `src/lib/cms.ts` lays them over the JSON, then the zod checks in `src/lib/content.ts` run as always.
 
-1. Create a Sanity project (`npm create sanity@latest`), dataset `production`.
-2. Copy `cms/schemas/index.ts` into the studio's `schemaTypes` and deploy the studio (`npx sanity deploy`).
-3. Enter the content (or import `src/data/*.json` with a small script); untick "Placeholder" on each value as the real one goes in.
-4. Swap the source in `lib/content.ts`: fetch the same shapes with GROQ **at build time** and pass them through the existing zod schemas. Components do not change, and there is still no server.
-5. Add a deploy hook on the host and call it from a Sanity webhook on publish, so a publish rebuilds the static site.
+To make another line editable, add it to `fields.json` and run `npm run content:schema`, which writes
+`backend/content/data/schema.json`. Run it too after changing the default copy of a listed field.
 
-`npm run check:content` stays the pre-launch gate either way.
+`npm run check:content` still reads only the JSON files.

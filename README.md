@@ -48,6 +48,7 @@ Giỏ hàng luôn nằm trong trình duyệt; khi đặt đơn (phải đăng nh
 | --- | --- | --- |
 | GET | `/health/` | Kiểm tra server + database (Render health check, và để ping giữ server thức) |
 | GET | `/api/menu/` | Giá và tình trạng còn/hết của từng món (id giống website: `<tab>--<slug>`) |
+| GET | `/api/content/` | Chữ và ảnh đã sửa trong admin, cho lần build của website (ảnh: `/api/content/photos/<mã>/`) |
 | POST | `/api/account/register/` | Tạo tài khoản → token + 1 stamp chào mừng |
 | POST | `/api/account/login/`, `/api/account/logout/` | Đăng nhập / đăng xuất (Bearer token) |
 | GET/PATCH | `/api/account/me/` | Xem / sửa hồ sơ (tên, email, điện thoại, sinh nhật) |
@@ -69,10 +70,30 @@ Quy tắc The ŚOLE Society giống website (`website/src/lib/society.ts`): 1 đ
 - Thanh bên có số đếm việc đang chờ. Các trang danh sách có nút đổi trạng thái hàng loạt.
 - **Bookings**: Table requests và Functions & catering (New → Contacted → Confirmed / Cancelled), Opening list (đánh dấu đã báo tin khai trương).
 - **Orders**: Pickup orders (Received → Preparing → Ready for pickup → Picked up).
-- **Menu**: sửa giá, bỏ tick **Available** để báo hết món (website hiện "Sold out").
+- **Menu**: sửa giá, bỏ tick **Available** để báo hết món (website hiện "Sold out" ngay lần mở trang sau). Tab **On the menu** của mỗi món: tên, mô tả, mô tả tiếng Tây Ban Nha và ảnh (lên website sau khi Publish).
+- **Website content**: sửa chữ và hình của website, xem phần dưới.
 - **Members**: thẻ Society (8 ô), hạng, số đơn; Society stamps (cho stamp khi mua tại quầy) và Free coffees.
 
-Cập nhật menu từ `website/src/data/menu.json`: `make sync_menu` (thêm `--keep-prices` để giữ giá đã sửa trong admin).
+Cập nhật menu từ `website/src/data/menu.json`: `make sync_menu` (thêm `--keep-prices` để giữ giá, `--keep-text` để giữ tên và mô tả đã sửa trong admin).
+
+## Sửa nội dung website (Website content)
+
+**Admin → Website → Website content** (`/admin/content/contenttext/`). Mỗi tab là một trang của website: giờ mở cửa, điện thoại, email, địa chỉ, trạng thái khai trương, chữ và hình.
+
+1. Sửa rồi bấm **Save**: nội dung được giữ trong admin, website chưa đổi.
+2. Bấm **Publish** (hoặc **Save and publish**): Cloudflare build lại website với nội dung mới, mất vài phút. Dòng trạng thái đầu trang cho biết website đã hiện đủ chưa.
+
+- Để trống một ô là quay về câu gốc. Ô thứ hai là bản tiếng Tây Ban Nha; để trống thì khách xem tiếng Tây Ban Nha vẫn thấy câu tiếng Anh.
+- Ảnh: JPG, PNG hoặc WebP, tối đa 15 MB (ảnh HEIC của iPhone phải lưu thành JPG trước). Server xoay đúng chiều, xoá thông tin GPS và thu nhỏ; lúc build website tự cắt và nén ra AVIF. Bốn món trên trang Home cần ảnh nền trong suốt.
+- Nội dung đã Save cũng lên website khi có người push code lên `main`, vì lần build đó đọc cùng nội dung.
+- Chỉ superuser vào được. Muốn cho nhân viên sửa: Team → Roles, thêm quyền **Can change website line**.
+- Chưa sửa được ở đây: thêm hoặc bớt món trên website (vẫn ở `menu.json`), khung giờ đặt bàn 7:00am–4:00pm, chấm vị trí trên bản đồ vẽ.
+
+**Cài nút Publish (một lần):** Cloudflare → project Pages → **Settings → Builds → Deploy hooks** → tạo hook cho nhánh `main` → chép URL vào biến `WEBSITE_DEPLOY_HOOK_URL` của service trên Render. URL này là bí mật, đừng commit. Nếu website dùng domain khác, đặt thêm `WEBSITE_URL`.
+
+**Trên máy:** lưu trong admin local rồi chạy lại `npm run dev` để thấy thay đổi.
+
+**Bên trong:** app `backend/content` chỉ lưu những gì khác bản gốc (ảnh nằm trong database vì ổ đĩa Render free bị xoá mỗi lần deploy) và trả ra ở `/api/content/`. `website/scripts/pull-content.mjs` tải về trước mỗi lần build; `website/src/lib/cms.ts` đè lên các file JSON. Backend không trả lời thì build dừng, website đang chạy giữ nguyên. Danh sách ô được sửa nằm ở `website/cms/fields.json`; sửa file này (hoặc câu gốc của một ô) thì chạy `npm run content:schema`.
 
 ## In phiếu bếp (Kitchen screen)
 
@@ -173,7 +194,7 @@ website/
 
 ## Kiểm tra
 
-- `make test-backend` (hoặc `python manage.py test config admin_ui` trong `backend/`): test API và trang admin.
+- `make test-backend` (hoặc `python manage.py test config admin_ui content` trong `backend/`): test API, trang admin và Website content.
 - `npm run gate` trong `website/`: typecheck, lint, unit, build demo, e2e. `make gate` chạy cả hai.
 - `npm run check:content`: liệt kê những nội dung còn là placeholder (`"demo": true`: giá, giờ mở cửa, địa chỉ, ảnh món…), phải thay trước khi ra mắt.
 

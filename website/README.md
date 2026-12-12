@@ -31,7 +31,8 @@ npm run gate         # typecheck, lint, unit, demo build, e2e
 | `src/lib/store.ts`, `src/lib/auth.ts` | `cart`, `bookings`, `societyActions`, `placeOrder`, `auth`: demo (localStorage) or live (the backend) |
 | `src/components/LiveSync.tsx` | live mode: wakes the API, loads admin prices and sold-out items, refreshes the member |
 | `public/img/` | the images: AVIF at every width, one full-size WebP fallback each |
-| `cms/` | Sanity schemas matching the JSON shape (not connected) |
+| `cms/fields.json` | what the admin's Website content page can edit ([cms/README.md](cms/README.md)) |
+| `src/lib/cms.ts`, `scripts/pull-content.mjs` | the café's changes from the admin: pulled before every build, laid over the JSON |
 
 ## Pre-launch check
 
