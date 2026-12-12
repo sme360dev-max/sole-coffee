@@ -11,6 +11,18 @@
   color: var(--ink);
 }
 
+/* behind the floating nav pill: solid cream, so the search row never shows around it */
+body:has(.mpage) .nav[data-glass]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 76px;
+  background: var(--page);
+}
+/* and a field or button reached by keyboard stops clear of it */
+.menu-explorer :is(a, button, input, select) { scroll-margin-top: 92px; }
+
 /* ── the header ── */
 .menu-intro { text-align: center; }
 .menu-intro .headline { max-width: none; margin: 0.35rem auto 1rem; text-wrap: balance; }
