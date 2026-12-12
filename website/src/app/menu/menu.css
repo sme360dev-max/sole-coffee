@@ -21,6 +21,12 @@
   display: block;
   white-space: nowrap;
 }
+/* a longer title from the admin wraps on phones instead of widening the page */
+@media (max-width: 480px) {
+  .mpage-line {
+    white-space: normal;
+  }
+}
 .mpage-sub {
   font-family: var(--font-cond);
   font-weight: 500;
@@ -292,6 +298,11 @@ html:has(.nav[data-hidden]) .mtool {
   transform-origin: 50% 70%;
   transition: transform 0.5s var(--ease);
 }
+/* the café's own photo (uploaded in the admin) is already a square, framed on the dish */
+.tile-img img[data-source="client"] {
+  object-position: 50% 50%;
+  transform: none;
+}
 /* hover: the photo comes a touch closer, a soft warm glow */
 .tile-img::after {
   content: "";
@@ -307,6 +318,10 @@ html:has(.nav[data-hidden]) .mtool {
 .tile:hover .tile-img img,
 .tile:has(.tile-open:focus-visible) .tile-img img {
   transform: scale(1.456);
+}
+.tile:hover .tile-img img[data-source="client"],
+.tile:has(.tile-open:focus-visible) .tile-img img[data-source="client"] {
+  transform: scale(1.04);
 }
 .tile:hover .tile-img::after,
 .tile:has(.tile-open:focus-visible) .tile-img::after {

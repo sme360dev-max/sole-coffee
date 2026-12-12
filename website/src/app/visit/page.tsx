@@ -1,6 +1,8 @@
 import "./visit.css";
 import type { Metadata } from "next";
 import { business, findUs, opening, site } from "@/lib/content";
+import { cmsImage } from "@/lib/cms";
+import { Picture } from "@/components/Picture";
 import { MapPanel } from "@/components/MapPanel";
 import { VisitStatus } from "@/components/VisitStatus";
 import { Button } from "@/components/Button";
@@ -14,6 +16,8 @@ export const metadata: Metadata = {
 
 /** the real shop, painted (the footer's 3:2 painting), in the arch */
 const PHOTO = [480, 768, 1080];
+/** or the café's own photo, from the admin */
+const ownPhoto = cmsImage("visit-photo");
 
 /**
  * Visit, after Lumi Lane's Visit page: the arrival (a kicker, the big title with one italic accent, a
@@ -86,11 +90,15 @@ export default function VisitPage() {
         </div>
         <figure className="vsl-photo">
           <div className="vsl-arch">
-            <picture>
-              <source type="image/avif" srcSet={PHOTO.map((w) => `/img/footer/sole-footer-real-3x2-${w}.avif ${w}w`).join(", ")} sizes="(max-width: 899px) 92vw, 44vw" />
-              <source type="image/webp" srcSet={PHOTO.map((w) => `/img/footer/sole-footer-real-3x2-${w}.webp ${w}w`).join(", ")} sizes="(max-width: 899px) 92vw, 44vw" />
-              <img src="/img/footer/sole-footer-real-3x2-1080.webp" width={1080} height={720} alt="The ŚOLE shopfront at St Clair Village, painted" />
-            </picture>
+            {ownPhoto ? (
+              <Picture image={ownPhoto} sizes="(max-width: 899px) 92vw, 44vw" eager />
+            ) : (
+              <picture>
+                <source type="image/avif" srcSet={PHOTO.map((w) => `/img/footer/sole-footer-real-3x2-${w}.avif ${w}w`).join(", ")} sizes="(max-width: 899px) 92vw, 44vw" />
+                <source type="image/webp" srcSet={PHOTO.map((w) => `/img/footer/sole-footer-real-3x2-${w}.webp ${w}w`).join(", ")} sizes="(max-width: 899px) 92vw, 44vw" />
+                <img src="/img/footer/sole-footer-real-3x2-1080.webp" width={1080} height={720} alt="The ŚOLE shopfront at St Clair Village, painted" />
+              </picture>
+            )}
           </div>
           <figcaption>{v.photoCaption}</figcaption>
         </figure>

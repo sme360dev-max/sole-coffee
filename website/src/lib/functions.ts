@@ -43,7 +43,7 @@ const data = functionsSchema.parse(functionsJson);
 /** "section-id/Name" → the menu item; a reference that isn't on the menu fails the build. */
 export function menuRef(reference: string): MenuItem {
   const [section, name] = reference.split("/");
-  const item = menuItems.find((entry) => entry.sectionId === section && entry.name === name);
+  const item = menuItems.find((entry) => entry.sectionId === section && entry.key === name);
   if (!item) throw new Error(`functions.json: "${reference}" is not on the menu`);
   return item;
 }

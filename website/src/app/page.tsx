@@ -88,7 +88,7 @@ function BokehItem({ item, index }: { item: Bokeh; index: number }) {
 
 /** a hero line, with the accent word ("soul") in yellow over a hand-drawn underline */
 function HeroLine({ line }: { line: string }) {
-  const at = line.toLowerCase().indexOf(copy.heroAccent);
+  const at = line.toLowerCase().indexOf(copy.heroAccent.toLowerCase());
   if (at < 0) return <span>{line}</span>;
   const end = at + copy.heroAccent.length;
   return (

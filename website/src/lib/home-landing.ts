@@ -1,17 +1,23 @@
 /**
  * The homepage (Tòpas-led landing): its images, copy and the facts it shows.
- * Copy comes from LANDING-TOPAS-BUILD.md; facts (hours, address, prices) are read
+ * Copy comes from src/data/home.json (from LANDING-TOPAS-BUILD.md); facts (hours, address, prices) are read
  * from the business and menu content, never typed here.
  * Images are built by `node scripts/build-home-landing.mjs` (content/home-landing-images.json).
  */
+import { z } from "zod";
+import homeJson from "@/data/home.json";
 import landingImages from "@/data/home-landing-images.json";
 import stClair from "@/data/map-stclair.json";
 import { business, formatPrice, menuItems, site, type ImageAsset } from "@/lib/content";
+import { cmsImage, withCms } from "@/lib/cms";
 import { daysOf } from "@/lib/hours";
 
 type LandingImageId = keyof typeof landingImages;
 
 function landingImage(id: LandingImageId, alt: string): ImageAsset {
+  // the café's own photo, if one was uploaded in the admin (a decorative use stays decorative)
+  const own = cmsImage(id);
+  if (own) return { ...own, alt: alt && (own.alt || alt) };
   const entry = landingImages[id];
   return { id, ...entry, alt, source: "ai-demo", demo: true };
 }
@@ -75,7 +81,7 @@ const ticketItems: Array<[string, LandingImageId, string]> = [
 ];
 
 const onMenu = (name: string) => {
-  const item = menuItems.find((entry) => entry.name === name);
+  const item = menuItems.find((entry) => entry.key === name);
   if (!item) throw new Error(`home: "${name}" is not on the menu`);
   return item;
 };
@@ -136,20 +142,22 @@ export const infoFacts = [
 const shortDays = (days: string) => days.split(/\s*[–-]\s*/).map((day) => day.slice(0, 3)).join("–");
 export const hoursLine = business.hours.value.map((r) => `${shortDays(r.days)} ${r.open}–${r.close}`).join(", ");
 
-export const landingCopy = {
-  heroLines: ["A little European charm,", "a lot of soul.", "Coffee & brunch in St Clair."],
+const pair = z.tuple([z.string(), z.string()]);
+const homeSchema = z.object({
+  heroLines: z.array(z.string().min(1)).length(3),
   /** the word in the lines that gets the yellow and the hand-drawn underline */
-  heroAccent: "soul",
-  badge: ["Coffee House & Bar", "St Clair"],
+  heroAccent: z.string().min(1),
+  badge: pair,
   /** the small labels on the hero's gold frame, one per corner (LANDING-HERO-LUXE.md) */
-  frameLabels: { tl: "Est. 2026", tr: "Nº 408 · Cheltenham Pde", bl: "Coffee House & Bar", br: "St Clair · SA" },
-  introStatement: "ŚOLE is a coffee house & bar in St Clair Village. Inspired by European cafés and Mediterranean hospitality. Come hungry, pull up a seat and stay a while.",
+  frameLabels: z.object({ tl: z.string(), tr: z.string(), bl: z.string(), br: z.string() }),
+  introStatement: z.string().min(1),
   /** the handwritten labels over the big titles */
-  labels: { menu: "Fresh from the counter", find: "Come by", booking: "See you soon!" },
-  quickBook: "Quick book",
-  menuTitle: ["Made to order", "The menu"],
-  bookingTitle: ["Your table’s", "waiting"],
-};
+  labels: z.object({ menu: z.string(), find: z.string(), booking: z.string() }),
+  quickBook: z.string(),
+  menuTitle: pair,
+  bookingTitle: pair,
+});
+export const landingCopy = homeSchema.parse(withCms("home", homeJson));
 
 /* ── the ending: a real reserved table, framed by a pinboard of tiles ── */
 

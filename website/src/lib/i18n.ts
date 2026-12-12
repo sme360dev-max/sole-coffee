@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import es from "@/data/i18n/es.json";
+import { cmsSpanish } from "@/lib/cms";
 
 /**
  * The site in two languages, English and Spanish, switched in the page (no reload).
@@ -22,7 +23,9 @@ export const LANGS: { id: Lang; label: string }[] = [
 const KEY = "sole.lang";
 
 type Dict = { strings: Record<string, string>; patterns: [string, string][] };
-const ES = es as unknown as Dict;
+const BASE = es as unknown as Dict;
+// the Spanish typed in the admin comes first
+const ES: Dict = { ...BASE, strings: { ...BASE.strings, ...cmsSpanish() } };
 const PATTERNS = ES.patterns.map(([from, to]) => [new RegExp(`^${from}$`), to] as const);
 
 const listeners = new Set<() => void>();

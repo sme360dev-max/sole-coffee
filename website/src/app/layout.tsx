@@ -4,6 +4,7 @@ import "./globals.css";
 import "./shell.css";
 import "./handwriting.css";
 import { business, hasDemoContent, opening, pageTitle, siteUrl } from "@/lib/content";
+import { cmsImage } from "@/lib/cms";
 import { CartDrawer } from "@/components/CartDrawer";
 import { CartButton } from "@/components/CartButton";
 import { Footer } from "@/components/Footer";
@@ -67,6 +68,11 @@ const marker = localFont({
   fallback: ["Comic Sans MS", "cursive"],
 });
 
+/** the picture for shared links: the café's own (the admin), else the gold lockup */
+const shareImage = cmsImage("og");
+const og = shareImage
+  ? { url: `${shareImage.file}-${shareImage.width}.jpg`, width: shareImage.width, height: shareImage.height, alt: shareImage.alt || business.fullName }
+  : { url: "/og.jpg", width: 1200, height: 630, alt: `${business.fullName}: the gold lockup on burgundy` };
 const description = `${business.tagline} ${business.offer.join(", ")} in ${business.suburb.value}.`;
 
 export const metadata: Metadata = {
@@ -82,9 +88,9 @@ export const metadata: Metadata = {
     title: pageTitle,
     description,
     url: "/",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${business.fullName}: the gold lockup on burgundy` }],
+    images: [og],
   },
-  twitter: { card: "summary_large_image", title: pageTitle, description, images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title: pageTitle, description, images: [og.url] },
   // no tel: links while the phone number is a placeholder
   formatDetection: { telephone: !business.phone.demo, address: false },
   // a client demo with placeholder content: keep it out of search engines
@@ -106,7 +112,7 @@ const jsonLd = hasDemoContent
       name: business.fullName,
       description,
       url: siteUrl,
-      image: `${siteUrl}/og.jpg`,
+      image: `${siteUrl}${og.url}`,
       telephone: business.phone.value,
       address: business.address.value,
       sameAs: [business.instagramUrl],

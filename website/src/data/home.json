@@ -1,0 +1,12 @@
+{
+  "_note": "The homepage's own copy (the landing), from LANDING-TOPAS-BUILD.md and LANDING-HERO-LUXE.md. Read through src/lib/home-landing.ts. Facts (hours, address, prices) are never typed here.",
+  "heroLines": ["A little European charm,", "a lot of soul.", "Coffee & brunch in St Clair."],
+  "heroAccent": "soul",
+  "badge": ["Coffee House & Bar", "St Clair"],
+  "frameLabels": { "tl": "Est. 2026", "tr": "Nº 408 · Cheltenham Pde", "bl": "Coffee House & Bar", "br": "St Clair · SA" },
+  "introStatement": "ŚOLE is a coffee house & bar in St Clair Village. Inspired by European cafés and Mediterranean hospitality. Come hungry, pull up a seat and stay a while.",
+  "labels": { "menu": "Fresh from the counter", "find": "Come by", "booking": "See you soon!" },
+  "quickBook": "Quick book",
+  "menuTitle": ["Made to order", "The menu"],
+  "bookingTitle": ["Your table’s", "waiting"]
+}

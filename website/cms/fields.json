@@ -1,0 +1,295 @@
+{
+  "_note": "What the admin's Website content page can edit, page by page. A field's key is <file>.<path> in src/data (business, site, home). After a change here, or to the default copy of a field, run `npm run content:schema`: it writes backend/content/data/schema.json, which the admin reads. kind: text, long, phone, email, url, handle, choice, hours, flag. max: the most characters it takes, where the layout is tight (else worked out from the default). part_max: the same for each side of must. es false: no Spanish box (the line is split into pieces on the page). must: text the line has to contain, because the page splits it there.",
+  "pages": [
+    {
+      "id": "venue",
+      "label": "Café details",
+      "path": "/visit/",
+      "intro": "Hours, contact details and the opening status. They show on every page.",
+      "sections": [
+        {
+          "title": "Opening hours and status",
+          "fields": [
+            { "key": "business.hours.value", "label": "Opening hours", "kind": "hours", "help": "One line for each group of days with the same hours. The Open now / Closed line follows these. Table booking times stay 7:00am to 4:00pm." },
+            { "key": "business.status.value", "label": "Opening status", "kind": "choice", "options": [["grand-opening", "Open, grand opening still to come"], ["open", "Open"], ["opening-soon", "Not open yet (Book becomes the opening list, no ordering)"]] }
+          ]
+        },
+        {
+          "title": "Contact",
+          "fields": [
+            { "key": "business.phone.value", "label": "Phone", "kind": "phone" },
+            { "key": "business.email.value", "label": "Email", "kind": "email", "help": "Not printed on a page yet. The footer's sample-details note needs the real one before it goes away." },
+            { "key": "business.address.value", "label": "Address", "kind": "text", "es": false, "help": "Also used for the Google Maps links. The pin on the drawn map does not move." },
+            { "key": "business.instagram.value", "label": "Instagram link", "kind": "url" },
+            { "key": "business.instagram.handle", "max": 31, "label": "Instagram name", "kind": "handle", "es": false },
+            { "key": "business.order_online_url.value", "label": "Order online link", "kind": "url", "optional": true, "help": "Uber Eats, DoorDash... Empty hides the Order online button." }
+          ]
+        },
+        {
+          "title": "Search and sharing",
+          "fields": [
+            { "key": "business.tagline.value", "label": "Line for Google and shared links", "kind": "text", "es": false }
+          ],
+          "images": ["og"]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "path": "/",
+      "sections": [
+        {
+          "title": "Top of the page",
+          "fields": [
+            { "key": "home.heroLines.0", "max": 34, "label": "Line 1", "kind": "text", "es": false },
+            { "key": "home.heroLines.1", "max": 34, "label": "Line 2", "kind": "text", "es": false },
+            { "key": "home.heroLines.2", "max": 34, "label": "Line 3", "kind": "text", "es": false },
+            { "key": "home.heroAccent", "label": "Underlined word", "kind": "text", "es": false, "help": "The word in the lines above that is yellow and underlined." },
+            { "key": "home.frameLabels.tl", "max": 30, "label": "Frame, top left", "kind": "text" },
+            { "key": "home.frameLabels.tr", "max": 30, "label": "Frame, top right", "kind": "text" },
+            { "key": "home.frameLabels.bl", "max": 30, "label": "Frame, bottom left", "kind": "text" },
+            { "key": "home.frameLabels.br", "max": 30, "label": "Frame, bottom right", "kind": "text" }
+          ]
+        },
+        {
+          "title": "Introduction",
+          "fields": [
+            { "key": "home.introStatement", "label": "Introduction", "kind": "long", "es": false, "help": "The last three words are underlined by hand." }
+          ],
+          "images": ["about-counter", "about-table"]
+        },
+        {
+          "title": "Menu tickets",
+          "fields": [
+            { "key": "home.labels.menu", "max": 26, "label": "Handwritten line", "kind": "text" },
+            { "key": "home.menuTitle.0", "max": 16, "label": "Title", "kind": "text" },
+            { "key": "home.menuTitle.1", "max": 16, "label": "Second title", "kind": "text" }
+          ],
+          "images": ["menu-espresso-martini", "menu-aperol-spritz", "menu-eggs-on-toast", "menu-focaccia"]
+        },
+        {
+          "title": "Find us and booking",
+          "fields": [
+            { "key": "home.labels.find", "max": 26, "label": "Find us, handwritten line", "kind": "text" },
+            { "key": "home.labels.booking", "max": 26, "label": "Booking, handwritten line", "kind": "text" },
+            { "key": "home.bookingTitle.0", "max": 16, "label": "Booking title, line 1", "kind": "text" },
+            { "key": "home.bookingTitle.1", "max": 16, "label": "Booking title, line 2", "kind": "text" },
+            { "key": "home.quickBook", "max": 20, "label": "Booking button", "kind": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "path": "/menu/",
+      "intro": "Dish names, descriptions, prices and photos are in Menu, Items & prices.",
+      "sections": [
+        {
+          "title": "Menu page",
+          "fields": [
+            { "key": "site.menu.kicker", "label": "Small line above the title", "kind": "text" },
+            { "key": "site.menu.title", "max": 22, "part_max": 10, "label": "Title", "kind": "text", "es": false, "must": " to ", "help": "Two parts joined by \"to\", like Coffee to cocktails." },
+            { "key": "site.menu.sub", "label": "Line beside the title", "kind": "text" },
+            { "key": "menu.final", "label": "The menu is final", "kind": "flag", "help": "Tick it once the dishes and prices are the real ones: it removes the sample menu notes." },
+            { "key": "site.menu.demoNote", "label": "Sample menu note", "kind": "text" },
+            { "key": "site.opening.menuPreview", "label": "Note before the café opens", "kind": "text", "help": "Only shows while the status is Not open yet." }
+          ]
+        },
+        {
+          "title": "Functions banner",
+          "fields": [
+            { "key": "site.menu.hostQuestion", "label": "Question", "kind": "text" },
+            { "key": "site.menu.hostAnswer", "label": "Title", "kind": "text" },
+            { "key": "site.menu.hostMarquee", "label": "Moving line", "kind": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "label": "Book",
+      "path": "/book/",
+      "sections": [
+        {
+          "title": "Table",
+          "fields": [
+            { "key": "site.book.kicker.table", "label": "Small line", "kind": "text" },
+            { "key": "site.book.table", "label": "Title", "kind": "text" },
+            { "key": "site.book.intro.table", "label": "Introduction", "kind": "long" }
+          ]
+        },
+        {
+          "title": "Functions",
+          "fields": [
+            { "key": "site.book.kicker.function", "label": "Small line", "kind": "text" },
+            { "key": "site.book.function", "label": "Title", "kind": "text" },
+            { "key": "site.book.intro.function", "label": "Introduction", "kind": "long" }
+          ]
+        },
+        {
+          "title": "Catering",
+          "fields": [
+            { "key": "site.book.kicker.catering", "label": "Small line", "kind": "text" },
+            { "key": "site.book.catering", "label": "Title", "kind": "text" },
+            { "key": "site.book.intro.catering", "label": "Introduction", "kind": "long" }
+          ]
+        },
+        {
+          "title": "Opening list",
+          "note": "Only shows while the status is Not open yet.",
+          "fields": [
+            { "key": "site.opening.list.title", "label": "Title", "kind": "text" },
+            { "key": "site.opening.list.sub", "label": "Introduction", "kind": "long" },
+            { "key": "site.opening.list.submit", "max": 24, "label": "Button", "kind": "text" },
+            { "key": "site.opening.list.thanks", "label": "Thank you line", "kind": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "society",
+      "label": "Society",
+      "path": "/society/",
+      "sections": [
+        {
+          "title": "Society page",
+          "fields": [
+            { "key": "site.society.sub", "label": "Line beside the title", "kind": "text" },
+            { "key": "site.society.howTitle", "label": "How it works title", "kind": "text" },
+            { "key": "site.society.steps.0", "label": "Step 1", "kind": "text" },
+            { "key": "site.society.stepLines.0", "label": "Step 1, line", "kind": "text" },
+            { "key": "site.society.steps.1", "label": "Step 2", "kind": "text" },
+            { "key": "site.society.stepLines.1", "label": "Step 2, line", "kind": "text" },
+            { "key": "site.society.steps.2", "label": "Step 3", "kind": "text" },
+            { "key": "site.society.stepLines.2", "label": "Step 3, line", "kind": "text" }
+          ]
+        },
+        {
+          "title": "Sign in and sign up",
+          "fields": [
+            { "key": "site.auth.login", "label": "Sign in title", "kind": "text" },
+            { "key": "site.auth.signup", "label": "Sign up title", "kind": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "path": "/about/",
+      "sections": [
+        {
+          "title": "Top of the page",
+          "fields": [
+            { "key": "business.story.headline", "label": "Small line", "kind": "text" },
+            { "key": "site.hero.headline", "max": 50, "part_max": 24, "label": "Title", "kind": "text", "es": false, "must": ", ", "help": "Two parts joined by a comma, one a line." },
+            { "key": "business.story.paragraphs.0", "label": "Introduction", "kind": "long" }
+          ],
+          "images": ["about-hero-land", "about-detail-pendant"]
+        },
+        {
+          "title": "Our story",
+          "fields": [
+            { "key": "site.about.title", "label": "Title", "kind": "text" },
+            { "key": "business.story.paragraphs.1", "label": "Paragraph 1", "kind": "long" },
+            { "key": "site.about.quote", "label": "Quote", "kind": "text" },
+            { "key": "business.story.paragraphs.2", "label": "Paragraph 2", "kind": "long" },
+            { "key": "business.story.paragraphs.3", "label": "Paragraph 3", "kind": "long" },
+            { "key": "business.story.closing", "label": "Closing line", "kind": "text" },
+            { "key": "site.about.signoff", "label": "Sign-off", "kind": "text" }
+          ]
+        },
+        {
+          "title": "Through the day",
+          "fields": [
+            { "key": "site.moments.0.line", "label": "Coffee", "kind": "text" },
+            { "key": "site.moments.1.line", "label": "Brunch", "kind": "text" },
+            { "key": "site.moments.2.line", "label": "Deli", "kind": "text" },
+            { "key": "site.moments.3.line", "label": "Bar", "kind": "text" }
+          ]
+        },
+        {
+          "title": "Details and close",
+          "fields": [
+            { "key": "site.about.captions.1", "label": "Photo 1 caption", "kind": "text" },
+            { "key": "site.about.captions.2", "label": "Photo 2 caption", "kind": "text" },
+            { "key": "site.about.captions.3", "label": "Photo 3 caption", "kind": "text" },
+            { "key": "site.about.close", "label": "Last title", "kind": "text" }
+          ],
+          "images": ["about-detail-cups", "about-detail-hands", "about-detail-counter"]
+        }
+      ]
+    },
+    {
+      "id": "visit",
+      "label": "Visit",
+      "path": "/visit/",
+      "sections": [
+        {
+          "title": "Top of the page",
+          "fields": [
+            { "key": "site.visit.kicker", "label": "Small line", "kind": "text" },
+            { "key": "site.visit.heading.0", "max": 14, "label": "Title", "kind": "text" },
+            { "key": "site.visit.heading.1", "max": 14, "label": "Title, italic part", "kind": "text" },
+            { "key": "site.visit.deck", "label": "Line under the title", "kind": "text" },
+            { "key": "site.visit.opening", "label": "Grand opening line", "kind": "text", "help": "Hidden once the status is Open." },
+            { "key": "site.visit.photoCaption", "label": "Photo caption", "kind": "text" }
+          ],
+          "images": ["visit-photo"]
+        },
+        {
+          "title": "Map and directions",
+          "fields": [
+            { "key": "site.visit.mapTitle", "label": "Map title", "kind": "text" },
+            { "key": "site.visit.findTitle.0", "label": "Directions title", "kind": "text" },
+            { "key": "site.visit.findTitle.1", "label": "Directions title, italic part", "kind": "text" },
+            { "key": "site.visit.findUs.value.0", "label": "Direction 1", "kind": "text" },
+            { "key": "site.visit.findUs.value.1", "label": "Direction 2", "kind": "text" },
+            { "key": "site.visit.findUs.value.2", "label": "Direction 3", "kind": "text" },
+            { "key": "site.visit.directions", "max": 22, "label": "Directions button", "kind": "text" },
+            { "key": "site.visit.mapsLink", "label": "Google Maps link", "kind": "text" },
+            { "key": "site.visit.touchTitle.0", "label": "Contact title", "kind": "text" },
+            { "key": "site.visit.touchTitle.1", "label": "Contact title, italic part", "kind": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "label": "Footer",
+      "path": "/",
+      "sections": [
+        {
+          "title": "Footer",
+          "fields": [
+            { "key": "site.footer.motto", "label": "Motto", "kind": "text", "help": "Each sentence sits on its own line." },
+            { "key": "site.footer.place", "label": "Place", "kind": "text" },
+            { "key": "site.footer.addressLines.0", "label": "Address, line 1", "kind": "text", "es": false },
+            { "key": "site.footer.addressLines.1", "label": "Address, line 2", "kind": "text", "es": false },
+            { "key": "site.footer.addressLines.2", "label": "Address, line 3", "kind": "text", "es": false },
+            { "key": "site.footer.directions", "label": "Directions link", "kind": "text" },
+            { "key": "site.footer.copyright", "label": "Copyright name", "kind": "text", "es": false },
+            { "key": "site.footer.demo", "label": "Sample details note", "kind": "text", "help": "Goes away once the phone, the email and the menu are final." }
+          ]
+        }
+      ]
+    }
+  ],
+  "images": {
+    "og": { "label": "Picture for shared links", "where": "Shown when the website is shared on Facebook, Messenger or WhatsApp", "ratio": [1200, 630], "widths": [1200], "format": "jpg", "current": "/og.jpg", "alt": "ŚOLE Coffee House & Bar: the gold lockup on burgundy" },
+    "about-counter": { "label": "Stamp photo 1", "where": "The first stamp in the introduction, and a photo beside Your table's waiting", "ratio": [4, 5], "widths": [360, 640, 960] },
+    "about-table": { "label": "Stamp photo 2", "where": "The second stamp, and a photo beside Your table's waiting", "ratio": [4, 5], "widths": [360, 640, 960] },
+    "menu-espresso-martini": { "label": "Espresso Martini", "where": "Its ticket, and the pinboard at the end of the page", "cutout": true, "widths": [280, 480, 720] },
+    "menu-aperol-spritz": { "label": "Aperol Spritz", "where": "Its ticket, the introduction and the pinboard", "cutout": true, "widths": [280, 480, 720] },
+    "menu-eggs-on-toast": { "label": "Eggs on Toast", "where": "Its ticket, Find us and the pinboard", "cutout": true, "widths": [280, 480, 720] },
+    "menu-focaccia": { "label": "Mortadella Focaccia", "where": "Its ticket, Find us and the pinboard", "cutout": true, "widths": [280, 480, 720] },
+    "about-hero-land": { "label": "Large photo", "where": "The wide photo at the top of About", "ratio": [3, 2], "widths": [640, 960, 1440, 1920] },
+    "about-detail-pendant": { "label": "Tall photo", "where": "Beside the large photo", "ratio": [2, 3], "widths": [400, 640, 1024] },
+    "about-detail-cups": { "label": "Photo 1", "where": "The row of three at the end of About", "ratio": [1, 1], "widths": [400, 640, 1024] },
+    "about-detail-hands": { "label": "Photo 2", "where": "The row of three at the end of About", "ratio": [1, 1], "widths": [400, 640, 1024] },
+    "about-detail-counter": { "label": "Photo 3", "where": "The row of three at the end of About, and the preview in the site menu", "ratio": [1, 1], "widths": [400, 640, 1024] },
+    "visit-photo": { "label": "Photo in the arch", "where": "Beside the address on Visit", "ratio": [1, 1], "widths": [480, 768, 1080, 1440], "current": "/img/footer/sole-footer-real-3x2-768.avif", "alt": "The ŚOLE shopfront at St Clair Village, painted" }
+  }
+}

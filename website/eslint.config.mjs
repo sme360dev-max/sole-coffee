@@ -14,8 +14,6 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // read-only reference material (other projects' source)
     "_reference/**",
-    // not part of the build: schemas for a CMS that is not connected yet
-    "cms/**",
     "qa/**",
   ]),
 ]);
