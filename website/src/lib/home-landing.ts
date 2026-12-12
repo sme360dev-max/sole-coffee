@@ -7,7 +7,6 @@
 import { z } from "zod";
 import homeJson from "@/data/home.json";
 import landingImages from "@/data/home-landing-images.json";
-import stClair from "@/data/map-stclair.json";
 import { business, formatPrice, menuItems, site, type ImageAsset } from "@/lib/content";
 import { cmsImage, withCms } from "@/lib/cms";
 import { daysOf } from "@/lib/hours";
@@ -62,8 +61,6 @@ export const heroBokeh: Bokeh[] = [
 /** small photo stickers that drift with the scroll (cut-outs on cream) */
 export const stickers = {
   intro: { image: landingImage("menu-aperol-spritz", ""), r: 7, f: 0.05 },
-  findTop: { image: landingImage("menu-eggs-on-toast", ""), r: -8, f: 0.15 },
-  findBottom: { image: landingImage("menu-focaccia", ""), r: 6, f: 0.17 },
 };
 
 export const aboutStamps = [
@@ -94,33 +91,6 @@ export const menuTickets: MenuTicket[] = ticketItems.map(([name, imageId, pairsW
   return { id: item.id, name: item.name, description: item.description, price: formatPrice(item.price), amount: item.price, image: landingImage(imageId, item.name), pairing: { name: pairing.name, description: pairing.description } };
 });
 
-/* ── the Find us map: the Visit page's St Clair drawing (OpenStreetMap), cropped round the café ── */
-function project(lat: number, lng: number) {
-  const { bbox, width, height } = stClair;
-  const kx = width / (bbox.e - bbox.w);
-  const ky = kx / Math.cos((((bbox.s + bbox.n) / 2) * Math.PI) / 180);
-  return { x: (lng - bbox.w) * kx, y: height / 2 - (lat - (bbox.s + bbox.n) / 2) * ky };
-}
-const pin = business.location ? project(business.location.lat, business.location.lng) : stClair.area;
-/** a 4:3 window on the drawing with the café a little left of centre */
-const VIEW = { w: 680, h: 510 };
-const vx = Math.max(0, Math.min(stClair.width - VIEW.w, pin.x - VIEW.w * 0.42));
-const vy = Math.max(0, Math.min(stClair.height - VIEW.h, pin.y - VIEW.h * 0.42));
-export const findMap = {
-  viewBox: `${vx.toFixed(1)} ${vy.toFixed(1)} ${VIEW.w} ${VIEW.h}`,
-  minor: stClair.minor,
-  major: stClair.major,
-  rail: stClair.rail,
-  pin,
-  exact: Boolean(business.location),
-  // the road names and the station that fall inside the window (not the shop labels round the pin)
-  labels: stClair.labels.filter((l) => {
-    // roughly how wide the label runs (15px caps, tracked): it must fit inside the window whole
-    const half = (l.text.length * 11) / 2 + 12;
-    return !/coles/i.test(l.text) && l.x - half > vx && l.x + half < vx + VIEW.w && l.y - half > vy && l.y + half < vy + VIEW.h;
-  }),
-};
-
 /* ── facts, from the business content ── */
 
 const row = business.hours.value[0];
@@ -137,10 +107,6 @@ export const infoFacts = [
   // stated on the site (Visit, from the client): parking in the village car park
   ...(parking ? ["Parking right outside"] : []),
 ];
-
-/** "Monday – Sunday" → "Mon–Sun" */
-const shortDays = (days: string) => days.split(/\s*[–-]\s*/).map((day) => day.slice(0, 3)).join("–");
-export const hoursLine = business.hours.value.map((r) => `${shortDays(r.days)} ${r.open}–${r.close}`).join(", ");
 
 const pair = z.tuple([z.string(), z.string()]);
 const homeSchema = z.object({

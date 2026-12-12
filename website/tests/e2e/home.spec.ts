@@ -23,7 +23,7 @@ test.describe("home: the landing", () => {
     expect(await page.getByTestId("site-nav").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(107, 20, 36)");
   });
 
-  test("below the hero: tickets with menu prices, the facts, find us and the booking call, then the footer", async ({ page }) => {
+  test("below the hero: tickets with menu prices, the facts and the booking call, then the footer", async ({ page }) => {
     await page.goto("/");
     const tickets = page.getByTestId("menu-tickets").locator("li");
     await expect(tickets).toHaveCount(4);
@@ -31,7 +31,6 @@ test.describe("home: the landing", () => {
     await expect(tickets.locator("[class*=price]")).toHaveText(["$19.00", "$16.00", "$19.00", "$17.00"]);
     await expect(page.getByTestId("full-menu")).toHaveAttribute("href", "/menu/");
     await expect(page.getByRole("region", { name: "At a glance" })).toContainText("Open 7 days");
-    await expect(page.getByTestId("directions")).toHaveAttribute("href", /google\.com\/maps/);
     await expect(page.getByTestId("booking-book")).toHaveAttribute("href", "/book/");
     await expect(page.getByTestId("booking-functions")).toHaveAttribute("href", "/book/?type=function");
     await expect(page.getByTestId("footer")).toBeAttached();
@@ -66,16 +65,14 @@ test.describe("home: the landing", () => {
     await expect(front(2)).toHaveAttribute("aria-pressed", "false");
   });
 
-  test("the small cup waits beside THE MENU (it no longer travels); find us shows the map linking to directions", async ({ page }) => {
+  test("the small cup waits beside THE MENU (it no longer travels)", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.locator("[data-landing]")).not.toHaveAttribute("data-cup", /.*/);
-    await page.locator("#landing-find").scrollIntoViewIfNeeded();
+    await page.locator("#landing-menu").scrollIntoViewIfNeeded();
     expect(Number(await page.locator("[data-cup-slot]").evaluate((el) => getComputedStyle(el).opacity))).toBe(1);
     // the cup sits beside THE MENU, clear of MADE TO ORDER
     const [cupBox, titleBox] = await Promise.all([page.locator("[data-cup-slot] img").boundingBox(), page.locator("#landing-menu [class*=riseLine]").first().boundingBox()]);
     expect(cupBox!.y).toBeGreaterThanOrEqual(titleBox!.y + titleBox!.height);
-    await expect(page.getByTestId("find-map")).toHaveAttribute("href", /google\.com\/maps/);
-    await expect(page.getByTestId("find-map").locator("path").first()).toBeAttached();
   });
 
   test("the intro statement fills word by word with the scroll, in reading order, and stays one accessible heading", async ({ page }) => {
@@ -94,9 +91,9 @@ test.describe("home: the landing", () => {
     await expect.poll(async () => Math.min(...(await opacities()))).toBe(1);
   });
 
-  test("script labels over the three big titles; the ending scene with its table, CTAs and live status", async ({ page }) => {
+  test("script labels over the two big titles; the ending scene with its table, CTAs and live status", async ({ page }) => {
     await page.goto("/");
-    for (const [title, label] of [["#landing-menu", "Fresh from the counter"], ["#landing-find", "Come by"], ["#landing-booking", "See you soon!"]]) {
+    for (const [title, label] of [["#landing-menu", "Fresh from the counter"], ["#landing-booking", "See you soon!"]]) {
       await expect(page.locator(title).locator("xpath=preceding-sibling::p[1]")).toHaveText(label);
     }
     // the ending: the real reserved-table photo (no drawn table, no night sky), framed by the pinboard

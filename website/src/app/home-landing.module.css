@@ -92,7 +92,7 @@
 .pillCream { background: var(--cream); color: var(--wine) !important; }
 .pillCream:hover { background: var(--yellow); color: var(--deep) !important; transform: translateY(-2px); }
 .pillArrow { width: 16px; height: 16px; transition: transform 220ms var(--soft); }
-.pillCream:hover .pillArrow, .textLink:hover .pillArrow { transform: translateX(3px); }
+.pillCream:hover .pillArrow { transform: translateX(3px); }
 
 /* ═════════ 1 · hero ═════════ */
 .hero {
@@ -602,9 +602,6 @@
 /* the intro's sticker sits in the stamps' free corner (above the second, right of the first);
    its drift is held to a few px so it never reaches either stamp */
 .stickerIntro { top: -10%; right: -2%; z-index: 2; width: min(28%, 114px); transform: translate3d(0, clamp(-14px, var(--sy, 0px), 14px), 0) rotate(var(--sr, 0deg)); }
-/* to the right of the FIND US title, above the map; never over the details column */
-.stickerFindTop { top: -1.5rem; right: 3%; width: clamp(104px, 8.6vw, 126px); }
-.stickerFindBottom { right: clamp(1rem, 3vw, 2.5rem); bottom: clamp(1rem, 2vw, 1.75rem); }
 
 /* ═════════ 3 · intro ═════════ */
 .intro {
@@ -860,7 +857,7 @@
   opacity: 0.8;
 }
 
-/* ═════════ 5 · info strip + find us ═════════ */
+/* ═════════ 5 · info strip ═════════ */
 .strip {
   position: relative;
   padding: calc(24px + clamp(1.4rem, 2.6vw, 2.2rem)) var(--pad);
@@ -900,84 +897,6 @@
 }
 .facts li { display: inline-flex; align-items: center; }
 .factStar { width: 0.75em; height: 0.75em; margin-inline: clamp(0.7rem, 1.6vw, 1.4rem); color: var(--yellow); }
-
-.find {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-  position: relative;
-  overflow: clip;
-  padding: clamp(3.25rem, 5.85vw, 5.2rem) max(var(--pad), calc((100vw - 1280px) / 2));
-  background: var(--wine);
-}
-.findTitle {
-  display: flex;
-  align-items: center;
-  gap: 0.2em;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(3.4rem, 7.4vw, 7rem);
-  line-height: 0.9;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.findLead { position: relative; display: grid; gap: clamp(1.4rem, 2.6vw, 2.2rem); min-width: 0; }
-
-/* the St Clair map: cream streets on wine, a yellow pin */
-.map {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid rgb(245 236 224 / 0.2);
-  background: #5e1120;
-}
-.mapSvg { display: block; width: 100%; height: 100%; }
-.mapMinor, .mapMajor path, .mapRail { fill: none; stroke: #f5ece0; stroke-linecap: round; stroke-linejoin: round; }
-.mapMinor { stroke-opacity: 0.35; stroke-width: 1.7; stroke-dasharray: 1; }
-.mapMajor path { stroke-opacity: 0.5; stroke-width: 4.5; stroke-dasharray: 1; transition: stroke-opacity 300ms; }
-.map:hover .mapMajor path { stroke-opacity: 0.72; }
-.mapRail { stroke: #d9b77c; stroke-opacity: 0.55; stroke-width: 2; stroke-dasharray: 9 7; }
-.mapLabel { fill: #f5ece0; fill-opacity: 0.6; font-family: var(--font-jost), Arial, sans-serif; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; }
-.mapPinBody { fill: #f2b632; }
-.mapPinDot { fill: #6b1424; }
-.mapPinShadow { fill: rgb(30 4 10 / 0.45); }
-.mapPin { transform-box: fill-box; transform-origin: 50% 100%; }
-.mapCredit { position: absolute; right: 10px; bottom: 6px; color: rgb(245 236 224 / 0.5); font-size: 0.62rem; letter-spacing: 0.04em; }
-.landing[data-motion] .map .mapMinor,
-.landing[data-motion] .map .mapMajor path { transition: stroke-dashoffset 1.2s var(--soft), stroke-opacity 300ms; }
-.landing[data-motion] .map:not([data-in]) .mapMinor,
-.landing[data-motion] .map:not([data-in]) .mapMajor path { stroke-dashoffset: 1; }
-.landing[data-motion] .map:not([data-in]) :is(.mapPin, .mapPinShadow, .mapRail, .mapLabel) { opacity: 0; }
-.landing[data-motion] .map[data-in] .mapRail,
-.landing[data-motion] .map[data-in] .mapLabel { transition: opacity 600ms 700ms; }
-.landing[data-motion] .map[data-in] .mapPin { animation: pin-drop 760ms 1150ms cubic-bezier(0.3, 0.7, 0.4, 1) both; }
-.landing[data-motion] .map[data-in] .mapPinShadow { animation: fade-in 500ms 1350ms both; }
-@keyframes pin-drop {
-  0% { transform: translateY(-70px); opacity: 0; }
-  20% { opacity: 1; }
-  58% { transform: translateY(0); }
-  76% { transform: translateY(-12px); }
-  100% { transform: translateY(0); opacity: 1; }
-}
-.findTitle .riseLine > span { gap: 0.2em; }
-.pin { width: 0.42em; height: auto; flex: none; color: var(--yellow); }
-.findBody { display: grid; gap: 2rem; }
-.findList { display: grid; gap: 1.3rem; margin: 0; }
-.findList > div { display: grid; gap: 0.3rem; padding-block-end: 1.3rem; border-bottom: 1px solid rgb(245 236 224 / 0.18); }
-.findList dt { color: var(--champagne); font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; }
-.findList dd { margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.45; }
-.findStatus { display: flex; align-items: center; gap: 0.5rem; margin-block-start: 0.35rem; color: rgb(245 236 224 / 0.82); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; }
-.findStatus [data-mark] { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--cream); }
-.findStatus[data-open="true"] [data-mark] { background: var(--yellow); border-color: var(--yellow); }
-.findStatus:not([data-open]) [data-mark] { opacity: 0; }
-.findLink { border-bottom: 1px solid rgb(245 236 224 / 0.45); }
-.findLink:hover { border-bottom-color: var(--yellow); }
-.findCtas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
-.textLink { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 500; border-bottom: 1px solid transparent; }
-.textLink:hover { border-bottom-color: var(--cream); }
 
 /* ═════════ 6 · booking: the ending ═════════ */
 /* the hero's wine and its faint ✱ field, a warm glow behind a real reserved table,
@@ -1118,7 +1037,6 @@
   .landing[data-motion] .tickets:not([data-in]) .ticket { translate: 0 60px; rotate: var(--tilt); }
   .ticketPhoto { height: 130px; }
   .ticketPhoto picture { margin-block-start: -96px; }
-  .find { grid-template-columns: 1fr; }
 }
 @media (max-width: 699px) {
   .hero {
@@ -1157,12 +1075,9 @@
   .facts { flex-direction: column; }
   .facts li { flex-direction: column; }
   .factStar { margin: 0.35rem 0 0.45rem; width: 0.6em; height: 0.6em; }
-  .findTitle { font-size: clamp(3.4rem, 19vw, 5rem); }
   .sticker { width: 92px; }
   /* phones: down by the stamps, clear of the statement */
   .stickerIntro { top: auto; right: auto; left: 2%; bottom: 2%; width: 92px; }
-  .stickerFindTop { display: none; }
-  .stickerFindBottom { bottom: -1.6rem; }
   .endTable { width: 90vw; }
   .endTableIn { aspect-ratio: var(--ar-phone); }
   .endTableShadow { display: none; }
@@ -1193,7 +1108,7 @@
 .landing {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='0.1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
 }
-.landing :is(.hero, .marquee, .menu, .find, .booking) { background-image: var(--grain); background-blend-mode: overlay; }
+.landing :is(.hero, .marquee, .menu, .booking) { background-image: var(--grain); background-blend-mode: overlay; }
 .landing :is(.intro, .strip) { background-image: var(--grain); background-blend-mode: multiply; }
 
 /* doodles: a hand-drawn stroke that draws itself in once */
@@ -1210,8 +1125,6 @@
 .underlined { position: relative; white-space: nowrap; }
 .underlineDoodle { position: absolute; left: -2%; top: 86%; width: 104%; height: 0.32em; color: var(--wine); --sw: 3.2; --dd: 120ms; }
 .introArrow { display: block; width: clamp(78px, 7.6vw, 112px); margin: clamp(0.8rem, 1.6vw, 1.4rem) 4% 0 auto; color: var(--wine); rotate: -14deg; --sw: 3; --dd: 500ms; }
-/* find us: a squiggle under "Come by" */
-.squiggleDoodle { position: absolute; left: 8%; bottom: -0.1em; width: 76%; height: 0.3em; color: var(--yellow); --sw: 3.4; --dd: 850ms; }
 /* ending: a tiny heart by "See you soon!", three wisps over the cappuccino in the photo */
 .heartDoodle { display: inline-block; width: 0.55em; height: auto; margin-inline-start: 0.16em; vertical-align: 0.3em; color: var(--yellow); --sw: 3.4; --dd: 900ms; }
 .endSteam { position: absolute; left: 50.5%; bottom: 65.5%; width: 7%; rotate: -12deg; color: var(--wine); opacity: 0.8; --sw: 2.8; --dd: 1100ms; }

@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import { preload } from "react-dom";
 import { Picture } from "@/components/Picture";
-import { FindMap } from "@/components/home/landing/FindMap";
 import { MenuTickets } from "@/components/home/landing/MenuTickets";
 import { Doodle } from "@/components/home/landing/Doodles";
 import { Beam, Frame, GoldDust } from "@/components/home/landing/HeroLuxe";
@@ -11,10 +10,10 @@ import { HeroIntro } from "@/components/home/landing/HeroIntro";
 import { EndingCollage, EndingTable } from "@/components/home/landing/EndingScene";
 import { LandingMotion } from "@/components/home/landing/LandingMotion";
 import { OpenStatus } from "@/components/home/landing/OpenStatus";
-import { ArrowIcon, PinIcon, Star } from "@/components/home/landing/Star";
+import { ArrowIcon, Star } from "@/components/home/landing/Star";
 import { Emblem, Wordmark } from "@/components/home/landing/Wordmark";
-import { business, opening } from "@/lib/content";
-import { aboutStamps, heroBokeh, heroFloats, hoursLine, infoFacts, landingCopy as copy, menuCup, menuTickets, stickers, type Bokeh, type Float } from "@/lib/home-landing";
+import { opening } from "@/lib/content";
+import { aboutStamps, heroBokeh, heroFloats, infoFacts, landingCopy as copy, menuCup, menuTickets, stickers, type Bokeh, type Float } from "@/lib/home-landing";
 import s from "./home-landing.module.css";
 
 /** the homepage's display face (Bricolage Grotesque, declared in home-landing.module.css) */
@@ -269,7 +268,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* 5 · info strip + find us */}
+      {/* 5 · info strip */}
       <section className={s.strip} data-loops="" aria-label="At a glance">
         <ul className={s.facts}>
           {infoFacts.map((fact, i) => (
@@ -279,48 +278,6 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className={s.find} aria-labelledby="landing-find">
-        <Sticker sticker={stickers.findBottom} className={s.stickerFindBottom} />
-        <div className={s.findLead}>
-          <Sticker sticker={stickers.findTop} className={s.stickerFindTop} />
-          <div className={`${s.titleBlock} ${s.titleBlockStart}`} data-reveal="">
-            <ScriptLabel doodle={<Doodle name="squiggle" className={s.squiggleDoodle} />}>{copy.labels.find}</ScriptLabel>
-            <h2 id="landing-find" className={s.findTitle}>
-              <RiseLine>
-                <PinIcon className={s.pin} />
-                Find us
-              </RiseLine>
-            </h2>
-          </div>
-          <FindMap href={business.mapsUrl} s={s} />
-        </div>
-        <div className={s.findBody}>
-          <dl className={s.findList}>
-            <div>
-              <dt>Address</dt>
-              <dd>{business.address.value}</dd>
-            </div>
-            <div>
-              <dt>Hours</dt>
-              <dd>
-                {hoursLine}
-                <OpenStatus className={s.findStatus} testId="find-status" />
-              </dd>
-            </div>
-            <div>
-              <dt>Instagram</dt>
-              <dd>
-                <a href={business.instagramUrl} target="_blank" rel="noopener noreferrer" className={s.findLink}>{business.instagramHandle}</a>
-              </dd>
-            </div>
-          </dl>
-          <div className={s.findCtas}>
-            <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" className={s.pillYellow} data-testid="directions">Get directions</a>
-            <Link href="/visit/" className={s.textLink}>Visit page <ArrowIcon className={s.pillArrow} /></Link>
-          </div>
-        </div>
       </section>
 
       {/* 6 · booking: the ending scene */}
