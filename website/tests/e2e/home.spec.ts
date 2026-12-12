@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("home: the landing", () => {
-  test("hero: the official wordmark (no cup, native cursor), five floats (no sugar cube), the live status, the badge and both CTAs", async ({ page }) => {
+  test("hero: the official wordmark (no cup, native cursor), five floats (no sugar cube), the live status and both CTAs", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     const hero = page.getByTestId("landing-hero");
     // the official outlines, split into Ś O L E (never typed)
@@ -16,7 +16,6 @@ test.describe("home: the landing", () => {
     expect(await hero.locator("[class*=heroLines]").evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"Landing Bricolage"/);
     expect(await page.evaluate(() => document.fonts.check('800 40px "Landing Bricolage"', "ŚOLE"))).toBe(true);
     await expect(page.getByTestId("hero-status")).toHaveText(/^(Open now · until \dPM|Closed · opens .*\dAM)$/i);
-    await expect(hero.getByRole("img", { name: /Coffee House & Bar, St Clair/ })).toBeVisible();
     await expect(page.getByTestId("hero-menu")).toHaveAttribute("href", "/menu/");
     await expect(page.getByTestId("hero-book")).toHaveAttribute("href", "/book/");
     // wine, cream lettering; the nav is wine on the homepage only
