@@ -1,12 +1,10 @@
 import "./menu.css";
 import type { Metadata } from "next";
-import { business, clipImages, menu, menuIsDemo, opening, site } from "@/lib/content";
+import Link from "next/link";
+import { business, menu, menuIsDemo, opening, site } from "@/lib/content";
 import { MenuApp } from "@/components/MenuApp";
-import { HostBanner } from "@/components/HostBanner";
-import { Pill } from "@/components/graphic/Pill";
-import { Spotlight } from "@/components/graphic/Spotlight";
+import { Wordmark } from "@/components/home/landing/Wordmark";
 import { IconArrowUpRight } from "@/components/Icons";
-import { Button } from "@/components/Button";
 
 export const metadata: Metadata = {
   title: "Menu",
@@ -14,55 +12,38 @@ export const metadata: Metadata = {
   alternates: { canonical: "/menu/" },
 };
 
-/** The menu, on the dark gallery stage: the condensed title with two image pills, sticky category tabs, and each dish in its niche under its own light. */
+/** The menu: a serif header, then the menu itself as a book (components/MenuApp), then functions. */
 export default function MenuPage() {
-  const [first, second] = site.menu.title.toUpperCase().replace(".", "").split(" TO ");
+  const { kicker, headline, line } = site.menu.intro;
   return (
-    <Spotlight as="main" className="mpage">
-      <header className="split-head container">
-        <div>
-          <p className="label">{site.menu.kicker}</p>
-          <h1 className="cond mpage-title">
-            <span className="mpage-line">
-              {first} <Pill image={clipImages.pills.beans} eager /> <span className="tone-terra">to</span>
-            </span>{" "}
-            <span className="mpage-line">
-              <Pill image={clipImages.pills.focaccia} eager /> <span className="tone-sand">{second}</span>
-            </span>
-          </h1>
-        </div>
-        <div className="split-intro">
-          <p className="mpage-sub">{site.menu.sub}</p>
-          {opening.menuPreview && (
-            <p className="mhead-preview" data-testid="menu-preview">
-              {opening.menuPreview}
-            </p>
-          )}
-          {menuIsDemo && (
-            <p className="note mhead-note" data-testid="menu-demo-note">
-              {site.menu.demoNote}
-            </p>
-          )}
-          {business.orderUrl && (
-            <Button external className="mhead-order" href={business.orderUrl} target="_blank" rel="noreferrer" data-testid="order-link">
-              Order online <IconArrowUpRight size={15} />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </Button>
-          )}
-        </div>
+    <main className="mpage editorial" id="main-content" tabIndex={-1}>
+      <header className="menu-intro container">
+        <p className="kicker">{kicker}</p>
+        <h1 className="headline">
+          {headline[0]} <em>{headline[1]}</em>
+        </h1>
+        <p>{line}</p>
+        {opening.menuPreview && <p className="note" data-testid="menu-preview">{opening.menuPreview}</p>}
+        {business.orderUrl && (
+          <a className="cta" href={business.orderUrl} target="_blank" rel="noreferrer" data-testid="order-link">
+            Order online <IconArrowUpRight size={15} />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
       </header>
 
-      <MenuApp groups={menu} />
+      <MenuApp groups={menu} wordmark={<Wordmark className="menu-wordmark" foil={{ sheenClassName: "menu-sheen" }} />} />
 
-      <aside className="mhost container" aria-label="Functions and catering">
-        <HostBanner />
-        {menuIsDemo && (
-          <p className="note mnote">
-            {site.menu.demoNote}
-            {opening.shop && " The cart on this site is a demo: nothing is ordered or charged."}
-          </p>
-        )}
+      <aside className="menu-host container" aria-label="Functions and catering">
+        <div className="menu-host-in">
+          <div>
+            <p className="kicker">{site.menu.hostQuestion}</p>
+            <h2 className="headline">{site.menu.hostAnswer}</h2>
+          </div>
+          <Link href="/book/?type=function" className="cta cta--line" data-testid="menu-host">Plan a gathering</Link>
+        </div>
+        {menuIsDemo && opening.shop && <p className="note">The cart on this site is a demo: nothing is ordered or charged.</p>}
       </aside>
-    </Spotlight>
+    </main>
   );
 }

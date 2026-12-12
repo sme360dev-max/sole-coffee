@@ -1,6 +1,6 @@
 /**
- * The homepage (Tòpas-led landing): its images, copy and the facts it shows.
- * Copy comes from src/data/home.json (from LANDING-TOPAS-BUILD.md); facts (hours, address, prices) are read
+ * The homepage: its images, copy and the facts it shows.
+ * Copy comes from src/data/home.json; facts (hours, address, prices) are read
  * from the business and menu content, never typed here.
  * Images are built by `node scripts/build-home-landing.mjs` (content/home-landing-images.json).
  */
@@ -8,7 +8,7 @@ import { z } from "zod";
 import homeJson from "@/data/home.json";
 import landingImages from "@/data/home-landing-images.json";
 import stClair from "@/data/map-stclair.json";
-import { business, formatPrice, menuItems, site, type ImageAsset } from "@/lib/content";
+import { business, formatPrice, image, menuItems, site, type ImageAsset } from "@/lib/content";
 import { cmsImage, withCms } from "@/lib/cms";
 import { daysOf } from "@/lib/hours";
 
@@ -22,63 +22,33 @@ function landingImage(id: LandingImageId, alt: string): ImageAsset {
   return { id, ...entry, alt, source: "ai-demo", demo: true };
 }
 
-
-/** the small cappuccino beside "THE MENU" in the menu header (a static accent) */
-export const menuCup = landingImage("hero-cappuccino", "");
-
 /**
- * The floating ingredients round the wordmark, split across three depths (Tòpas-style layering):
- *  - back: behind the wordmark, smaller, softly out of focus, slower in the parallax;
- *  - mid: over the wordmark, sharp;
- *  - front: in front of everything, larger, faster in the parallax.
- * x/y place the centre (% of the stage), w is the width (% of the stage), d the depth (pointer
- * parallax and scroll drift), r the resting turn, bob the idle float (px) and t its loop (s).
- * `phone: false` hides it on phones. Only the sharp ones (mid, front) can be thrown.
+ * The few ingredients drifting round the wordmark. x/y place the centre (% of the stage), w is
+ * the width (% of the stage), r the resting turn, bob the drift (px) and t its loop (s).
  */
-export type FloatLayer = "back" | "mid" | "front";
-export type Float = { image: ImageAsset; layer: FloatLayer; x: number; y: number; w: number; d: number; r: number; bob: number; t: number; phone: boolean };
-
-const float = (id: LandingImageId, layer: FloatLayer, rest: Omit<Float, "image" | "layer">): Float => ({ image: landingImage(id, ""), layer, ...rest });
+export type Float = { image: ImageAsset; x: number; y: number; w: number; r: number; bob: number; t: number };
 
 export const heroFloats: Float[] = [
-  float("float-bean-1", "mid", { x: 29, y: 7, w: 6.2, d: 1.2, r: -18, bob: 12, t: 7.2, phone: true }),
-  float("float-orange", "mid", { x: 73, y: 8, w: 9.5, d: 1.1, r: 14, bob: 10, t: 8.4, phone: true }),
-  float("float-bean-2", "mid", { x: 54, y: 82, w: 5.4, d: 1.3, r: 24, bob: 14, t: 6.9, phone: true }),
-  float("float-mini-croissant", "front", { x: 9, y: 70, w: 13, d: 2.3, r: -8, bob: 9, t: 9.1, phone: true }),
-  float("float-cannoli", "front", { x: 87, y: 72, w: 13.5, d: 2.5, r: 10, bob: 11, t: 7.8, phone: true }),
+  { image: landingImage("float-bean-1", ""), x: 73, y: 7, w: 4.4, r: -18, bob: 6, t: 13 },
+  { image: landingImage("float-mini-croissant", ""), x: 6, y: 92, w: 7.5, r: -8, bob: 5, t: 16 },
+  { image: landingImage("float-cannoli", ""), x: 94, y: 92, w: 7.5, r: 10, bob: 6, t: 14.5 },
 ];
 
-/**
- * Depth of field: big, out-of-focus pieces right at the hero's edges, partly cropped by it,
- * with the strongest parallax. side: which edge; y: the centre (% of the stage); w: the width
- * (% of the stage); d: the parallax. Never over the wordmark, the lines, the buttons or the status.
- */
-export type Bokeh = { image: ImageAsset; side: "l" | "r"; y: number; w: number; r: number; d: number };
-export const heroBokeh: Bokeh[] = [
-  { image: landingImage("float-bean-1", ""), side: "l", y: 76, w: 13.6, r: 24, d: 3.4 },
-  { image: landingImage("float-bean-2", ""), side: "r", y: 2, w: 7.5, r: -32, d: 2.8 },
+/** the two café photos beside the introduction */
+export const introPhotos = [
+  landingImage("about-counter", "A cappuccino and a croissant on the fluted counter"),
+  landingImage("about-table", "An Aperol spritz and mortadella focaccia by the window"),
 ];
 
-/** small photo stickers that drift with the scroll (cut-outs on cream) */
-export const stickers = {
-  intro: { image: landingImage("menu-aperol-spritz", ""), r: 7, f: 0.05 },
-  findTop: { image: landingImage("menu-eggs-on-toast", ""), r: -8, f: 0.15 },
-  findBottom: { image: landingImage("menu-focaccia", ""), r: 6, f: 0.17 },
-};
-
-export const aboutStamps = [
-  { image: landingImage("about-counter", "A cappuccino and a croissant on the fluted counter"), fallback: "Coffee house & bar" },
-  { image: landingImage("about-table", "An Aperol spritz and mortadella focaccia by the window"), fallback: "St Clair Village" },
+/** The four dishes of the menu preview (the item, its image): names, descriptions and prices come from the menu. */
+const ticketItems: Array<[string, LandingImageId]> = [
+  ["Espresso Martini", "menu-espresso-martini"],
+  ["Aperol Spritz", "menu-aperol-spritz"],
+  ["Eggs on Toast", "menu-eggs-on-toast"],
+  ["Mortadella Focaccia", "menu-focaccia"],
 ];
-
-/** The four menu tickets: the names, descriptions and prices come from the menu. */
-/** [the item, its image, what it goes well with]: both names must be on the menu */
-const ticketItems: Array<[string, LandingImageId, string]> = [
-  ["Espresso Martini", "menu-espresso-martini", "Cannoli"],
-  ["Aperol Spritz", "menu-aperol-spritz", "Mortadella Focaccia"],
-  ["Eggs on Toast", "menu-eggs-on-toast", "Flat White"],
-  ["Mortadella Focaccia", "menu-focaccia", "Aperol Spritz"],
-];
+/** the dish with the "House favourite" label */
+const FAVOURITE = "Espresso Martini";
 
 const onMenu = (name: string) => {
   const item = menuItems.find((entry) => entry.key === name);
@@ -86,12 +56,11 @@ const onMenu = (name: string) => {
   return item;
 };
 
-export type MenuTicket = { id: string; name: string; description: string; price: string; amount: number; image: ImageAsset; pairing: { name: string; description: string } };
+export type MenuTicket = { id: string; name: string; description: string; price: string; amount: number; image: ImageAsset; favourite: boolean };
 
-export const menuTickets: MenuTicket[] = ticketItems.map(([name, imageId, pairsWith]) => {
+export const menuTickets: MenuTicket[] = ticketItems.map(([name, imageId]) => {
   const item = onMenu(name);
-  const pairing = onMenu(pairsWith);
-  return { id: item.id, name: item.name, description: item.description, price: formatPrice(item.price), amount: item.price, image: landingImage(imageId, item.name), pairing: { name: pairing.name, description: pairing.description } };
+  return { id: item.id, name: item.name, description: item.description, price: formatPrice(item.price), amount: item.price, image: landingImage(imageId, item.name), favourite: name === FAVOURITE };
 });
 
 /* ── the Find us map: the Visit page's St Clair drawing (OpenStreetMap), cropped round the café ── */
@@ -124,8 +93,8 @@ export const findMap = {
 /* ── facts, from the business content ── */
 
 const row = business.hours.value[0];
-/** "7:00am" → "7AM", "5:30pm" → "5:30PM" */
-export const shortTime = (time: string) => time.replace(":00", "").toUpperCase();
+/** "7:00am" → "7am" */
+const shortTime = (time: string) => time.replace(":00", "");
 const everyDay = business.hours.value.length === 1 && daysOf(row.days).length === 7;
 const village = business.address.value.split(",")[0];
 const parking = site.visit.findUs.value.find((line) => /parking/i.test(line));
@@ -145,13 +114,12 @@ export const hoursLine = business.hours.value.map((r) => `${shortDays(r.days)} $
 const pair = z.tuple([z.string(), z.string()]);
 const homeSchema = z.object({
   heroLines: z.array(z.string().min(1)).length(3),
-  /** the word in the lines that gets the yellow and the hand-drawn underline */
   heroAccent: z.string().min(1),
   badge: pair,
   /** the small labels on the hero's gold frame, one per corner (LANDING-HERO-LUXE.md) */
   frameLabels: z.object({ tl: z.string(), tr: z.string(), bl: z.string(), br: z.string() }),
   introStatement: z.string().min(1),
-  /** the handwritten labels over the big titles */
+  /** the small italic lines above the headlines */
   labels: z.object({ menu: z.string(), find: z.string(), booking: z.string() }),
   quickBook: z.string(),
   menuTitle: pair,
@@ -159,7 +127,11 @@ const homeSchema = z.object({
 });
 export const landingCopy = homeSchema.parse(withCms("home", homeJson));
 
-/* ── the ending: a real reserved table, framed by a pinboard of tiles ── */
+/** the introduction in two short paragraphs: everything up to its last sentence, then that sentence */
+const sentences = landingCopy.introStatement.split(/(?<=[.!?])\s+/);
+export const introLines = [sentences.slice(0, -1).join(" "), sentences.at(-1) ?? ""].filter(Boolean);
+
+/* ── the ending: a real reserved table, a café photo each side ── */
 
 export const endingTable = {
   image: landingImage("table-reserved", "A marble café table set with an espresso martini, a cappuccino, a pistachio cannoli and a Reserved card"),
@@ -168,33 +140,8 @@ export const endingTable = {
   shadow: landingImage("table-reserved-shadow", ""),
 };
 
-/**
- * The pinboard round the table. side: which gutter; x: from that outer edge (vw, negative
- * runs off the edge); y: top (% of the section); w: width (vw, 140–240px on a 1440 screen);
- * r: the tilt; f: the scroll drift. `phone` keeps a tile on phones, above the title or below the CTAs.
- */
-export type CollageTile = {
-  kind: "card" | "polaroid";
-  image: ImageAsset;
-  side: "l" | "r";
-  x: number;
-  y: number;
-  w: number;
-  r: number;
-  f: number;
-  phone?: "top" | "bottom";
-};
-
-const tile = (kind: CollageTile["kind"], id: LandingImageId, rest: Omit<CollageTile, "kind" | "image">): CollageTile => ({ kind, image: landingImage(id, ""), ...rest });
-
-/** three a side: one real interior polaroid and two food cut-outs, evenly down each gutter */
-export const endingCollage: CollageTile[] = [
-  // left gutter
-  tile("polaroid", "about-counter", { side: "l", x: -1.5, y: 2, w: 14.5, r: -7, f: 0.18, phone: "top" }),
-  tile("card", "menu-espresso-martini", { side: "l", x: 12, y: 37, w: 11.5, r: 6, f: 0.28 }),
-  tile("card", "menu-eggs-on-toast", { side: "l", x: 1.5, y: 69, w: 12.5, r: -7, f: 0.22, phone: "bottom" }),
-  // right gutter
-  tile("card", "menu-aperol-spritz", { side: "r", x: 11.5, y: 4, w: 11.5, r: -6, f: 0.26, phone: "top" }),
-  tile("polaroid", "about-table", { side: "r", x: -1, y: 35, w: 14, r: 5, f: 0.18, phone: "bottom" }),
-  tile("card", "menu-focaccia", { side: "r", x: 11, y: 71, w: 12.5, r: -5, f: 0.3 }),
+/** one photo each side of the table (decorative) */
+export const endingPhotos = [
+  { ...image("about-detail-pendant"), alt: "" },
+  { ...image("about-detail-hands"), alt: "" },
 ];

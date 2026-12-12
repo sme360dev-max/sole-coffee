@@ -1,144 +1,32 @@
-import { Fragment, type CSSProperties } from "react";
-import localFont from "next/font/local";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { preload } from "react-dom";
 import { Picture } from "@/components/Picture";
+import { EndingTable } from "@/components/home/landing/EndingScene";
 import { FindMap } from "@/components/home/landing/FindMap";
-import { MenuTickets } from "@/components/home/landing/MenuTickets";
-import { Doodle } from "@/components/home/landing/Doodles";
-import { Beam, Frame, GoldDust } from "@/components/home/landing/HeroLuxe";
-import { HeroIntro } from "@/components/home/landing/HeroIntro";
-import { EndingCollage, EndingTable } from "@/components/home/landing/EndingScene";
+import { Frame } from "@/components/home/landing/HeroFrame";
 import { LandingMotion } from "@/components/home/landing/LandingMotion";
+import { MenuCards } from "@/components/home/landing/MenuCards";
 import { OpenStatus } from "@/components/home/landing/OpenStatus";
-import { ArrowIcon, PinIcon, Star } from "@/components/home/landing/Star";
-import { Emblem, Wordmark } from "@/components/home/landing/Wordmark";
+import { ArrowIcon } from "@/components/home/landing/ArrowIcon";
+import { Wordmark } from "@/components/home/landing/Wordmark";
 import { business, opening } from "@/lib/content";
-import { aboutStamps, heroBokeh, heroFloats, hoursLine, infoFacts, landingCopy as copy, menuCup, menuTickets, stickers, type Bokeh, type Float } from "@/lib/home-landing";
+import { endingPhotos, heroFloats, hoursLine, infoFacts, introLines, introPhotos, landingCopy as copy, menuTickets } from "@/lib/home-landing";
 import s from "./home-landing.module.css";
-
-/** the homepage's display face (Bricolage Grotesque, declared in home-landing.module.css) */
-const DISPLAY_FONT = "/home-landing/fonts/bricolage-landing-latin.woff2";
-
-// the handwritten labels over the big titles (homepage only), subset by scripts/build-fonts.mjs
-const script = localFont({
-  variable: "--font-script",
-  display: "swap",
-  src: [{ path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" }],
-  fallback: ["Georgia", "serif"],
-});
-
-/** the intro statement, word by word; the last three ("stay a while.") get the doodled underline */
-const introWords = copy.introStatement.split(" ");
-const UNDERLINED = 3;
 
 const vars = (values: Record<string, string | number>) => values as CSSProperties;
 
-/** the foil finish on both layers of the wordmark (the press filter and the sheen) */
+/** the foil finish on the wordmark (the press filter and the sheen) */
 const FOIL = { sheenClassName: s.sheen };
-/**
- * Once the "lights on" entrance has been seen this session (HeroIntro), the hero opens on its
- * final state: every entrance animation off, and the sheen's first sweep comes sooner.
- */
-const INTRO_SEEN_CSS = `${[s.dimmer, s.beam, s.dust, s.letter, s.floatIn, s.bokehIn, s.frameRail, s.frameLabel, s.status, s.heroFoot]
-  .map((c) => `.${c}`)
-  .join(",")},.${s.frameCorner} path,.${s.accentDoodle} path{animation:none!important}.${s.sheen}{animation-delay:.5s!important}`;
-/** the hero's own words for the marquee under it, so the two bands never repeat each other */
-const marqueeWords = [copy.badge[0], ...infoFacts.slice(0, 3)];
+/** the band under the hero: what the café does (the facts have their own row further down) */
+const bandWords = [copy.badge[0], ...business.offer];
 
-function FloatItem({ item, index }: { item: Float; index: number }) {
-  // drift away from the centre on the way out
-  const dx = item.x - 50;
-  const dy = item.y - 50;
-  const len = Math.hypot(dx, dy) || 1;
-  // only the sharp ones (between and in front of the letters) can be thrown
-  const sharp = item.layer !== "back";
-  return (
-    <div
-      className={s.float}
-      data-layer={item.layer}
-      data-phone={item.phone || undefined}
-      data-float={sharp ? "" : undefined}
-      data-drag={sharp ? "" : undefined}
-      style={vars({ "--x": item.x, "--y": item.y, "--w": item.w, "--d": item.d, "--r": `${item.r}deg`, "--bob": `${item.bob}px`, "--t": `${item.t}s`, "--n": index, "--ox": (dx / len).toFixed(3), "--oy": (dy / len).toFixed(3) })}
-    >
-      <div className={s.floatPar}>
-        <div className={s.floatBob}>
-          <div className={s.floatIn}>
-            <Picture image={item.image} sizes="(max-width: 699px) 22vw, 11vw" alt="" eager />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** a big out-of-focus piece at the hero's edge (depth of field), partly cropped by it */
-function BokehItem({ item, index }: { item: Bokeh; index: number }) {
-  return (
-    <div className={s.bokeh} data-side={item.side} aria-hidden="true" style={vars({ "--y": item.y, "--w": item.w, "--r": `${item.r}deg`, "--d": item.d, "--n": index })}>
-      <div className={s.bokehPar}>
-        <div className={s.bokehIn}>
-          <Picture image={item.image} sizes="(max-width: 699px) 30vw, 16vw" alt="" eager />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** a hero line, with the accent word ("soul") in yellow over a hand-drawn underline */
-function HeroLine({ line }: { line: string }) {
-  const at = line.toLowerCase().indexOf(copy.heroAccent.toLowerCase());
-  if (at < 0) return <span>{line}</span>;
-  const end = at + copy.heroAccent.length;
-  return (
-    <span>
-      {line.slice(0, at)}
-      <span className={s.accent}>
-        {line.slice(at, end)}
-        <Doodle name="underline" className={s.accentDoodle} reveal={false} />
-      </span>
-      {line.slice(end)}
-    </span>
-  );
-}
-
-/** a small tilted photo sticker that drifts with the scroll (LandingMotion: --sy, --sr) */
-function Sticker({ sticker, className }: { sticker: (typeof stickers)[keyof typeof stickers]; className: string }) {
-  return (
-    <div className={`${s.sticker} ${className}`} data-sticker={sticker.f} style={vars({ "--r": `${sticker.r}deg` })} aria-hidden="true">
-      <div className={s.stickerInner}>
-        <Picture image={sticker.image} sizes="160px" alt="" />
-      </div>
-    </div>
-  );
-}
-
-/** a big title's handwritten label, then its lines rising from a mask (data-reveal) */
-function ScriptLabel({ children, doodle }: { children: string; doodle?: React.ReactNode }) {
-  return (
-    <p className={s.script}>
-      {children}
-      {doodle}
-    </p>
-  );
-}
-function RiseLine({ children, i = 0 }: { children: React.ReactNode; i?: number }) {
-  return (
-    <span className={s.riseLine} style={vars({ "--l": i })}>
-      <span>{children}</span>
-    </span>
-  );
-}
-
-function MarqueeRun({ words }: { words: string[] }) {
+function BandRun() {
   return (
     <span className={s.run}>
-      {[0, 1, 2].map((rep) =>
-        words.map((word) => (
+      {[0, 1, 2].flatMap((rep) =>
+        bandWords.map((word) => (
           <span key={`${rep}-${word}`} className={s.runWord}>
             {word}
-            <Star className={s.runStar} />
           </span>
         )),
       )}
@@ -147,156 +35,96 @@ function MarqueeRun({ words }: { words: string[] }) {
 }
 
 export default function HomePage() {
-  preload(DISPLAY_FONT, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   const bookingLabel = opening.book === "list" ? "Join the opening list" : "Book a table";
+  const [charm, soul, place] = copy.heroLines;
 
   return (
-    <main id="main-content" tabIndex={-1} className={`${s.landing} ${script.variable}`} data-landing="">
-      <HeroIntro seenCss={INTRO_SEEN_CSS} />
+    <main id="main-content" tabIndex={-1} className={`${s.landing} editorial`} data-landing="">
       <LandingMotion />
 
       {/* 1 · hero */}
-      <section className={s.hero} data-hero="" data-loops="" data-testid="landing-hero" aria-labelledby="landing-title">
-        {/* the vignette and the pointer's warm light */}
-        <div className={s.vignette} aria-hidden="true" />
-        <div className={s.pointerLight} data-pointer-light="" aria-hidden="true" />
+      <section className={`${s.hero} on-red`} data-hero="" data-loops="" data-testid="landing-hero" aria-labelledby="landing-title">
         <Frame s={s} labels={copy.frameLabels} />
-        {/* "lights on": the hero starts nearly dark and brightens as the spotlight finds the letters */}
-        <div className={s.dimmer} aria-hidden="true" />
-        <OpenStatus className={s.status} testId="hero-status" />
-
-        {/* back to front: light pool, the spotlight, the wordmark, the gold dust, sharp floats,
-            the big floats, the depth-of-field beans */}
+        <OpenStatus className={s.status} testId="hero-status" lower />
         <div className={s.stage}>
-          <div className={s.pool} aria-hidden="true" />
-          <Beam s={s} />
-          <h1 id="landing-title" className={s.wordWrap} data-keep-clear="">
-            <Wordmark className={s.wordmark} letterClassName={s.letter} foil={FOIL} />
+          <h1 id="landing-title" className={s.wordWrap}>
+            <Wordmark className={s.wordmark} foil={FOIL} />
             <span className="sr-only"> Coffee House &amp; Bar, St Clair</span>
           </h1>
-          <GoldDust s={s} />
-          {heroFloats.map((item, i) => (
-            <FloatItem key={item.image.id} item={item} index={i} />
-          ))}
-          {heroBokeh.map((item, i) => (
-            <BokehItem key={item.image.id + item.side} item={item} index={i} />
+          {heroFloats.map((item) => (
+            <div key={item.image.id} className={s.float} style={vars({ "--x": item.x, "--y": item.y, "--w": item.w, "--r": `${item.r}deg`, "--bob": `${item.bob}px`, "--t": `${item.t}s` })}>
+              <div className={s.floatBob}>
+                <Picture image={item.image} sizes="(max-width: 699px) 18vw, 9vw" alt="" eager />
+              </div>
+            </div>
           ))}
         </div>
-
-
         <div className={s.heroFoot}>
-          <p className={s.heroLines} data-keep-clear="">
-            {copy.heroLines.map((line) => (
-              <HeroLine key={line} line={line} />
-            ))}
-          </p>
-          <div className={s.heroCtas} data-keep-clear="">
-            <Link href="/menu/" className={s.pillYellow} data-testid="hero-menu">Explore the menu</Link>
-            <Link href="/book/" className={s.pillOutline} data-testid="hero-book">{bookingLabel}</Link>
+          <p className={s.heroLine}>{place}</p>
+          <div className={s.ctas}>
+            <Link href="/menu/" className="cta" data-testid="hero-menu">Explore the menu</Link>
+            <Link href="/book/" className="cta cta--line" data-testid="hero-book">{bookingLabel}</Link>
           </div>
         </div>
       </section>
 
-      {/* 2 · marquee */}
-      <section id="landing-marquee" className={s.marquee} aria-label={marqueeWords.join(", ")}>
-        <div className={`${s.band} ${s.bandFront}`} data-loops="" data-marquee-band="" aria-hidden="true">
-          <div className={s.track} data-marquee="">
-            <MarqueeRun words={marqueeWords} />
-            <MarqueeRun words={marqueeWords} />
-          </div>
+      {/* 2 · the thin band */}
+      <section id="landing-marquee" className={s.band} data-loops="" aria-label={bandWords.join(", ")}>
+        <div className={s.track} aria-hidden="true">
+          <BandRun />
+          <BandRun />
         </div>
       </section>
 
       {/* 3 · intro */}
-      <section className={s.intro} aria-labelledby="landing-intro">
-        <Star className={s.introStar} />
+      <section className={`${s.wrap} ${s.intro}`} aria-labelledby="landing-intro">
         <div className={s.introCopy}>
-          <h2 id="landing-intro" className={s.statement} data-fill="" data-testid="intro-statement">
-            <span className="sr-only">{copy.introStatement}</span>
-            <span aria-hidden="true">
-              {introWords.slice(0, -UNDERLINED).map((word, i) => (
-                <Fragment key={i}>
-                  {i > 0 && " "}
-                  <span className={s.word} data-word="">{word}</span>
-                </Fragment>
-              ))}{" "}
-              {/* the closing words, underlined by hand once the fill reaches them */}
-              <span className={s.underlined}>
-                {introWords.slice(-UNDERLINED).map((word, i) => (
-                  <Fragment key={i}>
-                    {i > 0 && " "}
-                    <span className={s.word} data-word="">{word}</span>
-                  </Fragment>
-                ))}
-                <Doodle name="underline" className={s.underlineDoodle} reveal={false} />
-              </span>
-            </span>
+          <p className="kicker">{copy.badge[0]}</p>
+          <h2 id="landing-intro" className="headline" data-testid="intro-statement">
+            {charm} <em>{soul}</em>
           </h2>
-          <Doodle name="arrow" className={s.introArrow} />
+          <div className={s.introBody}>
+            {introLines.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+          <Link href="/about/" className={s.textLink}>
+            Our story <ArrowIcon className={s.arrow} />
+          </Link>
         </div>
-        <div className={s.stamps} data-reveal="">
-          {aboutStamps.map((stamp, i) => (
-            <figure key={stamp.image.id} className={s.stamp} style={vars({ "--i": i })}>
-              <div className={s.stampPaper}>
-                {stamp.image ? <Picture image={stamp.image} sizes="(max-width: 699px) 60vw, 22vw" /> : <span className={s.stampFallback}>{stamp.fallback}</span>}
-              </div>
-            </figure>
+        <div className={s.photos} data-reveal="">
+          {introPhotos.map((photo) => (
+            <div key={photo.id} className={s.photo}>
+              <Picture image={photo} sizes="(max-width: 699px) 56vw, 330px" />
+            </div>
           ))}
-          <Emblem className={s.stampEmblem} />
-          {/* in the stamps' free top-right corner (bottom-left on phones), clear of both stamps */}
-          <Sticker sticker={stickers.intro} className={s.stickerIntro} />
         </div>
       </section>
 
-      {/* 4 · menu highlights */}
-      <section className={s.menu} data-loops="" aria-labelledby="landing-menu">
-        <div className={s.titleBlock} data-reveal="">
-        <ScriptLabel>{copy.labels.menu}</ScriptLabel>
-        <h2 id="landing-menu" className={s.menuTitle}>
-          <RiseLine>{copy.menuTitle[0]}</RiseLine>
-          <span className={s.menuTitleSub}>
-            <Star className={s.menuStar} />
-            {copy.menuTitle[1]}
-            <span className={s.cupSlot} data-cup-slot="" aria-hidden="true">
-              <Picture image={menuCup} sizes="160px" alt="" />
-            </span>
-          </span>
-        </h2>
-        </div>
-        <MenuTickets tickets={menuTickets} />
-        <Link href="/menu/" className={s.pillCream} data-testid="full-menu">
-          See the full menu <ArrowIcon className={s.pillArrow} />
+      {/* 4 · menu preview */}
+      <section className={`${s.wrap} ${s.menu}`} aria-labelledby="landing-menu">
+        <p className="kicker">{copy.labels.menu}</p>
+        <h2 id="landing-menu" className="headline">{copy.menuTitle[0]}</h2>
+        <MenuCards items={menuTickets} />
+        <Link href="/menu/" className="cta cta--line" data-testid="full-menu">
+          See the full menu <ArrowIcon className={s.arrow} />
         </Link>
       </section>
 
       {/* 5 · info strip + find us */}
-      <section className={s.strip} data-loops="" aria-label="At a glance">
+      <section className={s.wrap} aria-label="At a glance">
         <ul className={s.facts}>
-          {infoFacts.map((fact, i) => (
-            <li key={fact}>
-              {i > 0 && <Star className={s.factStar} />}
-              <span>{fact}</span>
-            </li>
+          {infoFacts.map((fact) => (
+            <li key={fact}>{fact}</li>
           ))}
         </ul>
       </section>
 
-      <section className={s.find} aria-labelledby="landing-find">
-        <Sticker sticker={stickers.findBottom} className={s.stickerFindBottom} />
-        <div className={s.findLead}>
-          <Sticker sticker={stickers.findTop} className={s.stickerFindTop} />
-          <div className={`${s.titleBlock} ${s.titleBlockStart}`} data-reveal="">
-            <ScriptLabel doodle={<Doodle name="squiggle" className={s.squiggleDoodle} />}>{copy.labels.find}</ScriptLabel>
-            <h2 id="landing-find" className={s.findTitle}>
-              <RiseLine>
-                <PinIcon className={s.pin} />
-                Find us
-              </RiseLine>
-            </h2>
-          </div>
-          <FindMap href={business.mapsUrl} s={s} />
-        </div>
+      <section className={`${s.wrap} ${s.find}`} aria-labelledby="landing-find">
+        <FindMap href={business.mapsUrl} s={s} />
         <div className={s.findBody}>
+          <p className="kicker">{copy.labels.find}</p>
+          <h2 id="landing-find" className="headline">Find us</h2>
           <dl className={s.findList}>
             <div>
               <dt>Address</dt>
@@ -306,7 +134,7 @@ export default function HomePage() {
               <dt>Hours</dt>
               <dd>
                 {hoursLine}
-                <OpenStatus className={s.findStatus} testId="find-status" />
+                <OpenStatus className={s.findStatus} testId="find-status" lower />
               </dd>
             </div>
             <div>
@@ -316,31 +144,29 @@ export default function HomePage() {
               </dd>
             </div>
           </dl>
-          <div className={s.findCtas}>
-            <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" className={s.pillYellow} data-testid="directions">Get directions</a>
-            <Link href="/visit/" className={s.textLink}>Visit page <ArrowIcon className={s.pillArrow} /></Link>
+          <div className={s.ctas}>
+            <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" className="cta" data-testid="directions">Get directions</a>
+            <Link href="/visit/" className={s.textLink}>Visit page <ArrowIcon className={s.arrow} /></Link>
           </div>
         </div>
       </section>
 
-      {/* 6 · booking: the ending scene */}
-      <section className={s.booking} data-ending="" aria-labelledby="landing-booking">
-        <div className={s.heroTexture} aria-hidden="true" />
-        <div className={s.endGlow} aria-hidden="true" />
-        <EndingCollage s={s} />
-        <div className={s.titleBlock} data-reveal="">
-          <ScriptLabel doodle={<Doodle name="heart" className={s.heartDoodle} />}>{copy.labels.booking}</ScriptLabel>
-          <h2 id="landing-booking" className={s.bookingTitle}>
-            <RiseLine>{copy.bookingTitle[0]}</RiseLine>
-            <RiseLine i={1}>{copy.bookingTitle[1]}</RiseLine>
-          </h2>
+      {/* 6 · booking: the ending */}
+      <section className={`${s.booking} on-red`} data-ending="" aria-labelledby="landing-booking">
+        <div className={s.wrap}>
+          <p className="kicker">{copy.labels.booking}</p>
+          <h2 id="landing-booking" className="headline">{copy.bookingTitle.join(" ")}</h2>
+          <div className={s.scene} data-reveal="">
+            <Picture image={endingPhotos[0]} sizes="(max-width: 699px) 44vw, 250px" className={s.side} alt="" />
+            <EndingTable s={s} />
+            <Picture image={endingPhotos[1]} sizes="(max-width: 699px) 80vw, 460px" className={s.side} alt="" />
+          </div>
+          <div className={s.ctas}>
+            <Link href="/book/" className="cta" data-testid="booking-book">{opening.book === "list" ? bookingLabel : copy.quickBook}</Link>
+            <Link href="/book/?type=function" className="cta cta--line" data-testid="booking-functions">Functions</Link>
+          </div>
+          <OpenStatus className={s.bookingStatus} testId="booking-status" lower />
         </div>
-        <EndingTable s={s} />
-        <div className={s.bookingCtas}>
-          <Link href="/book/" className={s.pillYellow} data-testid="booking-book">{opening.book === "list" ? bookingLabel : copy.quickBook}</Link>
-          <Link href="/book/?type=function" className={s.pillOutline} data-testid="booking-functions">Functions</Link>
-        </div>
-        <OpenStatus className={s.bookingStatus} testId="booking-status" lower />
       </section>
     </main>
   );

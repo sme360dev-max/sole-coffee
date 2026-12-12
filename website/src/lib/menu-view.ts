@@ -5,7 +5,7 @@
 import type { MenuItem } from "@/lib/content";
 
 export const SORTS = [
-  ["recommended", "Recommended"],
+  ["recommended", "Menu order"],
   ["price-asc", "Price: low to high"],
   ["price-desc", "Price: high to low"],
   ["az", "A–Z"],
@@ -38,30 +38,31 @@ export function viewToSearch(view: MenuView): string {
   return text ? `?${text}` : "";
 }
 
-/** Grouped by category only with "Recommended" and no search; otherwise one flat list. */
+/** Grouped by category only in menu order and no search; otherwise one flat list. */
 export const isGrouped = (view: MenuView) => view.sort === "recommended" && view.q.trim() === "";
 
+const searchText = (text: string) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
 export function matches(item: MenuItem, query: string): boolean {
-  const q = query.trim().toLowerCase();
-  if (!q) return true;
-  return `${item.name} ${item.description} ${item.tabLabel}`.toLowerCase().includes(q);
+  const q = searchText(query.trim());
+  if (!q) return query.trim().length === 0;
+  return searchText(`${item.name} ${item.description} ${item.section} ${item.tabLabel}`).includes(q);
 }
 
 export function sortItems(items: MenuItem[], sort: Sort): MenuItem[] {
   const list = [...items];
-  if (sort === "price-asc") list.sort((a, b) => a.price - b.price || a.name.localeCompare(b.name));
-  else if (sort === "price-desc") list.sort((a, b) => b.price - a.price || a.name.localeCompare(b.name));
-  else if (sort === "az") list.sort((a, b) => a.name.localeCompare(b.name));
+  if (sort === "price-asc") list.sort((a, b) => a.price - b.price || a.name.localeCompare(b.name, "en-AU"));
+  else if (sort === "price-desc") list.sort((a, b) => b.price - a.price || a.name.localeCompare(b.name, "en-AU"));
+  else if (sort === "az") list.sort((a, b) => a.name.localeCompare(b.name, "en-AU"));
   return list;
 }
 
 /** Split text around the query so the matching parts can be highlighted. */
 export function highlightParts(text: string, query: string): Array<{ text: string; hit: boolean }> {
-  const q = query.trim();
-  if (!q) return [{ text, hit: false }];
+  const needle = searchText(query.trim());
+  if (!needle) return [{ text, hit: false }];
   const parts: Array<{ text: string; hit: boolean }> = [];
-  const lower = text.toLowerCase();
-  const needle = q.toLowerCase();
+  const lower = searchText(text);
   let from = 0;
   for (let at = lower.indexOf(needle); at !== -1; at = lower.indexOf(needle, from)) {
     if (at > from) parts.push({ text: text.slice(from, at), hit: false });

@@ -89,6 +89,7 @@ const siteSchema = z.object({
   hero: z.object({ headline: z.string(), accent: z.string(), ctas: z.array(link).length(2) }),
   moments: z.array(z.object({ key: z.string(), label: z.string(), line: z.string() })).length(4),
   menu: z.object({
+    intro: z.object({ kicker: z.string(), headline: z.tuple([z.string(), z.string()]), line: z.string() }),
     kicker: z.string(),
     title: z.string(),
     sub: z.string(),

@@ -2,21 +2,19 @@ import { findMap } from "@/lib/home-landing";
 
 /**
  * Find us: the Visit page's illustrated St Clair map (the same OpenStreetMap drawing,
- * content/map-stclair.json), cropped round the café and recoloured for the homepage:
- * cream lines on wine and a yellow pin. When it comes into view the streets draw in
- * (stroke-dashoffset), then the pin drops on 408 Cheltenham Parade. The whole map opens
+ * src/data/map-stclair.json), cropped round the café: red streets on cream. The whole map opens
  * the directions in Google Maps.
  */
 export function FindMap({ href, s }: { href: string; s: Record<string, string> }) {
   const { pin } = findMap;
   return (
-    <a className={s.map} href={href} target="_blank" rel="noopener noreferrer" aria-label="Directions to ŚOLE in Google Maps (opens in a new tab)" data-reveal="" data-testid="find-map">
+    <a className={s.map} href={href} target="_blank" rel="noopener noreferrer" aria-label="Directions to ŚOLE in Google Maps (opens in a new tab)" data-testid="find-map">
       <svg className={s.mapSvg} viewBox={findMap.viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path className={s.mapMinor} d={findMap.minor} pathLength={1} />
+        <path className={s.mapMinor} d={findMap.minor} />
         <path className={s.mapRail} d={findMap.rail} />
         <g className={s.mapMajor}>
           {findMap.major.map((d, i) => (
-            <path key={i} d={d} pathLength={1} />
+            <path key={i} d={d} />
           ))}
         </g>
         {findMap.labels.map((l) => (

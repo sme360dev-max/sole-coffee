@@ -11,7 +11,7 @@ import { CartButton } from "@/components/CartButton";
 import { RoundMark } from "@/components/graphic/RoundMark";
 import { Picture } from "@/components/Picture";
 import { LangSwitch } from "@/components/LangSwitch";
-import { useTk } from "@/lib/i18n";
+import { SPANISH_ON, useTk } from "@/lib/i18n";
 
 const isCurrent = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname === href.slice(0, -1));
 
@@ -196,7 +196,7 @@ export function Nav() {
             </span>
           </nav>
           <div className="nav-end">
-            <LangSwitch className="nav-lang" />
+            {SPANISH_ON && <LangSwitch className="nav-lang" />}
             {opening.shop && <CartButton />}
             <AccountMenu />
             <Link href="/book/" className="nav-book" data-testid="nav-book">
@@ -268,7 +268,7 @@ function Sheet({ onClose }: { onClose: () => void }) {
         ))}
       </ul>
       <div className="sheet-foot">
-        <LangSwitch className="sheet-lang" />
+        {SPANISH_ON && <LangSwitch className="sheet-lang" />}
         <Link href={session ? "/account/" : "/login/"} className="sheet-small" onClick={onClose}>
           {session ? "Your account" : "Sign in"}
         </Link>
