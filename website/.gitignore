@@ -32,4 +32,3 @@ scripts/ai-src/
 
 # from the front-end repo: local helper scripts
 scripts/_*.mjs
-.env*

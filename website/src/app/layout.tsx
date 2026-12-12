@@ -68,15 +68,6 @@ const marker = localFont({
   fallback: ["Comic Sans MS", "cursive"],
 });
 
-// the small italic line above the headlines (homepage, menu)
-const instrument = localFont({
-  variable: "--font-instrument",
-  display: "swap",
-  preload: false,
-  src: [{ path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" }],
-  fallback: ["Georgia", "serif"],
-});
-
 /** the picture for shared links: the café's own (the admin), else the gold lockup */
 const shareImage = cmsImage("og");
 const og = shareImage
@@ -131,7 +122,7 @@ const jsonLd = hasDemoContent
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-AU" className={`${cormorant.variable} ${cormorantText.variable} ${jost.variable} ${jostMedium.variable} ${oswald.variable} ${marker.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="en-AU" className={`${cormorant.variable} ${cormorantText.variable} ${jost.variable} ${jostMedium.variable} ${oswald.variable} ${marker.variable}`} suppressHydrationWarning>
       <body>
         <div id="top" />
         <Nav />

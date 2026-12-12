@@ -53,11 +53,6 @@
     }
   ],
   "menu": {
-    "intro": {
-      "kicker": "Our menu",
-      "headline": ["Coffee, brunch &", "a\u00a0little something sweet."],
-      "line": "Coffee, breakfast, artisan focaccias and something to share."
-    },
     "kicker": "THE MENU",
     "title": "Coffee to cocktails.",
     "sub": "Coffee · Brunch · Deli · Bar",
@@ -237,7 +232,7 @@
   },
   "nav": {
     "menuButton": "Menu",
-    "book": "Book a table",
+    "book": "Book",
     "lang": "EN"
   }
 }

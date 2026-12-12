@@ -1461,23 +1461,3 @@ html[data-lang-fade="out"] .nav-links {
     grid-template-columns: 1fr 1fr;
   }
 }
-
-/* ── the shared nav, on the editorial pages (homepage, menu): a cream bar, dark type, the booking button in red ── */
-body:has(main.editorial) { background: var(--page); }
-body:has(main.editorial) .nav { background: var(--page); color: var(--ink); box-shadow: 0 1px 0 var(--red-rule); }
-body:has(main.editorial) .nav::before { border-color: var(--red-rule); background: rgb(245 236 224 / 0.97); box-shadow: 0 10px 30px -18px rgb(74 13 24 / 0.45); }
-body:has(main.editorial) .nav .nav-beam { display: none; }
-body:has(main.editorial) .nav .nav-link { color: var(--ink); opacity: 0.8; }
-body:has(main.editorial) .nav .nav-link:is(:hover, :focus-visible, [data-lit], [aria-current="page"]) { color: var(--red); opacity: 1; }
-body:has(main.editorial) .nav :is(.nav-logo, .nav-menu-btn) { color: var(--red); }
-body:has(main.editorial) .nav :is(.nav-lang, .lang-btn, .cart-btn, .account, .account-signin) { color: var(--ink); }
-body:has(main.editorial) .nav .nav-book {
-  background: var(--red);
-  color: var(--page);
-  white-space: nowrap;
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-body:has(main.editorial) .nav .nav-book:hover { background: var(--red-deep); }
-body:has(main.editorial) .nav .nav-book:focus-visible { outline-color: var(--red); }
