@@ -201,6 +201,33 @@ html:has(main.spot--stage) .nav-links {
   object-fit: contain;
   background: #f3ede2;
 }
+.nav-pv-crew {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  padding-bottom: 14px;
+  background: radial-gradient(ellipse 60% 70% at 50% 100%, rgb(255 226 184 / 0.18), rgb(255 226 184 / 0));
+}
+.nav-pv-crew picture {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: auto;
+}
+.nav-pv-crew img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nav-pv-table {
+  position: absolute;
+  left: 15%;
+  bottom: 4px;
+  width: 70%;
+}
 .nav-pv-card {
   position: absolute;
   inset: 10px 14px;
@@ -398,13 +425,6 @@ html:has(main.spot--stage) .nav-links {
   gap: 0.2rem;
   margin-top: auto;
   padding-top: 1.6rem;
-}
-.sheet-foot .sheet-book {
-  justify-self: start;
-  margin-bottom: 0.6rem;
-  border-color: var(--page);
-  background: var(--page);
-  color: var(--red);
 }
 .sheet-small {
   display: inline-flex;
@@ -1363,6 +1383,15 @@ html[data-lang-fade="out"] .nav-links {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--burgundy-deep);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  pointer-events: none;
+}
+.nav[data-glass] .nav-book {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 .nav-book:hover {
   background: var(--gold-light);
@@ -1382,7 +1411,8 @@ html[data-lang-fade="out"] .nav-links {
 @media (prefers-reduced-motion: reduce) {
   .nav::before,
   .nav .nav-inner,
-  .nav .nav-logo {
+  .nav .nav-logo,
+  .nav-book {
     transition: none;
   }
 }
@@ -1445,6 +1475,9 @@ body:has(main.editorial) .nav .nav-book {
   background: var(--red);
   color: var(--page);
   white-space: nowrap;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 body:has(main.editorial) .nav .nav-book:hover { background: var(--red-deep); }
 body:has(main.editorial) .nav .nav-book:focus-visible { outline-color: var(--red); }

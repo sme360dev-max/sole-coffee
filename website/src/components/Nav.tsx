@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { business, clipImages, image, opening, site } from "@/lib/content";
+import { business, clipImages, crew, image, opening, site } from "@/lib/content";
 import { NAV_MAIN } from "@/lib/nav";
 import { useSession } from "@/lib/auth";
 import { AccountMenu } from "@/components/AccountMenu";
@@ -26,6 +26,18 @@ function Preview({ href }: { href: string }) {
   switch (href) {
     case "/menu/":
       return <Picture image={image("niche-espresso")} sizes={sizes} alt="" imgClassName="nav-pv-img nav-pv-img--dish" />;
+    case "/book/":
+      return (
+        <span className="nav-pv-crew">
+          {(["burgundy", "sand", "terracotta"] as const).map((who) => (
+            <Picture key={who} image={crew(who, "stand")} sizes="60px" alt="" />
+          ))}
+          <svg className="nav-pv-table" viewBox="0 0 200 40" aria-hidden="true">
+            <ellipse cx="100" cy="12" rx="80" ry="10" fill="#ece6dd" />
+            <path d="M96 20h8l2 18h-12z" fill="#9a7a4a" />
+          </svg>
+        </span>
+      );
     case "/society/":
       return (
         <span className="nav-pv-card">
@@ -256,9 +268,6 @@ function Sheet({ onClose }: { onClose: () => void }) {
         ))}
       </ul>
       <div className="sheet-foot">
-        <Link href="/book/" className="cta on-red sheet-book" onClick={onClose} data-testid="sheet-book">
-          {site.nav.book}
-        </Link>
         {SPANISH_ON && <LangSwitch className="sheet-lang" />}
         <Link href={session ? "/account/" : "/login/"} className="sheet-small" onClick={onClose}>
           {session ? "Your account" : "Sign in"}

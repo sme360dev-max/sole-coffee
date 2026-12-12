@@ -194,15 +194,12 @@ export function MenuApp({ groups, wordmark }: { groups: MenuGroup[]; wordmark: R
     if (row && link && row.scrollWidth > row.clientWidth) row.scrollTo({ left: link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
   }, [current]);
 
-  /** Bring the book's top just below the nav, only when it is out of view or the search row is cut by the nav. */
+  /** Bring the book's top just below the nav, only when it is out of view (a page turn never scrolls otherwise). */
   function alignBook() {
     const stage = stageRef.current;
     if (!stage) return;
     const top = stage.getBoundingClientRect().top;
-    // the search row half under the nav counts too: then the book moves up and the row goes out of sight
-    const toolbar = stage.closest(".menu-explorer")?.querySelector(".menu-toolbar");
-    const cut = !!toolbar && toolbar.getBoundingClientRect().top < NAV_CLEAR - 8;
-    if (!cut && top >= NAV_CLEAR - 1 && top <= window.innerHeight * 0.6) return;
+    if (top >= NAV_CLEAR - 1 && top <= window.innerHeight * 0.6) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: top + window.scrollY - NAV_CLEAR, behavior: still ? "instant" : "smooth" });
   }
