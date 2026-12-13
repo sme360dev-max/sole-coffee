@@ -5,7 +5,7 @@
  * (and any new name or description) from the admin.
  */
 import realMenu from "@/data/real-menu.json";
-import { type MenuItem, menuItem, printPrice, slugify } from "@/lib/content";
+import { type MenuItem, menuItem, printPrice, slugify, winePrice } from "@/lib/content";
 
 type RawItem = { name: string; order?: string; price?: number; desc?: string; tags?: string[]; addons?: string; icon?: string; sizes?: Record<string, number> };
 type RawWine = { name: string; glass?: number | null; bottle?: number | null };
@@ -78,7 +78,7 @@ export function pageOf(hash: string): number {
   return slug ? Math.max(0, pageSlugs.indexOf(ALIASES[slug] ?? slug)) : 0;
 }
 
-export { printPrice };
+export { printPrice, winePrice };
 
 /* ───────────── search ───────────── */
 

@@ -230,6 +230,8 @@ export function formatPrice(amount: number): string {
 }
 /** Like the printed menu: one decimal. */
 export const printPrice = (amount: number): string => `$${amount.toFixed(1)}`;
+/** The wine list prints whole dollars: $42, not $42.0. */
+export const winePrice = (amount: number): string => (Number.isInteger(amount) ? `$${amount}` : printPrice(amount));
 
 export function image(id: string): ImageAsset {
   const own = cmsImage(id);

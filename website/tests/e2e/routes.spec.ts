@@ -162,7 +162,7 @@ test("the footer on deep burgundy: the mark, the motto and the place; Explore an
   // a paper grain over the burgundy, about 5%
   expect(await footer.locator(".ft-grain").evaluate((el) => Number(getComputedStyle(el).opacity))).toBeCloseTo(0.05, 2);
   await expect(footer.locator(".ft-small")).toHaveText(/^© 2026 ŚOLE Coffee House & Bar · Terms · Privacy$/);
-  await expect(page.getByTestId("footer-demo-note")).toHaveText("Demo: prices & details are placeholders");
+  await expect(page.getByTestId("footer-demo-note")).toHaveCount(0);
   await page.getByTestId("back-to-top").click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
@@ -197,6 +197,6 @@ test("a demo with placeholders: noindex, no structured data, a robots.txt that d
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toMatch(/User-Agent: \*/i);
   expect(robots).toMatch(/Disallow: \/\s*$/m);
-  // the footer says so, in small grey text, on every page
-  await expect(page.getByTestId("footer-demo-note")).toHaveText("Demo: prices & details are placeholders");
+  // the footer carries no demo note
+  await expect(page.getByTestId("footer-demo-note")).toHaveCount(0);
 });

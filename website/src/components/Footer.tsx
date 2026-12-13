@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { business, hasDemoContent, site } from "@/lib/content";
+import { business, site } from "@/lib/content";
 import { adelaideNow, daysOf, openState } from "@/lib/hours";
-import { DEMO_NOTE_ID, Demo } from "@/components/Demo";
+import { Demo } from "@/components/Demo";
 import { IconInstagram } from "@/components/Icons";
 import { RoundMark } from "@/components/graphic/RoundMark";
 
@@ -26,7 +26,7 @@ const reducedMotion = {
  * width: the ŚOLE mark large, the motto big in the serif, "St Clair" small. Top right,
  * two columns: Explore, and Visit (hours, the live open/closed line in Adelaide time, Instagram,
  * directions). Then a full-bleed band: the real shop at St Clair Village, painted. Then
- * the small print and back to top, and the demo note. Brass small-caps headings, cream links
+ * the small print and back to top. Brass small-caps headings, cream links
  * whose underline draws in on hover; nothing else moves. Phones: the mark block, Explore and Visit
  * side by side, the band, the small print stacked.
  */
@@ -154,15 +154,7 @@ export function Footer() {
             {f.backToTop}
           </button>
         </div>
-        {hasDemoContent && (
-          <p className="ft-demo" data-testid="footer-demo-note">
-            {f.demo}
-          </p>
-        )}
       </div>
-      <p id={DEMO_NOTE_ID} className="sr-only">
-        Sample information
-      </p>
     </footer>
   );
 }

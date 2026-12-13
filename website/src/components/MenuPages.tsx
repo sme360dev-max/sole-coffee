@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { business } from "@/lib/content";
-import { type BookItem, type BookPage, type BookSection, footnotes, journey, legend, printPrice, wineKey } from "@/lib/menu-book";
+import { type BookItem, type BookPage, type BookSection, footnotes, journey, legend, printPrice, wineKey, winePrice } from "@/lib/menu-book";
 import { AddButton } from "@/components/AddButton";
 import { LivePrice } from "@/components/LivePrice";
 
@@ -80,7 +80,7 @@ function DeliLine({ item, onOpen, number = 1, found }: LineProps) {
 }
 
 function Wine({ section, found }: { section: BookSection; found: string }) {
-  const price = (amount?: number | null) => (typeof amount === "number" ? printPrice(amount) : "");
+  const price = (amount?: number | null) => (typeof amount === "number" ? winePrice(amount) : "");
   return (
     <table className="pm-wine">
       <caption className="sr-only">{section.title}</caption>

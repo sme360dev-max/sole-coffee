@@ -395,7 +395,7 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
             {error("platters")}
           </div>
         )}
-        <p className="pg-quiet">Demo pricing, from the sample menu prices; your quote may differ.</p>
+        <p className="pg-quiet">Your quote may differ.</p>
         {kind === "function" && (
           <p className="bk-quiet-line" data-testid="suggest-catering">
             Hosting at home instead?{" "}

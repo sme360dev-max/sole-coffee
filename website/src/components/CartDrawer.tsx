@@ -189,7 +189,7 @@ export function CartDrawer() {
                   ? soldOut.length > 0
                     ? "Remove what is sold out to place the order."
                     : "Paid at the counter. Each order adds one stamp to your ŚOLE Society card."
-                  : "Sample prices. A demo order adds one stamp to your ŚOLE Society card."}
+                  : "A demo order adds one stamp to your ŚOLE Society card."}
               </p>
             </div>
           </>

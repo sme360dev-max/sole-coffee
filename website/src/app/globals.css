@@ -249,7 +249,7 @@ hr {
   text-decoration-color: currentColor;
 }
 
-/* a placeholder value: a thin dotted gold underline, described as "Sample information" */
+/* a placeholder value: a thin dotted gold underline */
 .demo-value {
   text-decoration: underline dotted var(--gold-deep);
   text-decoration-thickness: 1px;
