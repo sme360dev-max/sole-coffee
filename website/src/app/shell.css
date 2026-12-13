@@ -603,6 +603,7 @@ html:has(main.spot--stage) .nav-links {
 }
 .ft-motto span {
   display: block;
+  white-space: nowrap;
 }
 .ft-hours {
   margin-top: 6px;

@@ -492,8 +492,9 @@
 .marquee {
   position: relative;
   z-index: 2;
-  height: clamp(170px, 17vw, 250px);
-  margin-block: clamp(-30px, -2vw, -10px) 0;
+  /* the band's own height, what its 4deg tilt adds across the screen (tan 4deg = 0.07), and
+     clear space above and below: the whole band shows at any width */
+  height: calc(clamp(58px, 6vw, 92px) + 7vw + clamp(56px, 4.6vw, 90px));
   overflow: clip;
   background: var(--wine);
 }
@@ -890,13 +891,13 @@
   padding: 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(1.15rem, 2.3vw, 2.1rem);
+  font-size: clamp(1.15rem, 1.75vw, 2.1rem);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
 }
 .facts li { display: inline-flex; align-items: center; }
-.factStar { width: 0.75em; height: 0.75em; margin-inline: clamp(0.7rem, 1.6vw, 1.4rem); color: var(--yellow); }
+.factStar { width: 0.75em; height: 0.75em; margin-inline: clamp(0.6rem, 1.1vw, 1.4rem); color: var(--yellow); }
 
 /* ═════════ 6 · booking: the ending ═════════ */
 /* the hero's wine and its faint ✱ field, a warm glow behind a real reserved table,
@@ -1053,7 +1054,8 @@
   .frameLabel { padding-inline: 8px calc(8px - 0.3em); }
   .frame [data-phone-hide], .dust [data-phone-hide] { display: none; }
   .stage { margin-block: 0.6rem 0; height: calc(var(--W) * 0.92); }
-  .wordWrap { inset: 0 -2%; margin-block: auto; height: fit-content; }
+  .wordWrap { inset: 0 3%; margin-block: auto; height: fit-content; }
+  .float { top: calc(var(--yp) * 1%); }
   .float:not([data-phone]) { display: none; }
   .heroFoot {
     position: static;
@@ -1072,9 +1074,11 @@
   .stamp:nth-child(1) { justify-self: start; }
   .stamp:nth-child(2) { justify-self: end; margin-block-start: -22%; }
   .introStar { width: 22px; height: 22px; }
-  .facts { flex-direction: column; }
-  .facts li { flex-direction: column; }
-  .factStar { margin: 0.35rem 0 0.45rem; width: 0.6em; height: 0.6em; }
+  /* two columns, the odd last one centred under them */
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; font-size: clamp(0.82rem, 4.1vw, 1.15rem); line-height: 1.15; }
+  .facts li { justify-content: center; }
+  .facts li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .factStar { display: none; }
   .sticker { width: 92px; }
   /* phones: down by the stamps, clear of the statement */
   .stickerIntro { top: auto; right: auto; left: 2%; bottom: 2%; width: 92px; }

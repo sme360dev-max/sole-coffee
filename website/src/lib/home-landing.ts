@@ -7,7 +7,8 @@
 import { z } from "zod";
 import homeJson from "@/data/home.json";
 import landingImages from "@/data/home-landing-images.json";
-import { business, menuItems, printPrice, site, type ImageAsset } from "@/lib/content";
+import realMenu from "@/data/real-menu.json";
+import { business, image, menuItems, printPrice, site, type ImageAsset } from "@/lib/content";
 import { cmsImage, withCms } from "@/lib/cms";
 import { daysOf } from "@/lib/hours";
 
@@ -32,10 +33,10 @@ export const menuCup = landingImage("hero-cappuccino", "");
  *  - front: in front of everything, larger, faster in the parallax.
  * x/y place the centre (% of the stage), w is the width (% of the stage), d the depth (pointer
  * parallax and scroll drift), r the resting turn, bob the idle float (px) and t its loop (s).
- * `phone: false` hides it on phones. Only the sharp ones (mid, front) can be thrown.
+ * `phone: false` hides it on phones; `phoneY` is its y there (clear of the letters). Only the sharp ones (mid, front) can be thrown.
  */
 export type FloatLayer = "back" | "mid" | "front";
-export type Float = { image: ImageAsset; layer: FloatLayer; x: number; y: number; w: number; d: number; r: number; bob: number; t: number; phone: boolean };
+export type Float = { image: ImageAsset; layer: FloatLayer; x: number; y: number; w: number; d: number; r: number; bob: number; t: number; phone: boolean; phoneY?: number };
 
 const float = (id: LandingImageId, layer: FloatLayer, rest: Omit<Float, "image" | "layer">): Float => ({ image: landingImage(id, ""), layer, ...rest });
 
@@ -43,8 +44,8 @@ export const heroFloats: Float[] = [
   float("float-bean-1", "mid", { x: 29, y: 7, w: 6.2, d: 1.2, r: -18, bob: 12, t: 7.2, phone: true }),
   float("float-orange", "mid", { x: 73, y: 8, w: 9.5, d: 1.1, r: 14, bob: 10, t: 8.4, phone: true }),
   float("float-bean-2", "mid", { x: 54, y: 82, w: 5.4, d: 1.3, r: 24, bob: 14, t: 6.9, phone: true }),
-  float("float-mini-croissant", "front", { x: 9, y: 70, w: 13, d: 2.3, r: -8, bob: 9, t: 9.1, phone: true }),
-  float("float-cannoli", "front", { x: 87, y: 72, w: 13.5, d: 2.5, r: 10, bob: 11, t: 7.8, phone: true }),
+  float("float-mini-croissant", "front", { x: 9, y: 70, w: 13, d: 2.3, r: -8, bob: 9, t: 9.1, phone: true, phoneY: 86 }),
+  float("float-cannoli", "front", { x: 87, y: 72, w: 13.5, d: 2.5, r: 10, bob: 11, t: 7.8, phone: true, phoneY: 88 }),
 ];
 
 /**
@@ -100,13 +101,19 @@ const everyDay = business.hours.value.length === 1 && daysOf(row.days).length ==
 const village = business.address.value.split(",")[0];
 const parking = site.visit.findUs.value.find((line) => /parking/i.test(line));
 
+/** "Kitchen closes at 3pm" on the printed menu → "3pm" */
+const kitchenCloses = realMenu.footnotes.kitchen.match(/\d[\d:]*\s?[ap]m/i)?.[0];
+
 export const infoFacts = [
   everyDay ? "Open 7 days" : row.days,
   `${shortTime(row.open)}–${shortTime(row.close)}`,
+  ...(kitchenCloses ? [`Kitchen until ${kitchenCloses}`] : []),
   village,
   // stated on the site (Visit, from the client): parking in the village car park
   ...(parking ? ["Parking right outside"] : []),
 ];
+/** the marquee's facts: the days, the hours and the place */
+export const marqueeFacts = [infoFacts[0], infoFacts[1], village];
 
 const pair = z.tuple([z.string(), z.string()]);
 const homeSchema = z.object({
@@ -152,15 +159,17 @@ export type CollageTile = {
 };
 
 const tile = (kind: CollageTile["kind"], id: LandingImageId, rest: Omit<CollageTile, "kind" | "image">): CollageTile => ({ kind, image: landingImage(id, ""), ...rest });
+/** a polaroid of one of the site's other photos (images.json) */
+const photo = (id: string, rest: Omit<CollageTile, "kind" | "image">): CollageTile => ({ kind: "polaroid", image: image(id), ...rest });
 
-/** three a side: one real interior polaroid and two food cut-outs, evenly down each gutter */
+/** three a side: two polaroids and a food cut-out, evenly down each gutter */
 export const endingCollage: CollageTile[] = [
   // left gutter
   tile("polaroid", "about-counter", { side: "l", x: -1.5, y: 2, w: 14.5, r: -7, f: 0.18, phone: "top" }),
-  tile("card", "menu-espresso-martini", { side: "l", x: 12, y: 37, w: 11.5, r: 6, f: 0.28 }),
+  photo("about-detail-pendant", { side: "l", x: 12, y: 37, w: 11.5, r: 6, f: 0.28 }),
   tile("card", "menu-eggs-on-toast", { side: "l", x: 1.5, y: 69, w: 12.5, r: -7, f: 0.22, phone: "bottom" }),
   // right gutter
-  tile("card", "menu-aperol-spritz", { side: "r", x: 11.5, y: 4, w: 11.5, r: -6, f: 0.26, phone: "top" }),
+  photo("about-detail-counter", { side: "r", x: 11.5, y: 4, w: 11.5, r: -6, f: 0.26, phone: "top" }),
   tile("polaroid", "about-table", { side: "r", x: -1, y: 35, w: 14, r: 5, f: 0.18, phone: "bottom" }),
   tile("card", "menu-focaccia", { side: "r", x: 11, y: 71, w: 12.5, r: -5, f: 0.3 }),
 ];

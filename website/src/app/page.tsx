@@ -13,7 +13,7 @@ import { OpenStatus } from "@/components/home/landing/OpenStatus";
 import { ArrowIcon, Star } from "@/components/home/landing/Star";
 import { Emblem, Wordmark } from "@/components/home/landing/Wordmark";
 import { opening } from "@/lib/content";
-import { aboutStamps, heroBokeh, heroFloats, infoFacts, landingCopy as copy, menuCup, menuTickets, stickers, type Bokeh, type Float } from "@/lib/home-landing";
+import { aboutStamps, heroBokeh, heroFloats, infoFacts, landingCopy as copy, marqueeFacts, menuCup, menuTickets, stickers, type Bokeh, type Float } from "@/lib/home-landing";
 import s from "./home-landing.module.css";
 
 /** the homepage's display face (Bricolage Grotesque, declared in home-landing.module.css) */
@@ -43,7 +43,7 @@ const INTRO_SEEN_CSS = `${[s.dimmer, s.beam, s.dust, s.letter, s.floatIn, s.boke
   .map((c) => `.${c}`)
   .join(",")},.${s.frameCorner} path,.${s.accentDoodle} path{animation:none!important}.${s.sheen}{animation-delay:.5s!important}`;
 /** the hero's own words for the marquee under it, so the two bands never repeat each other */
-const marqueeWords = [copy.badge[0], ...infoFacts.slice(0, 3)];
+const marqueeWords = [copy.badge[0], ...marqueeFacts];
 
 function FloatItem({ item, index }: { item: Float; index: number }) {
   // drift away from the centre on the way out
@@ -59,7 +59,7 @@ function FloatItem({ item, index }: { item: Float; index: number }) {
       data-phone={item.phone || undefined}
       data-float={sharp ? "" : undefined}
       data-drag={sharp ? "" : undefined}
-      style={vars({ "--x": item.x, "--y": item.y, "--w": item.w, "--d": item.d, "--r": `${item.r}deg`, "--bob": `${item.bob}px`, "--t": `${item.t}s`, "--n": index, "--ox": (dx / len).toFixed(3), "--oy": (dy / len).toFixed(3) })}
+      style={vars({ "--x": item.x, "--y": item.y, "--yp": item.phoneY ?? item.y, "--w": item.w, "--d": item.d, "--r": `${item.r}deg`, "--bob": `${item.bob}px`, "--t": `${item.t}s`, "--n": index, "--ox": (dx / len).toFixed(3), "--oy": (dy / len).toFixed(3) })}
     >
       <div className={s.floatPar}>
         <div className={s.floatBob}>
