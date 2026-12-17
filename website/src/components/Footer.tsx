@@ -1,158 +1,71 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { business, site } from "@/lib/content";
-import { adelaideNow, daysOf, openState } from "@/lib/hours";
+import { adelaideNow, openState } from "@/lib/hours";
 import { Demo } from "@/components/Demo";
 import { IconInstagram } from "@/components/Icons";
-import { RoundMark } from "@/components/graphic/RoundMark";
+import { FooterArtwork } from "@/components/FooterArtwork";
 
-/** the painted shopfront's widths (public/img/footer, from npm run footer-art) */
-const WIDE = [1280, 1920, 2560, 3072];
-const TALL = [480, 768, 1080];
-
-const reducedMotion = {
-  subscribe: (listener: () => void) => {
-    const list = window.matchMedia("(prefers-reduced-motion: reduce)");
-    list.addEventListener("change", listener);
-    return () => list.removeEventListener("change", listener);
-  },
-  get: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-};
-
-/**
- * The footer on every page, on deep burgundy under a brass hairline. Top left, about half the
- * width: the ŚOLE mark large, the motto big in the serif, "St Clair" small. Top right,
- * two columns: Explore, and Visit (hours, the live open/closed line in Adelaide time, Instagram,
- * directions). Then a full-bleed band: the real shop at St Clair Village, painted. Then
- * the small print and back to top. Brass small-caps headings, cream links
- * whose underline draws in on hover; nothing else moves. Phones: the mark block, Explore and Visit
- * side by side, the band, the small print stacked.
- */
 export function Footer() {
-  const reduced = useSyncExternalStore(reducedMotion.subscribe, reducedMotion.get, () => false);
   const [now, setNow] = useState<Date | null>(null);
-
   useEffect(() => {
     const tick = () => setNow(adelaideNow());
     const first = window.setTimeout(tick, 0);
-    const id = window.setInterval(tick, 60_000);
+    const interval = window.setInterval(tick, 60_000);
     return () => {
       window.clearTimeout(first);
-      window.clearInterval(id);
+      window.clearInterval(interval);
     };
   }, []);
 
   const f = site.footer;
   const rows = business.hours.value;
   const state = now ? openState(rows, now) : null;
-  const status = state ? state.line : " ";
-  const toTop = () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 
   return (
     <footer className="ft" data-testid="footer">
-      {/* a fine paper grain over the burgundy */}
-      <span className="ft-grain" aria-hidden="true" />
-      <div className="ft-in ft-in--top">
+      <FooterArtwork />
+      <div className="container ft-in">
         <div className="ft-top">
           <div className="ft-brand">
-            <Link href="/" className="ft-logo" aria-label={`${business.fullName}: home`} data-no-tr="">
-              <RoundMark className="ft-logo-mark" size={84} compact />
-              <span className="mark mark-wordmark ft-logo-word" />
+            <Link href="/" className="ft-logo" aria-label={`${business.fullName} home`}>
+              <span className="mark mark-wordmark" aria-hidden="true" />
             </Link>
-            <p className="ft-motto">
-              {/* one sentence a line */}
-              {f.motto.split(/(?<=\.) /).map((line, i) => (
-                <span key={line}>
-                  {i > 0 && " "}
-                  {line}
-                </span>
+            <p className="ft-motto">A little European charm.<br />A lot of soul.</p>
+          </div>
+          <nav className="ft-explore" aria-label="Footer">
+            <h2>Explore</h2>
+            <ul className="ft-list">
+              {f.explore.map((item) => (
+                <li key={item.href}><Link href={item.href} className="ft-link" data-testid={item.href === "/book/?type=function" ? "footer-functions" : undefined}>{item.label}</Link></li>
               ))}
-            </p>
-            <p className="ft-place">{f.place}</p>
-          </div>
-
-          <div className="ft-cols">
-            <nav className="ft-col ft-explore" aria-label="Explore">
-              <h2 className="ft-h">Explore</h2>
-              <ul className="ft-list">
-                {f.explore.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="ft-link" data-testid={item.href === "/book/?type=function" ? "footer-functions" : undefined}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <section className="ft-col ft-visit" aria-labelledby="ft-visit" data-testid="footer-visit">
-              <h2 id="ft-visit" className="ft-h">
-                Visit
-              </h2>
-              <address className="ft-addr" aria-label={business.address.value}>
-                {f.addressLines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </address>
-              <dl className="ft-hours">
-                {rows.map((row) => (
-                  <div key={row.days} data-today={(state && daysOf(row.days).includes(state.today)) || undefined}>
-                    <dt>{row.days}</dt>
-                    <dd>
-                      <Demo demo={business.hours.demo}>
-                        {row.open} – {row.close}
-                      </Demo>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="ft-status" data-open={state?.open || undefined} data-testid="footer-status">
-                {status}
-              </p>
-              <ul className="ft-list ft-follow">
-                <li>
-                  <a href={business.instagramUrl} target="_blank" rel="noreferrer" className="ft-link ft-handle">
-                    <IconInstagram size={18} />
-                    <span data-no-tr="">{business.instagramHandle}</span>
-                    <span className="sr-only"> on Instagram (opens in a new tab)</span>
-                  </a>
-                </li>
-                <li>
-                  <a href={business.mapsUrl} target="_blank" rel="noreferrer" className="ft-link" data-testid="footer-directions">
-                    {f.directions}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              </ul>
-            </section>
-          </div>
+            </ul>
+          </nav>
+          <section className="ft-visit" aria-labelledby="ft-visit" data-testid="footer-visit">
+            <h2 id="ft-visit">Find us</h2>
+            <address>
+              {f.addressLines.map((line) => <span key={line}>{line}</span>)}
+            </address>
+            <dl className="ft-hours">
+              {rows.map((row) => (
+                <div key={row.days}><dt>{row.days}</dt><dd><Demo demo={business.hours.demo}>{row.open} – {row.close}</Demo></dd></div>
+              ))}
+            </dl>
+            <p className="ft-status" data-open={state?.open || undefined} data-testid="footer-status">{state?.line}</p>
+            <ul className="ft-list ft-contact">
+              <li><a href={business.mapsUrl} target="_blank" rel="noreferrer" className="ft-link" data-testid="footer-directions">{f.directions}<span className="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href={business.instagramUrl} target="_blank" rel="noreferrer" className="ft-link"><IconInstagram size={17} /><span>{business.instagramHandle}</span><span className="sr-only"> on Instagram (opens in a new tab)</span></a></li>
+              {!business.phone.demo && <li><a href={`tel:${business.phone.value}`} className="ft-link">{business.phone.value}</a></li>}
+              {!business.email.demo && <li><a href={`mailto:${business.email.value}`} className="ft-link">{business.email.value}</a></li>}
+            </ul>
+          </section>
         </div>
-      </div>
-
-      {/* the shopfront, painted, edge to edge: 3:1 from 768px up, 3:2 on phones; the whole painting, never cropped */}
-      <div className="ft-band" aria-hidden="true" data-testid="footer-art">
-        <picture>
-          <source media="(min-width: 768px)" type="image/avif" srcSet={WIDE.map((w) => `/img/footer/sole-footer-real-3x1-${w}.avif ${w}w`).join(", ")} sizes="100vw" />
-          <source media="(min-width: 768px)" type="image/webp" srcSet="/img/footer/sole-footer-real-3x1-1920.webp" />
-          <source type="image/avif" srcSet={TALL.map((w) => `/img/footer/sole-footer-real-3x2-${w}.avif ${w}w`).join(", ")} sizes="100vw" />
-          <source type="image/webp" srcSet={TALL.map((w) => `/img/footer/sole-footer-real-3x2-${w}.webp ${w}w`).join(", ")} sizes="100vw" />
-          <img className="ft-band-img" src="/img/footer/sole-footer-real-3x2-1080.webp" width={1536} height={1024} alt="" loading="lazy" decoding="async" />
-        </picture>
-      </div>
-
-      <div className="ft-in ft-in--bottom">
+        <div className="ft-engraving" aria-hidden="true" />
         <div className="ft-bottom">
-          <p className="ft-small">
-            © {now?.getFullYear() ?? 2026} {f.copyright}
-            {f.legal.map((l) => (
-              <span key={l}> · {l}</span>
-            ))}
-          </p>
-          <button type="button" className="ft-link ft-totop" onClick={toTop} data-testid="back-to-top">
-            {f.backToTop}
-          </button>
+          <p>© {now?.getFullYear() ?? 2026} {f.copyright}{f.legal.map((label) => <span key={label}> · {label}</span>)}</p>
+          <button type="button" className="ft-link" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} data-testid="back-to-top">{f.backToTop}</button>
         </div>
       </div>
     </footer>

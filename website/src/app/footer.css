@@ -1,0 +1,89 @@
+/* ───────────────────────── Footer ─────────────────────────
+   The previous footer, restored as it was live until 13 Dec 2026: the painted St Clair shopfront,
+   then the wordmark and motto, Explore, Find us, the engraving and the small print, on burgundy book cloth. */
+
+.ft { --board-weave: url("/material/bookcloth.png"); background: var(--burgundy-deep); color: #fff5e8; border-block-start: 1px solid #9f7959; }
+.ft :focus-visible { outline-color: var(--gold-light); }
+.ft-art { position: relative; aspect-ratio: 2.98; overflow: hidden; isolation: isolate; background: #ddc3a4; border-bottom: 1px solid #e5c294; }
+.ft-art[data-art-in] .ft-art-light { animation: sun-in 1050ms var(--ease-out) both; }
+@keyframes sun-in { from { opacity: 0.76; } to { opacity: 1; } }
+.ft-in { padding-block: clamp(1.75rem, 4vw, 4rem) 1.2rem; }
+.ft-top { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,0.56fr) minmax(0,0.9fr); gap: 1.15rem clamp(1.2rem, 5vw, 5rem); }
+.ft-logo { display: flex; align-items: center; width: fit-content; gap: 0.6rem; color: var(--gold-light); }
+.ft-logo .mark { width: 152px; }
+.ft-motto { font: 600 clamp(2rem, 3.5vw, 3.5rem)/0.99 var(--font-display); letter-spacing: -0.025em; margin-block-start: 0.8rem; }
+.ft-top h2 { color: var(--gold-light); font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.115em; margin-block-end: 0.55rem; }
+.ft-list > li { max-width: 100%; }
+.ft-link { display: inline-flex; align-items: center; gap: 0.44rem; text-align: start; min-height: 37px; font-size: 0.93rem; line-height: 1.25; }
+.ft-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ft-visit address { font-style: normal; line-height: 1.35; }
+.ft-visit address span { display: block; }
+.ft-hours { margin-block-start: 0.65rem; font-size: 0.9rem; }
+.ft-hours div { display: flex; flex-wrap: wrap; gap: 0 0.8rem; }
+.ft-status { color: var(--gold-light); min-height: 1.4em; font-size: 0.85rem; }
+.ft-contact { margin-block-start: 0.37rem; overflow-wrap: anywhere; }
+.ft-contact svg { flex: none; }
+.ft-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem 0.8rem;
+  align-items: center;
+  margin-block-start: clamp(1.35rem, 4vw, 3rem);
+  padding-block-start: 0.55rem;
+  border-top: 1px solid #dfbf8d5e;
+  color: #f0d8c7;
+  font-size: 0.83rem;
+}
+.ft-bottom .ft-link { flex-shrink: 0; min-height: 44px; font-size: inherit; }
+.ft-demo { color: #f0d8c7; font-size: 0.81rem; }
+@media (max-width: 699px) {
+  .ft-art { aspect-ratio: 1.62; }
+  .ft-top { grid-template-columns: minmax(0,0.85fr) minmax(0,1.15fr); }
+  .ft-brand { grid-column: 1 / -1; }
+  .ft-link { min-height: 44px; }
+}
+@media (max-width: 375px) {
+  .ft-top { grid-template-columns: 1fr; }
+}
+
+/* book cloth, the engraving and the brass double rule */
+.ft { border-block-start: 0; background: linear-gradient(#4a192895,#4a192895),var(--board-weave),#4a1928; }
+.ft-top { column-gap:clamp(1.5rem,4.2vw,4rem); }
+.ft-motto { white-space:nowrap; font-size:clamp(1.7rem,3.5vw,3.5rem); }
+.ft-logo .mark-wordmark { background-color: #dfbf8d; }
+.ft-art {
+  --storefront-cream: #fdeddd;
+  aspect-ratio: auto;
+  border: 0;
+  background: var(--storefront-cream);
+}
+.ft-art::before {
+  content: "";
+  display: block;
+  height: clamp(12px, 2vw, 30px);
+  background: linear-gradient(var(--cream), var(--storefront-cream));
+}
+.ft-art-canvas { width: 100%; }
+.ft-art-canvas img { display: block; width: 100%; height: auto; }
+.ft-engraving {
+  height: clamp(82px, 12vw, 155px);
+  margin-block: 1.25rem 0;
+  background: url("/venue/footer-engraving.webp") center bottom / auto 100% no-repeat;
+  opacity: .86;
+}
+.ft-engraving + .ft-bottom { margin-block-start: -.1rem; }
+.ft .ft-in { position: relative; }
+.ft .ft-in::before {
+  content: "";
+  position: absolute;
+  inset: 9px var(--pad) auto;
+  height: 5px;
+  border-block: 1px solid #dab98a64;
+  pointer-events: none;
+}
+@media (max-width: 699px) {
+  .ft-engraving { background-size: min(100%, 410px) auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-art[data-art-in] .ft-art-light { animation: none; }
+}

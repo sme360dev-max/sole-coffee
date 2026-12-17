@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./shell.css";
+import "./footer.css";
 import "./handwriting.css";
 import { business, hasDemoContent, opening, pageTitle, siteUrl } from "@/lib/content";
 import { cmsImage } from "@/lib/cms";
