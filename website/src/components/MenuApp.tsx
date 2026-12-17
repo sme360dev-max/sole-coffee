@@ -13,8 +13,10 @@ const WIDE = "(min-width: 1024px)";
 /** a page's turn, with the stagger of several pages turning together */
 const TURN = 700;
 const STAGGER = 45;
-/** the sticky nav, and a little air under it */
-const NAV_CLEAR = 84;
+/** air between the sticky header and the top of the book or its toolbar */
+const GAP = 12;
+/** where the sticky header ends (0 if there is none) */
+const navBottom = () => Math.max(0, document.querySelector(".nav")?.getBoundingClientRect().bottom ?? 0);
 
 type Book = { page: number; from: number; turning: boolean; found: string };
 const CLOSED: Book = { page: 0, from: 0, turning: false, found: "" };
@@ -88,6 +90,7 @@ export function MenuApp({ mark }: { mark: ReactNode }) {
   );
   const [openId, setOpenId] = useState("");
   const stageRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const spread = spreadOf(page);
   const fromSpread = spreadOf(from);
@@ -98,12 +101,58 @@ export function MenuApp({ mark }: { mark: ReactNode }) {
     return () => window.removeEventListener("hashchange", store.fromUrl);
   }, [store]);
 
+  // first load (a #page link, a reload, back): the browser may land a little way down, with the
+  // search box half under the header. With the book already in view from the top, stay at the top;
+  // otherwise put the toolbar whole, just under the header. Never once the reader has moved.
+  useEffect(() => {
+    let moved = false;
+    const stop = () => {
+      moved = true;
+    };
+    const settle = () => {
+      const bar = barRef.current;
+      const stage = stageRef.current;
+      if (moved || !bar || !stage) return;
+      const nav = navBottom();
+      const barBox = bar.getBoundingClientRect();
+      const cut = barBox.top < nav + GAP - 1 && barBox.bottom > nav;
+      if (!window.location.hash && !cut) return;
+      const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+      const target = stageTop < window.innerHeight * 0.6 ? 0 : Math.max(0, barBox.top + window.scrollY - nav - GAP);
+      if (Math.abs(window.scrollY - target) >= 1) window.scrollTo({ top: target, behavior: "auto" });
+    };
+    const inputs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    inputs.forEach((type) => window.addEventListener(type, stop, { passive: true, once: true }));
+    settle();
+    const frame = window.requestAnimationFrame(settle);
+    const later = window.setTimeout(settle, 350);
+    window.addEventListener("load", settle);
+    return () => {
+      inputs.forEach((type) => window.removeEventListener(type, stop));
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(later);
+      window.removeEventListener("load", settle);
+    };
+  }, []);
+
   const goTo = (to: number, dish = "") => {
     store.go(to, dish);
     if (dish) return;
-    // back to the top of the book when it has scrolled under the nav; never further
-    const top = stageRef.current?.getBoundingClientRect().top ?? NAV_CLEAR;
-    if (top < NAV_CLEAR - 1) window.scrollTo({ top: window.scrollY + top - NAV_CLEAR, behavior: scrolling() });
+    // the page's top 12px under the header when it has scrolled under it (never further down), and
+    // no toolbar left half under the header: it ends up either whole below it or wholly behind it
+    const stage = stageRef.current?.getBoundingClientRect();
+    const bar = barRef.current?.getBoundingClientRect();
+    if (!stage || !bar) return;
+    const nav = navBottom();
+    const clear = nav + GAP;
+    let by = 0;
+    if (stage.top < clear - 1) {
+      by = stage.top - clear;
+      if (bar.bottom - by > nav) by = bar.top - clear;
+    } else if (bar.top < clear - 1 && bar.bottom > nav) {
+      by = bar.top - clear;
+    }
+    if (Math.abs(by) >= 1) window.scrollTo({ top: window.scrollY + by, behavior: scrolling() });
   };
   const atStart = page === 0;
   const atEnd = wide ? spread === spreadOf(BACK_COVER) : page === BACK_COVER;
@@ -178,7 +227,7 @@ export function MenuApp({ mark }: { mark: ReactNode }) {
 
   return (
     <div className="mb">
-      <div className="mb-bar">
+      <div className="mb-bar" ref={barRef}>
         <MenuToolbar page={page} goTo={goTo} onPick={(entry) => goTo(entry.page, entry.key)} />
         <div className="mb-bar-end">
           {turner("top")}

@@ -660,8 +660,8 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   margin-top: 1px;
 }
 .pm-boxed-grid :is(.pm-name, .pm-price) {
-  font-size: 13.5px;
-  line-height: 1.22;
+  font-size: 15px;
+  line-height: 1.15;
 }
 .pm-boxed-grid .pm-add {
   margin-block: -9px;
