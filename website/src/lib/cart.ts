@@ -45,8 +45,9 @@ export function cartTotalCents(cart: Cart, priceOf: (id: string) => number | und
   }, 0);
 }
 
+/** Money as the printed menu writes it, with one decimal: $29.9, $88.7. */
 export function formatCents(cents: number): string {
-  return `$${(cents / 100).toFixed(2)}`;
+  return `$${(cents / 100).toFixed(1)}`;
 }
 
 /** Rebuild a cart from untrusted storage, dropping anything malformed or unknown. */

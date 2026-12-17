@@ -226,7 +226,8 @@ export function slugify(input: string): string {
 }
 
 export function formatPrice(amount: number): string {
-  return `$${amount.toFixed(2)}`;
+  // one decimal everywhere, as on the printed menu: $29.9
+  return `$${amount.toFixed(1)}`;
 }
 /** Like the printed menu: one decimal. */
 export const printPrice = (amount: number): string => `$${amount.toFixed(1)}`;

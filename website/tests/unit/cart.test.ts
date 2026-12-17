@@ -76,7 +76,7 @@ describe("cart maths", () => {
       { id: "b", qty: 1 },
     ];
     expect(cartTotalCents(cart, priceOf)).toBe(5152);
-    expect(formatCents(cartTotalCents(cart, priceOf))).toBe("$51.52");
+    expect(formatCents(cartTotalCents(cart, priceOf))).toBe("$51.5");
     // the classic 0.1 + 0.2 case
     expect(
       cartTotalCents(
@@ -142,6 +142,6 @@ describe("cart against the menu", () => {
     ];
     const total = cartTotalCents(cart, (id) => menuItem(id)?.price);
     expect(total).toBe(2 * 1090 + 2490 + 3 * 1890);
-    expect(formatCents(total)).toBe("$103.40");
+    expect(formatCents(total)).toBe("$103.4");
   });
 });

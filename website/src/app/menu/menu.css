@@ -3,14 +3,15 @@
    filter move. The paper is warm ivory and everything on it is printed in one copper ink. */
 
 .mpage {
-  --paper: #f3ece2;
-  --copper: #95552f;
-  --copper-rule: #a0603c;
+  /* measured from the white-balanced photos of the print: one brown ink on warm beige paper */
+  --paper: #efe3d2;
+  --copper: #8b5e44;
+  --copper-rule: rgb(139 94 68 / 0.7);
   --print: "Times New Roman", Tinos, "Liberation Serif", Times, serif;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
   --wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .47 0 0 0 0 .32 0 0 0 0 .19 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='900' height='300' filter='url(%23w)' opacity='.42'/%3E%3C/svg%3E");
   /* the double copper rule with its corners cut inwards */
-  --frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23a0603c'%3E%3Cpath d='M15 1H45A14 14 0 0 0 59 15V45A14 14 0 0 0 45 59H15A14 14 0 0 0 1 45V15A14 14 0 0 0 15 1Z' stroke-width='1.3'/%3E%3Cpath d='M18.5 5H41.5A18 18 0 0 0 55 18.5V41.5A18 18 0 0 0 41.5 55H18.5A18 18 0 0 0 5 41.5V18.5A18 18 0 0 0 18.5 5Z' stroke-width='.8'/%3E%3C/svg%3E");
+  --frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%238b5e44' stroke-opacity='.8'%3E%3Cpath d='M15 1H45A14 14 0 0 0 59 15V45A14 14 0 0 0 45 59H15A14 14 0 0 0 1 45V15A14 14 0 0 0 15 1Z' stroke-width='1.3'/%3E%3Cpath d='M18.5 5H41.5A18 18 0 0 0 55 18.5V41.5A18 18 0 0 0 41.5 55H18.5A18 18 0 0 0 5 41.5V18.5A18 18 0 0 0 18.5 5Z' stroke-width='.8'/%3E%3C/svg%3E");
 
   padding: 22px 0 64px;
   overflow: hidden;
@@ -28,7 +29,7 @@
 
 .mb-notes,
 .mb-bar {
-  width: min(1320px, calc(100% - 72px));
+  width: min(1400px, 97vw);
   margin-inline: auto;
 }
 .mb-notes {
@@ -109,6 +110,36 @@
   justify-content: center;
   margin-top: 34px;
 }
+.mb-bar-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* the order, in the toolbar: never floating over the pages */
+.cart-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #6f3d21;
+  border-radius: 3px;
+  background: #6f3d21;
+  color: #faf5ed;
+  font: 400 16px/1.2 var(--print);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cart-inline:hover {
+  background: #5d3620;
+}
+.cart-inline i {
+  font-style: normal;
+  opacity: 0.7;
+}
+.cart-inline b {
+  font-weight: 700;
+}
 .mb-panel {
   position: absolute;
   inset: calc(100% + 6px) 0 auto;
@@ -164,7 +195,7 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
 /* ───────── the book ───────── */
 
 .mb-stage {
-  width: min(1320px, 95vw);
+  width: min(1400px, 97vw);
   margin-inline: auto;
 }
 .mb-book {
@@ -201,8 +232,8 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   overflow: hidden;
   backface-visibility: hidden;
   background-color: var(--paper);
-  /* under the print: the page lifts into the light a little before it falls into the spine */
-  background-image: var(--grain), linear-gradient(var(--from-spine), rgb(255 252 245 / 0) 3%, rgb(255 252 245 / 0.75) 11%, rgb(255 252 245 / 0) 26%);
+  /* evenly lit, with a faint grain; the shading toward the spine and the outer edge is ::before */
+  background-image: var(--grain);
 }
 .mb-face[data-side="front"] {
   --from-spine: 90deg;
@@ -222,10 +253,10 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   pointer-events: none;
 }
 .mb-face[data-side="front"]::before {
-  background: linear-gradient(90deg, rgb(84 48 24 / 0.34), rgb(84 48 24 / 0.13) 1.6%, rgb(84 48 24 / 0.04) 4.5%, rgb(84 48 24 / 0) 8%, rgb(84 48 24 / 0) 94%, rgb(84 48 24 / 0.05));
+  background: linear-gradient(90deg, rgb(84 48 24 / 0.34), rgb(84 48 24 / 0.13) 1.6%, rgb(84 48 24 / 0.04) 4.5%, rgb(84 48 24 / 0) 8%, rgb(84 48 24 / 0) 90%, rgb(84 48 24 / 0.09));
 }
 .mb-face[data-side="back"]::before {
-  background: linear-gradient(270deg, rgb(84 48 24 / 0.34), rgb(84 48 24 / 0.13) 1.6%, rgb(84 48 24 / 0.04) 4.5%, rgb(84 48 24 / 0) 8%, rgb(84 48 24 / 0) 94%, rgb(84 48 24 / 0.05));
+  background: linear-gradient(270deg, rgb(84 48 24 / 0.34), rgb(84 48 24 / 0.13) 1.6%, rgb(84 48 24 / 0.04) 4.5%, rgb(84 48 24 / 0) 8%, rgb(84 48 24 / 0) 90%, rgb(84 48 24 / 0.09));
 }
 /* the light that runs over a page as it turns, which makes it look curled */
 .mb-shade {
@@ -298,6 +329,13 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
 }
 
 @media (min-width: 1024px) {
+  /* the pages keep the book's size whatever is printed on them (MenuPages scales a full page down) */
+  .mb-book,
+  .mb-sheet,
+  .mb-face {
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
   .mb-stage {
     perspective: 2600px;
     perspective-origin: 50% 40%;
@@ -347,31 +385,51 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  /* the double copper rule, drawn in the padding so the corners never stretch */
+  min-height: 0;
+  /* the double rule with notched corners, drawn in the padding so the corners never stretch */
   border: 20px solid transparent;
   border-image: var(--frame) 20 / 20px / 0 stretch;
-  margin: 13px 14px;
-  padding: 0 6px;
+  margin: 14px 15px;
+  padding: 2px 6px;
   font-family: var(--print);
   color: var(--copper);
+}
+/* the content of a page, scaled as one piece when it would not fit (MenuPages useFit) */
+.pm-fit {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 .pm-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
+}
+/* nothing on a page is squeezed: a page that is too full is scaled as a whole instead */
+.pm-fit > *,
+.pm-body > *,
+.pm-bottom > * {
+  flex-shrink: 0;
 }
 .pm-columns {
-  columns: 2;
-  column-gap: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 22px;
+}
+.pm-col {
+  min-width: 0;
+}
+.pm-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
 }
 .pm-section + .pm-section {
-  margin-top: 11px;
+  margin-top: 13px;
 }
 .pm-head {
-  break-after: avoid;
-  break-inside: avoid;
   margin-bottom: 5px;
 }
 .pm-sheet h2 {
@@ -381,11 +439,11 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   color: inherit;
 }
 .pm-head p {
-  margin-top: 1px;
-  font: 700 13.5px/1.25 var(--print);
+  margin-top: 2px;
+  font: 400 14px/1.25 var(--print);
 }
 .pm-list,
-.pm-deli-grid {
+.pm-deli-col {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -394,18 +452,18 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   break-inside: avoid;
 }
 .pm-item + .pm-item {
-  margin-top: 4px;
+  margin-top: 5px;
 }
 .pm-row {
   display: flex;
   /* by the first line: a long name may take two */
   align-items: flex-start;
-  gap: 5px;
+  gap: 4px;
 }
 .pm-name {
   flex: 1;
   min-width: 0;
-  font: 700 16px/1.1 var(--print);
+  font: 700 16px/1.15 var(--print);
   letter-spacing: 0;
   color: inherit;
 }
@@ -422,10 +480,14 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
-.pm-tags {
-  font: 700 10.5px/1 var(--print);
-  letter-spacing: 0.05em;
+.pm-nowrap {
   white-space: nowrap;
+}
+/* the dietary tags, small caps right after the name, as printed: "V/GFO" */
+.pm-tags {
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 .pm-paw {
   display: inline-block;
@@ -436,58 +498,93 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
 }
 .pm-no,
 .pm-price {
-  font: 700 16px/1.1 var(--print);
+  font: 700 16px/1.15 var(--print);
   font-variant-numeric: lining-nums;
   white-space: nowrap;
 }
+.pm-price {
+  margin-left: auto;
+  text-align: right;
+}
+.pm-no {
+  margin-right: 4px;
+}
 .pm-desc,
 .pm-addons,
-.pm-text {
-  font: 400 13px/1.14 var(--print);
+.pm-text,
+.pm-sizes {
+  font: 400 13px/1.18 var(--print);
 }
-.pm-addons {
-  font-weight: 700;
+.pm-desc {
+  margin-top: 1px;
 }
 .pm-text {
   font-size: 15px;
   line-height: 1.3;
 }
+.pm-sizes {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.pm-serve {
+  margin-top: 3px;
+}
+.pm-serve u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
 
-/* the quiet "+": a thin copper ring that shows with the pointer or the keyboard */
+/* the "+": a quiet ring in the ink, a 32px target around it. Never moved by a transform:
+   inside the 3D book a transformed button stops taking the clicks aimed at it. */
 .pm-sheet .pm-add {
   position: relative;
   flex: none;
   display: grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
-  margin: 0 0 -1px;
+  width: calc(32px / var(--fit, 1));
+  height: calc(32px / var(--fit, 1));
+  /* the target reaches over its neighbours; in the line it takes only the ring's width */
+  margin: -8px -6px -8px -4px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: none;
-  box-shadow: inset 0 0 0 1px currentColor;
-  color: var(--copper-rule);
-  opacity: 0.28;
+  color: var(--copper);
+  opacity: 0.62;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.2s;
+  transition: opacity 0.15s;
+  touch-action: manipulation;
 }
 .pm-sheet .pm-add::before {
   content: "";
   position: absolute;
-  inset: -5px;
-  border: 0;
+  inset: calc(6px / var(--fit, 1));
   border-radius: 50%;
+  box-shadow: inset 0 0 0 1px currentColor;
+  transition: background-color 0.15s;
 }
 .pm-sheet .pm-add svg {
+  position: relative;
   width: 11px;
   height: 11px;
 }
 .pm-sheet :is(.pm-item, .pm-deli):hover .pm-add,
-.pm-sheet .pm-add:focus-visible {
+.pm-sheet .pm-add:is(:hover, :focus-visible, [data-added]) {
   opacity: 1;
 }
-.pm-sheet .pm-add:hover {
-  transform: scale(1.12);
+.pm-sheet .pm-add:hover::before {
+  background-color: rgb(139 94 68 / 0.12);
+}
+.pm-sheet .pm-add[data-added]::before {
+  background-color: var(--copper);
+}
+.pm-sheet .pm-add[data-added] {
+  color: var(--paper);
+}
+.mpage .pm-sheet .pm-add:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: -2px;
 }
 .pm-sheet .add-soldout {
   width: auto;
@@ -501,136 +598,191 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
 /* a dish the search found */
 .mpage [data-found] {
   border-radius: 2px;
-  background: rgb(160 96 60 / 0.17);
-  box-shadow: 0 0 0 4px rgb(160 96 60 / 0.17);
+  background: rgb(139 94 68 / 0.15);
+  box-shadow: 0 0 0 4px rgb(139 94 68 / 0.15);
 }
 
-/* boxed panels, with the same cut corners */
+/* a thin rule with a diamond in the middle */
+.pm-diamond {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--copper);
+}
+.pm-diamond::before,
+.pm-diamond::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--copper-rule);
+}
+.pm-diamond i {
+  font: normal 400 10px/1 var(--print);
+}
+.pm-diamond--v {
+  flex-direction: column;
+}
+.pm-diamond--v::before,
+.pm-diamond--v::after {
+  width: 1px;
+  height: auto;
+}
+
+/* boxed panels, with the same notched corners */
 .pm-box {
-  break-inside: avoid;
   border: 14px solid transparent;
   border-image: var(--frame) 20 / 14px stretch;
-  padding: 0 2px;
+  padding: 0 4px;
 }
 .pm-box .pm-head {
-  margin-bottom: 3px;
+  margin-bottom: 4px;
   text-align: center;
 }
 .pm-box h2 {
   font-size: 20px;
+}
+.pm-section.pm-box + .pm-section {
+  margin-top: 8px;
+}
+
+/* Breakfast: BUILD YOUR OWN, three columns of name … price */
+/* down each column, then across: a grid, so no column is ever left over */
+.pm-boxed-grid .pm-list,
+.pm-boxed-feature .pm-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows, 1), auto);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 18px;
+  align-items: start;
+}
+.pm-boxed-grid .pm-item + .pm-item {
+  margin-top: 1px;
+}
+.pm-boxed-grid :is(.pm-name, .pm-price) {
+  font-size: 13.5px;
+  line-height: 1.22;
+}
+.pm-boxed-grid .pm-add {
+  margin-block: -9px;
+}
+
+/* Something Sweet: the small BUILD YOUR OWN, and LITTLE ŚOLES across the page */
+.pm-boxed-small {
+  margin-top: 14px;
+}
+.pm-boxed-small .pm-item + .pm-item {
+  margin-top: 4px;
+}
+.pm-boxed-feature .pm-head {
+  margin-bottom: 3px;
+}
+.pm-boxed-feature > .pm-diamond {
+  width: 46%;
+  margin: 0 auto 8px;
+}
+.pm-boxed-feature .pm-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 26px;
+}
+
+/* Deli: two columns of five, a thin rule under each number and price, a diamond on the divider */
+.pm-deli-grid > .pm-head {
+  margin: 2px 0 16px;
+  text-align: center;
+}
+.pm-deli-grid > .pm-head h2 {
+  font-size: 40px;
+}
+.pm-deli-grid > .pm-head p {
+  font: 400 18px/1.3 var(--print);
+}
+.pm-deli-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 20px;
+}
+.pm-deli-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.pm-deli {
+  break-inside: avoid;
+}
+.pm-deli-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--copper-rule);
+}
+.pm-deli-top .pm-no {
+  flex: 1;
+}
+.pm-deli :is(.pm-no, .pm-price) {
+  font-size: 19px;
+}
+.pm-deli .pm-name {
+  font-size: 19px;
+}
+.pm-deli .pm-desc {
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.22;
 }
 .pm-fries {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 2px 22px;
+  gap: 2px 12px;
+  padding-block: 2px;
 }
 .pm-fries h2 {
-  font-size: 23px;
+  font-size: 22px;
 }
 .pm-fries p {
   font: 700 19px/1.2 var(--print);
+  text-transform: uppercase;
 }
-[data-page="breakfast"] .pm-box .pm-list {
-  columns: 3;
-  column-gap: 16px;
-}
-[data-page="breakfast"] .pm-box .pm-row {
-  gap: 3px;
-}
-[data-page="breakfast"] .pm-box .pm-add {
-  width: 15px;
-  height: 15px;
-  margin: 0;
-}
-[data-page="breakfast"] .pm-box .pm-item + .pm-item {
-  margin-top: 1px;
-}
-[data-page="breakfast"] .pm-box :is(.pm-name, .pm-price) {
-  font-size: 13px;
-  line-height: 1.2;
-}
-
-/* the drinks: short lists, each kept in one piece; the ones sold by size have names only, two across */
-[data-page="drinks"] .pm-section {
-  break-inside: avoid;
-}
-[data-page="drinks"] .pm-section + .pm-section {
-  margin-top: 7px;
-}
-[data-page="drinks"] h2 {
-  font-size: 22.5px;
-}
-[data-page="drinks"] .pm-head {
-  margin-bottom: 2px;
-}
-[data-page="drinks"] .pm-compact .pm-item + .pm-item {
-  margin-top: 1.5px;
-}
-:is([data-section="loose-leaf-tea"], [data-section="shakes"]) .pm-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px 10px;
-}
-.pm-sheet :is([data-section="loose-leaf-tea"], [data-section="shakes"]) .pm-item + .pm-item {
-  margin-top: 0;
-}
-
-/* the deli: two columns of numbered focaccias, a thin rule under each number and price */
-.pm-deli-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 34px;
-}
-.pm-deli-top {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 7px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--copper-rule);
-}
-.pm-deli-top .pm-no {
-  flex: 1;
-}
-.pm-deli-top .pm-add {
-  align-self: center;
-}
-.pm-deli :is(.pm-no, .pm-price) {
-  font-size: 20px;
-}
-.pm-deli .pm-name {
-  font-size: 21px;
-}
-.pm-deli .pm-desc {
-  margin-top: 3px;
-  font-size: 16px;
-  line-height: 1.22;
-}
-[data-page="deli"] .pm-section > .pm-head {
-  margin: 4px 0 20px;
-  text-align: center;
-}
-[data-page="deli"] .pm-section > .pm-head h2 {
-  font-size: 42px;
-}
-[data-page="deli"] .pm-section > .pm-head p {
-  font: 400 18px/1.3 var(--print);
+.pm-bar {
+  margin-right: 12px;
+  font-weight: 400;
 }
 .pm-note {
   text-align: center;
-  font: 400 15px/1.3 var(--print);
+  font: 700 12.5px/1.3 var(--print);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-/* the wine list, across the page: glass and bottle */
+/* Drinks: short lists, tight */
+[data-page="drinks"] .pm-section + .pm-section {
+  margin-top: 10px;
+}
+[data-page="drinks"] h2 {
+  font-size: 22px;
+}
+[data-page="drinks"] .pm-head {
+  margin-bottom: 3px;
+}
+[data-page="drinks"] .pm-compact .pm-item + .pm-item {
+  margin-top: 2px;
+}
+
+/* Bar: the wine list across the top, glass and bottle */
+.pm-top .pm-head {
+  margin-bottom: 0;
+}
 .pm-wine {
   width: 100%;
   border-collapse: collapse;
   font: 400 14px/1.2 var(--print);
 }
 .pm-wine :is(th, td) {
-  padding: 1.5px 0;
+  padding: 1px 0;
   text-align: left;
   font-weight: 400;
   vertical-align: baseline;
@@ -640,39 +792,41 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   font: 700 17px/1.15 var(--print);
 }
 .pm-wine :is(td, .pm-wine-col) {
-  width: 58px;
+  width: 64px;
   text-align: right;
   font-weight: 700;
   white-space: nowrap;
 }
+.pm-wine .pm-wine-col {
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+[data-page="bar"] .pm-item + .pm-item {
+  margin-top: 8px;
+}
 
 .pm-foot {
-  margin-top: 5px;
+  margin-top: 12px;
   text-align: center;
 }
 .pm-legend {
-  font: 400 12px/1.3 var(--print);
+  font: 400 11.5px/1.3 var(--print);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 .pm-kitchen {
+  margin-top: 3px;
   font: 700 12.5px/1.3 var(--print);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-/* the pages with fewer dishes breathe a little more */
-[data-page="sweet"] .pm-item + .pm-item,
-[data-page="bar"] .pm-item + .pm-item {
+[data-page="sweet"] .pm-item + .pm-item {
   margin-top: 8px;
 }
-[data-page="sweet"] .pm-section + .pm-section {
-  margin-top: 16px;
-}
 [data-page="sweet"] .pm-desc {
-  font-size: 14.5px;
-}
-[data-page="sweet"] [data-section="build-your-own-acai"] {
-  break-before: column;
-  margin-top: 0;
+  font-size: 14px;
 }
 
 /* the cover, The Journey and the back cover */
@@ -795,6 +949,16 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   .mb-turn--top {
     display: none;
   }
+  .mb-bar {
+    flex-wrap: wrap;
+  }
+  .mb-bar-end:has(.cart-inline) {
+    flex-basis: 100%;
+  }
+  .cart-inline {
+    flex: 1;
+    justify-content: center;
+  }
   .mb-turn--bottom {
     margin-top: 24px;
   }
@@ -892,12 +1056,19 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
     font-size: 11px;
   }
   .pm-sheet .pm-add {
-    width: 22px;
-    height: 22px;
+    width: 36px;
+    height: 36px;
+    margin-block: -9px;
     opacity: 0.85;
   }
   .pm-sheet .pm-add::before {
-    inset: -9px;
+    inset: 6px;
+  }
+  .pm-sheet .pm-col + .pm-col {
+    margin-top: 0;
+  }
+  .pm-bottom {
+    margin-top: 6px;
   }
   .pm-foot {
     margin-top: 20px;
@@ -911,27 +1082,34 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   }
 }
 @media (max-width: 599px) {
+  /* one column: the left column, then the right, in the print's order */
   .pm-columns {
-    columns: 1;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
   }
-  [data-page="sweet"] [data-section="build-your-own-acai"] {
-    break-before: auto;
-    margin-top: 24px;
+  .pm-boxed-grid .pm-list,
+  .pm-boxed-feature .pm-list {
+    display: block;
   }
-  [data-page="breakfast"] .pm-box .pm-list {
-    columns: 1;
-  }
-  [data-page="breakfast"] .pm-box .pm-item + .pm-item {
+  .pm-sheet .pm-boxed-grid .pm-item + .pm-item {
     margin-top: 5px;
   }
-  [data-page="breakfast"] .pm-box :is(.pm-name, .pm-price) {
+  .pm-boxed-grid :is(.pm-name, .pm-price) {
     font-size: 16px;
   }
-  .pm-deli-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .pm-deli-cols {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
   }
-  [data-page="deli"] .pm-section > .pm-head h2 {
+  .pm-deli-cols > .pm-diamond--v {
+    flex-direction: row;
+  }
+  .pm-deli-cols > .pm-diamond--v::before,
+  .pm-deli-cols > .pm-diamond--v::after {
+    width: auto;
+    height: 1px;
+  }
+  .pm-deli-grid > .pm-head h2 {
     font-size: 34px;
   }
   .pm-cover-place {

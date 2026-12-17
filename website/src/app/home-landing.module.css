@@ -372,6 +372,7 @@
 .frameEdge[data-edge="left"], .frameEdge[data-edge="right"] { top: 28px; bottom: 28px; width: 6px; flex-direction: column; }
 .frameEdge[data-edge="left"] { left: 0; }
 .frameEdge[data-edge="right"] { right: 0; }
+.frameGap { flex: 1; }
 .frameRail {
   position: relative;
   flex: 1 1 0;

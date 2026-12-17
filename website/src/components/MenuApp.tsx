@@ -6,6 +6,7 @@ import { BACK_COVER, FIRST_PRINTED, pageLabels, pageOf, pageSlugs, printedPages 
 import { ItemSheet } from "@/components/ItemSheet";
 import { MenuToolbar } from "@/components/MenuToolbar";
 import { BackPage, CoverPage, JourneyPage, PrintedPage } from "@/components/MenuPages";
+import { CartButton } from "@/components/CartButton";
 
 /** two pages side by side from here up; one page at a time below (menu.css uses the same width) */
 const WIDE = "(min-width: 1024px)";
@@ -21,6 +22,10 @@ const CLOSED: Book = { page: 0, from: 0, turning: false, found: "" };
 /** which spread a page is on: 0 the closed cover, 1 The Journey and Breakfast, … 4 Bar and the back cover */
 const spreadOf = (page: number) => Math.ceil(page / 2);
 const SHEETS = Array.from({ length: spreadOf(BACK_COVER) + 1 }, (_, i) => i);
+
+/** a press that starts on something to use is never a page turn */
+const INTERACTIVE = "button, a, input, select, textarea, label, [role=button]";
+const onControl = (target: EventTarget | null) => target instanceof Element && target.closest(INTERACTIVE) !== null;
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrolling = () => (calm() ? "auto" : "smooth") as ScrollBehavior;
@@ -175,7 +180,10 @@ export function MenuApp({ mark }: { mark: ReactNode }) {
     <div className="mb">
       <div className="mb-bar">
         <MenuToolbar page={page} goTo={goTo} onPick={(entry) => goTo(entry.page, entry.key)} />
-        {turner("top")}
+        <div className="mb-bar-end">
+          {turner("top")}
+          <CartButton inline />
+        </div>
       </div>
       <p className="sr-only" role="status">
         {wide && spread > 0 ? `${pageLabels[spread * 2 - 1]} and ${pageLabels[spread * 2]}` : pageLabels[page]}
@@ -185,13 +193,17 @@ export function MenuApp({ mark }: { mark: ReactNode }) {
         ref={stageRef}
         data-testid="menu-book"
         onTouchStart={(event) => {
+          if (onControl(event.target)) {
+            touch.current = null;
+            return;
+          }
           const finger = event.touches[0];
           touch.current = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY } : null;
         }}
         onTouchEnd={(event) => {
           const start = touch.current;
           touch.current = null;
-          if (!start) return;
+          if (!start || onControl(event.target)) return;
           const dx = event.changedTouches[0].clientX - start.x;
           const dy = event.changedTouches[0].clientY - start.y;
           if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
