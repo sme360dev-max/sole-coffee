@@ -14,6 +14,8 @@ import { Button } from "@/components/Button";
 import { live } from "@/lib/api";
 
 const noSubscription = () => () => {};
+/** the stamp tools are for the developer and the owner's walkthrough: only with ?demo=1 in the address */
+const demoInUrl = () => new URLSearchParams(window.location.search).get("demo") === "1";
 const reducedMotion = {
   subscribe: (listener: () => void) => {
     const list = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -37,14 +39,16 @@ const todayIso = () => {
  * catches the light as the card tilts towards the pointer (6° at most), eight wax-seal places,
  * the member's name and number. Each visit presses a burgundy wax Ś seal: the card dips 3px and
  * the wax spreads. The eighth turns the card over to the reward; redeeming starts a fresh card.
- * Under it, the wallet passes (a preview). The demo controls sit in a small "Demo tools" toggle
- * at the bottom right. The rules are lib/society's; everything is saved in this browser only.
+ * Under it, the wallet passes (a preview). With ?demo=1 in the address, the demo controls show:
+ * a row under the card and a small "Demo tools" toggle at the bottom right. The rules are lib/society's; everything is saved in this browser only.
  */
 export function SocietyCard() {
   const card = useSocietyCard();
   const log = useStampLog();
   const account = useAccount();
   const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
+  const asked = useSyncExternalStore(noSubscription, demoInUrl, () => false);
+  const tooling = !live && asked;
   const reduced = useSyncExternalStore(reducedMotion.subscribe, reducedMotion.get, () => false);
   const [just, setJust] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -244,8 +248,8 @@ export function SocietyCard() {
         </p>
       )}
 
-      {/* demo: one row of small buttons under the card (live: stamps come from orders, so none) */}
-      {!live && (
+      {/* demo (?demo=1 only): one row of small buttons under the card (live: stamps come from orders, so none) */}
+      {tooling && (
       <div className="soc-quick" role="group" aria-label="Demo" data-testid="demo-row">
         <span className="soc-quick-label">Demo</span>
         <button type="button" className="soc-quick-btn" onClick={() => (ready ? demo(() => societyActions.addVisits(1)) : addVisit())} disabled={busy} data-testid="demo-plus-one">
@@ -262,8 +266,8 @@ export function SocietyCard() {
 
       <WalletPass name={holder} number={number} stamps={card.stamps} of={STAMPS_FOR_REWARD} tier={shownTier} />
 
-      {/* demo tools: tucked into the corner, closed until asked for (not in live mode) */}
-      {!live && (
+      {/* demo tools (?demo=1 only): tucked into the corner, closed until asked for (not in live mode) */}
+      {tooling && (
       <div className="soc-demo" data-open={tools || undefined}>
         <div id="soc-demo-panel" className="soc-demo-panel" hidden={!tools}>
           <div className="soc-tools">

@@ -1,13 +1,17 @@
 /**
- * Functions & catering: packages and platters (src/data/functions.json, zod
- * checked at build time) priced from their own sample dishes, and validation for a
- * quote request. Pure; no browser APIs. Demo pricing.
+ * Functions & catering (src/data/functions.json, zod checked at build time): packages
+ * of real dishes from the printed menu, with no price (the form asks for a quote);
+ * platters priced from their own sample dishes (demo pricing); and validation for a
+ * quote request. Pure; no browser APIs.
  */
 import { z } from "zod";
 import functionsJson from "@/data/functions.json";
+import realMenu from "@/data/real-menu.json";
 import { normalisePhone } from "@/lib/booking";
 
 const ref = z.string().regex(/^[^/]+\/[^/]+$/, "a dish reference is \"section-id/Name\"");
+/** a dish on the printed menu: "section-id/Name" (the name may hold a slash: "Aperol/Limoncello Spritz") */
+const menuDishRef = z.string().regex(/^[^/]+\/.+$/, "a menu dish is \"section-id/Name\"");
 
 const functionsSchema = z.object({
   demo: z.literal(true),
@@ -21,7 +25,7 @@ const functionsSchema = z.object({
         id: z.string().min(1),
         name: z.string().min(1),
         line: z.string(),
-        courses: z.array(z.object({ label: z.string(), choices: z.array(ref).min(1) })).min(1),
+        courses: z.array(z.object({ label: z.string(), choices: z.array(menuDishRef).min(1) })).min(1),
       }),
     )
     .min(1),
@@ -42,6 +46,19 @@ const data = functionsSchema.parse(functionsJson);
 
 export type FunctionDish = { name: string; price: number };
 
+type PrintedSection = { id?: string; items?: Array<{ name: string }> };
+const printed = (realMenu as { pages: Array<{ sections: PrintedSection[] }> }).pages.flatMap((page) => page.sections);
+
+/** "section-id/Name" → the dish's printed name; a dish that is not on the printed menu fails the build. */
+export function printedDish(reference: string): string {
+  const cut = reference.indexOf("/");
+  const sectionId = reference.slice(0, cut);
+  const name = reference.slice(cut + 1);
+  const section = printed.find((entry) => entry.id === sectionId);
+  if (!section?.items?.some((item) => item.name === name)) throw new Error(`functions.json: "${reference}" is not on the printed menu`);
+  return name;
+}
+
 /** "section-id/Name" → the dish; a reference that isn't in "dishes" fails the build. */
 export function menuRef(reference: string): FunctionDish {
   const dish = data.dishes.find((entry) => entry.ref === reference);
@@ -57,10 +74,12 @@ export type FunctionPackage = {
   id: string;
   name: string;
   line: string;
-  courses: Array<{ label: string; choices: FunctionDish[] }>;
-  /** per person: the cheapest choice of every course, summed, to the nearest $0.50 */
-  perPerson: number;
+  /** each course's dishes, by their printed names */
+  courses: Array<{ label: string; choices: string[] }>;
 };
+
+/** a package is quoted, never priced here */
+export const PACKAGE_PRICE = "Price on request — we’ll send you a quote.";
 
 export type Platter = {
   id: string;
@@ -73,9 +92,8 @@ export type Platter = {
 };
 
 export const packages: FunctionPackage[] = data.packages.map((pkg) => {
-  const courses = pkg.courses.map((course) => ({ label: course.label, choices: course.choices.map(menuRef) }));
-  const perPerson = toHalfDollar(courses.reduce((sum, course) => sum + Math.min(...course.choices.map((item) => item.price)), 0));
-  return { id: pkg.id, name: pkg.name, line: pkg.line, courses, perPerson };
+  const courses = pkg.courses.map((course) => ({ label: course.label, choices: course.choices.map(printedDish) }));
+  return { id: pkg.id, name: pkg.name, line: pkg.line, courses };
 });
 
 export const platters: Platter[] = data.platters.map((platter) => {

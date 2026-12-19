@@ -7,12 +7,17 @@ import { MapPanel } from "@/components/MapPanel";
 import { VisitStatus } from "@/components/VisitStatus";
 import { Button } from "@/components/Button";
 import { IconInstagram } from "@/components/Icons";
+import realMenu from "@/data/real-menu.json";
 
 export const metadata: Metadata = {
   title: "Visit",
   description: `${business.fullName}: ${business.address.value}. Open ${business.hours.value.map((r) => `${r.days} ${r.open} – ${r.close}`).join(", ")}.`,
   alternates: { canonical: "/visit/" },
 };
+
+/** "Kitchen closes at 3pm" on the printed menu → "3:00pm", written like the opening hours */
+const kitchenTime = realMenu.footnotes.kitchen.match(/(\d{1,2})(?::(\d{2}))?\s?([ap]m)/i);
+const kitchenCloses = kitchenTime ? `${kitchenTime[1]}:${kitchenTime[2] ?? "00"}${kitchenTime[3].toLowerCase()}` : null;
 
 /** the real shop, painted (the footer's 3:2 painting), in the arch */
 const PHOTO = [480, 768, 1080];
@@ -64,6 +69,12 @@ export default function VisitPage() {
                       </span>
                     </li>
                   ))}
+                  {kitchenCloses && (
+                    <li data-testid="visit-kitchen">
+                      <span>Kitchen closes</span>
+                      <span className="price">{kitchenCloses}</span>
+                    </li>
+                  )}
                 </ul>
                 <VisitStatus />
               </dd>

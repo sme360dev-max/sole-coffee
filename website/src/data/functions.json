@@ -1,38 +1,74 @@
 {
-  "_note": "Functions & catering (demo). Built ONLY from \"dishes\" below, the sample dishes and prices these packages were drafted with: they are NOT the printed menu (real-menu.json). Replace them when the venue confirms its packages. A package's per-person price is the sum of its cheapest choice in each course; a platter's per-person price is the sum of its serve (item price x share per person). Both are rounded to the nearest $0.50 and shown as 'from $X pp'. Demo pricing: confirm with ŚOLE before launch.",
+  "_note": "Functions & catering (demo). Packages list real dishes from the printed menu (real-menu.json), as \"section-id/Name\"; a name that is not on the menu fails the build. Packages carry no price: the form asks for a quote. Platters are still priced from the sample dishes in \"dishes\" (NOT the printed menu); replace them when the venue confirms its catering. A platter's per-person price is the sum of its serve (item price x share per person), rounded to the nearest $0.50 and shown as 'from $X pp'. Demo pricing: confirm with ŚOLE before launch.",
   "demo": true,
-  "occasions": ["birthday", "baby shower", "work event", "long lunch", "other"],
-  "functionGuests": { "min": 9, "max": 40 },
-  "cateringPeople": { "min": 10, "max": 200 },
+  "occasions": [
+    "birthday",
+    "baby shower",
+    "work event",
+    "long lunch",
+    "other"
+  ],
+  "functionGuests": {
+    "min": 9,
+    "max": 40
+  },
+  "cateringPeople": {
+    "min": 10,
+    "max": 200
+  },
   "dishes": [
-    { "ref": "treats/Pistachio Croissant", "price": 7.5 },
-    { "ref": "treats/Cannoli", "price": 6 },
-    { "ref": "treats/Biscotti", "price": 3.5 },
-    { "ref": "coffee/Cappuccino", "price": 5.5 },
-    { "ref": "coffee/Flat White", "price": 5.5 },
-    { "ref": "coffee/Pot of Tea", "price": 5.5 },
-    { "ref": "brunch/Eggs on Toast", "price": 19 },
-    { "ref": "brunch/Smashed Avocado", "price": 22 },
-    { "ref": "brunch/Chilli Eggs", "price": 23 },
-    { "ref": "brunch/Brunch Bagel", "price": 18 },
-    { "ref": "coffee/Iced Latte", "price": 7 },
-    { "ref": "deli/Mortadella Focaccia", "price": 17 },
-    { "ref": "deli/Caprese Focaccia", "price": 15 },
-    { "ref": "deli/Steak Sandwich", "price": 26 },
-    { "ref": "brunch/Caesar Salad", "price": 21 },
-    { "ref": "bar/Aperol Spritz", "price": 16 },
-    { "ref": "treats/Basque Cheesecake", "price": 9 },
-    { "ref": "deli/Mezze Board", "price": 26 },
-    { "ref": "deli/Bruschetta", "price": 16 }
+    {
+      "ref": "treats/Cannoli",
+      "price": 6
+    },
+    {
+      "ref": "treats/Biscotti",
+      "price": 3.5
+    },
+    {
+      "ref": "deli/Mortadella Focaccia",
+      "price": 17
+    },
+    {
+      "ref": "deli/Caprese Focaccia",
+      "price": 15
+    },
+    {
+      "ref": "deli/Mezze Board",
+      "price": 26
+    },
+    {
+      "ref": "deli/Bruschetta",
+      "price": 16
+    }
   ],
   "packages": [
     {
       "id": "morning-coffee",
       "name": "Morning Coffee",
-      "line": "A little treat and a coffee each.",
+      "line": "A coffee and something sweet each.",
       "courses": [
-        { "label": "Little treat", "choices": ["treats/Pistachio Croissant", "treats/Cannoli", "treats/Biscotti"] },
-        { "label": "Coffee", "choices": ["coffee/Cappuccino", "coffee/Flat White", "coffee/Pot of Tea"] }
+        {
+          "label": "Coffee",
+          "choices": [
+            "coffee/Espresso",
+            "coffee/Double Espresso",
+            "coffee/Short Macchiato",
+            "coffee/Long Macchiato",
+            "coffee/Piccolo",
+            "coffee/Long Black",
+            "coffee/Cafe Latte",
+            "coffee/Cappuccino",
+            "coffee/Flat White"
+          ]
+        },
+        {
+          "label": "Something sweet",
+          "choices": [
+            "something-sweet/Raisin Toast",
+            "something-sweet/Original Pancakes"
+          ]
+        }
       ]
     },
     {
@@ -40,18 +76,54 @@
       "name": "Brunch Table",
       "line": "One brunch plate and one drink each.",
       "courses": [
-        { "label": "Brunch", "choices": ["brunch/Eggs on Toast", "brunch/Smashed Avocado", "brunch/Chilli Eggs", "brunch/Brunch Bagel"] },
-        { "label": "Drink", "choices": ["coffee/Cappuccino", "coffee/Flat White", "coffee/Iced Latte"] }
+        {
+          "label": "Brunch",
+          "choices": [
+            "breakfast/Smashed Avocado",
+            "breakfast/Chilli Scrambled Eggs",
+            "breakfast/Eggs Benedict",
+            "breakfast/Mediterranean Omelette"
+          ]
+        },
+        {
+          "label": "Drink",
+          "choices": [
+            "coffee/Cappuccino",
+            "coffee/Flat White",
+            "iced-drinks/Iced Latte"
+          ]
+        }
       ]
     },
     {
       "id": "long-lunch",
       "name": "Long Lunch",
-      "line": "Focaccia or a deli plate, a drink and something sweet each.",
+      "line": "Deli focaccia each, salad and chips for the table, and a drink each.",
       "courses": [
-        { "label": "From the deli", "choices": ["deli/Mortadella Focaccia", "deli/Caprese Focaccia", "deli/Steak Sandwich", "brunch/Caesar Salad"] },
-        { "label": "Drink", "choices": ["coffee/Flat White", "coffee/Iced Latte", "bar/Aperol Spritz"] },
-        { "label": "Sweet", "choices": ["treats/Cannoli", "treats/Basque Cheesecake"] }
+        {
+          "label": "Deli focaccia",
+          "choices": [
+            "deli/Mortadella",
+            "deli/Prosciutto",
+            "deli/The Trio"
+          ]
+        },
+        {
+          "label": "For the table",
+          "choices": [
+            "salads/Fattoush Salad",
+            "small-bites/Chips"
+          ]
+        },
+        {
+          "label": "Drink",
+          "choices": [
+            "cocktails/Aperol/Limoncello Spritz",
+            "mocktails/Śole Bloom",
+            "mocktails/Berry Breeze",
+            "mocktails/Lemon, Lime & Bitters"
+          ]
+        }
       ]
     }
   ],
@@ -62,8 +134,14 @@
       "line": "Mortadella and caprese focaccia, cut to share.",
       "serves": 10,
       "serve": [
-        { "item": "deli/Mortadella Focaccia", "share": 0.5 },
-        { "item": "deli/Caprese Focaccia", "share": 0.5 }
+        {
+          "item": "deli/Mortadella Focaccia",
+          "share": 0.5
+        },
+        {
+          "item": "deli/Caprese Focaccia",
+          "share": 0.5
+        }
       ]
     },
     {
@@ -72,8 +150,14 @@
       "line": "Mezze boards and bruschetta for the table.",
       "serves": 10,
       "serve": [
-        { "item": "deli/Mezze Board", "share": 0.25 },
-        { "item": "deli/Bruschetta", "share": 0.25 }
+        {
+          "item": "deli/Mezze Board",
+          "share": 0.25
+        },
+        {
+          "item": "deli/Bruschetta",
+          "share": 0.25
+        }
       ]
     },
     {
@@ -82,8 +166,14 @@
       "line": "Cannoli and almond biscotti.",
       "serves": 10,
       "serve": [
-        { "item": "treats/Cannoli", "share": 0.5 },
-        { "item": "treats/Biscotti", "share": 1 }
+        {
+          "item": "treats/Cannoli",
+          "share": 0.5
+        },
+        {
+          "item": "treats/Biscotti",
+          "share": 1
+        }
       ]
     },
     {
@@ -92,9 +182,18 @@
       "line": "A bit of everything: focaccia, bruschetta and cannoli.",
       "serves": 10,
       "serve": [
-        { "item": "deli/Mortadella Focaccia", "share": 0.34 },
-        { "item": "deli/Bruschetta", "share": 0.33 },
-        { "item": "treats/Cannoli", "share": 0.33 }
+        {
+          "item": "deli/Mortadella Focaccia",
+          "share": 0.34
+        },
+        {
+          "item": "deli/Bruschetta",
+          "share": 0.33
+        },
+        {
+          "item": "treats/Cannoli",
+          "share": 0.33
+        }
       ]
     }
   ]

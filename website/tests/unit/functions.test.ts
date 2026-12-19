@@ -1,16 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { type EnquiryInput, enquirySummary, formatPP, menuRef, packages, platters, plattersFor, toHalfDollar, validateEnquiry } from "@/lib/functions";
+import { type EnquiryInput, enquirySummary, formatPP, menuRef, packages, platters, plattersFor, printedDish, toHalfDollar, validateEnquiry } from "@/lib/functions";
 
 describe("functions & catering pricing (demo)", () => {
-  it("prices every package from its dishes, to the nearest 50c", () => {
-    const byId = Object.fromEntries(packages.map((p) => [p.id, p.perPerson]));
-    // Biscotti 3.50 + Cappuccino 5.50 = 9.00
-    expect(byId["morning-coffee"]).toBe(9);
-    // Brunch Bagel 18.00 + Cappuccino 5.50 = 23.50
-    expect(byId["brunch-table"]).toBe(23.5);
-    // Caprese Focaccia 15.00 + Flat White 5.50 + Cannoli 6.00 = 26.50
-    expect(byId["long-lunch"]).toBe(26.5);
+  it("builds every package from dishes on the printed menu, with no price", () => {
     expect(packages.map((p) => p.name)).toEqual(["Morning Coffee", "Brunch Table", "Long Lunch"]);
+    const brunch = packages.find((p) => p.id === "brunch-table");
+    expect(brunch?.courses[0].choices).toEqual(["Smashed Avocado", "Chilli Scrambled Eggs", "Eggs Benedict", "Mediterranean Omelette"]);
+    expect(packages.every((p) => !("perPerson" in p))).toBe(true);
+    expect(printedDish("cocktails/Aperol/Limoncello Spritz")).toBe("Aperol/Limoncello Spritz");
+    expect(() => printedDish("breakfast/Chilli Eggs")).toThrow(/not on the printed menu/);
   });
 
   it("prices every platter per person from its serve, focaccia first", () => {
@@ -28,7 +26,7 @@ describe("functions & catering pricing (demo)", () => {
 
   it("only uses its own dishes, and says so in the price label", () => {
     expect(() => menuRef("coffee/Unicorn Latte")).toThrow(/not one of its dishes/);
-    expect(menuRef("coffee/Cappuccino").price).toBe(5.5);
+    expect(menuRef("treats/Cannoli").price).toBe(6);
     expect(toHalfDollar(15.88)).toBe(16);
     expect(toHalfDollar(14.74)).toBe(14.5);
     expect(formatPP(16)).toBe("from $16 pp");

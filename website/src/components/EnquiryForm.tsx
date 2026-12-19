@@ -12,6 +12,7 @@ import {
   enquirySummary,
   formatPP,
   occasions,
+  PACKAGE_PRICE,
   packages,
   platters,
   plattersFor,
@@ -351,13 +352,13 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
         {kind === "function" ? (
           <div className="fx-package" data-testid="package-detail">
             <p className="fx-package-name">
-              {pkg.name} <span className="fx-price">{formatPP(pkg.perPerson)}</span>
+              {pkg.name} <span className="fx-price" data-testid="package-price">{PACKAGE_PRICE}</span>
             </p>
             <p className="fx-package-line">{pkg.line}</p>
             <ul className="fx-courses">
               {pkg.courses.map((course) => (
                 <li key={course.label}>
-                  <b>{course.label}:</b> {course.choices.map((c) => c.name).join(", ")}
+                  <b>{course.label}:</b> {course.choices.join(", ")}
                 </li>
               ))}
             </ul>
@@ -395,7 +396,8 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
             {error("platters")}
           </div>
         )}
-        <p className="pg-quiet">Your quote may differ.</p>
+        {/* only the platters show a price; a package is quoted */}
+        {kind === "catering" && <p className="pg-quiet">Your quote may differ.</p>}
         {kind === "function" && (
           <p className="bk-quiet-line" data-testid="suggest-catering">
             Hosting at home instead?{" "}
