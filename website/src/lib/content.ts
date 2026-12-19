@@ -208,6 +208,8 @@ export type MenuItem = {
   /** the whole photo (item drawer) and its arch crop (the niche tile), when the item has one */
   photo?: ImageAsset;
   tile?: ImageAsset;
+  /** the order's thumbnail: only the café's own photo of this dish (the niche tiles are scenes, not the dish) */
+  thumb?: ImageAsset;
   demo: boolean;
 };
 
@@ -274,6 +276,7 @@ export const menu: MenuGroup[] = menuTabs.map((tab) => {
           // the café's own photo; else menu.json's (an image id that has not been built yet simply falls back to the typographic tile)
           photo: cmsImage(`dish--${id}`) ?? optionalImage(item.image),
           tile: cmsImage(`dish--${id}--tile`) ?? optionalImage(item.image ? `${item.image}-tile` : null),
+          thumb: cmsImage(`dish--${id}--tile`),
           demo: item.demo === true && !menuIsFinal,
         };
       }),

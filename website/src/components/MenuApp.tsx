@@ -9,7 +9,7 @@ import { BackPage, CoverPage, JourneyPage, PrintedPage } from "@/components/Menu
 import { CartButton } from "@/components/CartButton";
 
 /** two pages side by side from here up; one page at a time below (menu.css uses the same width) */
-const WIDE = "(min-width: 1024px)";
+const WIDE = "(min-width: 1280px)";
 /** a page's turn, with the stagger of several pages turning together */
 const TURN = 700;
 const STAGGER = 45;
@@ -123,15 +123,32 @@ export function MenuApp({ mark }: { mark: ReactNode }) {
     };
     const inputs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
     inputs.forEach((type) => window.addEventListener(type, stop, { passive: true, once: true }));
+    // a #page link: this decides where the page lands, not the browser's own anchor jump or its
+    // restored scroll, which may come after the first settle; so settle again after each of them
+    const restoring = window.history.scrollRestoration;
+    if (window.location.hash) window.history.scrollRestoration = "manual";
+    let quiet = 0;
+    const onScroll = () => {
+      window.cancelAnimationFrame(quiet);
+      quiet = window.requestAnimationFrame(settle);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const done = window.setTimeout(() => window.removeEventListener("scroll", onScroll), 1200);
     settle();
     const frame = window.requestAnimationFrame(settle);
-    const later = window.setTimeout(settle, 350);
+    const later = [350, 900].map((ms) => window.setTimeout(settle, ms));
     window.addEventListener("load", settle);
+    window.addEventListener("pageshow", settle);
     return () => {
       inputs.forEach((type) => window.removeEventListener(type, stop));
       window.cancelAnimationFrame(frame);
-      window.clearTimeout(later);
+      window.cancelAnimationFrame(quiet);
+      later.forEach((timer) => window.clearTimeout(timer));
+      window.clearTimeout(done);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("load", settle);
+      window.removeEventListener("pageshow", settle);
+      window.history.scrollRestoration = restoring;
     };
   }, []);
 

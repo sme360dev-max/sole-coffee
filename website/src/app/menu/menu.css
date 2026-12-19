@@ -1,5 +1,5 @@
 /* ───────────────────────── /menu: the printed menu, as a book on a table ─────────────────────────
-   Two pages side by side from 1024px, one page at a time below. Only transform, opacity and
+   Two pages side by side from 1280px, one page at a time below. Only transform, opacity and
    filter move. The paper is warm ivory and everything on it is printed in one copper ink. */
 
 .mpage {
@@ -198,6 +198,12 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   width: min(1400px, 97vw);
   margin-inline: auto;
 }
+/* anything a #link or the search scrolls to stops below the header, the toolbar's height and 12px of air */
+.mb-stage,
+.mb-face,
+.mpage :is([id], [data-section], [data-item]) {
+  scroll-margin-top: calc(var(--nav-h, 56px) + 44px + 12px);
+}
 .mb-book {
   position: relative;
   display: grid;
@@ -328,13 +334,14 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   transform: translateZ(6px);
 }
 
-@media (min-width: 1024px) {
-  /* the pages keep the book's size whatever is printed on them (MenuPages scales a full page down) */
+@media (min-width: 1280px) {
+  /* two A4 pages at least; a page that holds more makes the whole book taller (never smaller type).
+     Every page sits in the same grid cell, so the book is as tall as its fullest page and keeps
+     that height as the pages turn. */
   .mb-book,
   .mb-sheet,
   .mb-face {
-    grid-template-rows: minmax(0, 1fr);
-    min-height: 0;
+    grid-template-rows: auto;
   }
   .mb-stage {
     perspective: 2600px;
@@ -394,8 +401,9 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   font-family: var(--print);
   color: var(--copper);
 }
-/* the content of a page, scaled as one piece when it would not fit (MenuPages useFit) */
+/* the content of a page: it fills the page, so the bottom panels and the footnotes sit at its foot */
 .pm-fit {
+  flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -406,7 +414,7 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   flex-direction: column;
   gap: 12px;
 }
-/* nothing on a page is squeezed: a page that is too full is scaled as a whole instead */
+/* nothing on a page is squeezed: a page that is too full makes the book taller instead */
 .pm-fit > *,
 .pm-body > *,
 .pm-bottom > * {
@@ -535,56 +543,59 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
   text-underline-offset: 2px;
 }
 
-/* the "+": a quiet ring in the ink, a 32px target around it. Never moved by a transform:
-   inside the 3D book a transformed button stops taking the clicks aimed at it. */
+/* the "+": an 18px ring in the ink, 6px after the price, never over it. Its target is a 32px-wide
+   transparent ::after, as tall as the row allows (24px rows here, 32px on one page at a time), so
+   two targets never overlap and a click on a ring always adds that row's dish. Never moved by a
+   transform: inside the 3D book a transformed button stops taking the clicks aimed at it. */
 .pm-sheet .pm-add {
   position: relative;
   flex: none;
   display: grid;
   place-items: center;
-  width: calc(32px / var(--fit, 1));
-  height: calc(32px / var(--fit, 1));
-  /* the target reaches over its neighbours; in the line it takes only the ring's width */
-  margin: -8px -6px -8px -4px;
+  width: 18px;
+  height: 18px;
+  margin: 0 0 0 6px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: none;
+  box-shadow: inset 0 0 0 1px currentColor;
   color: var(--copper);
   opacity: 0.62;
   cursor: pointer;
-  transition: opacity 0.15s;
+  transition:
+    opacity 0.15s,
+    background-color 0.15s;
   touch-action: manipulation;
 }
-.pm-sheet .pm-add::before {
+.pm-sheet .pm-add::after {
   content: "";
   position: absolute;
-  inset: calc(6px / var(--fit, 1));
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px currentColor;
-  transition: background-color 0.15s;
+  inset: -3px -9px -3px -5px;
 }
 .pm-sheet .pm-add svg {
   position: relative;
   width: 11px;
   height: 11px;
 }
+/* a row with a "+" is at least as tall as its target */
+.pm-row:has(> .pm-add) {
+  min-height: 24px;
+}
 .pm-sheet :is(.pm-item, .pm-deli):hover .pm-add,
 .pm-sheet .pm-add:is(:hover, :focus-visible, [data-added]) {
   opacity: 1;
 }
-.pm-sheet .pm-add:hover::before {
+.pm-sheet .pm-add:hover {
   background-color: rgb(139 94 68 / 0.12);
 }
-.pm-sheet .pm-add[data-added]::before {
-  background-color: var(--copper);
-}
 .pm-sheet .pm-add[data-added] {
+  background-color: var(--copper);
   color: var(--paper);
 }
 .mpage .pm-sheet .pm-add:focus-visible {
   outline: 2px solid var(--copper);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 .pm-sheet .add-soldout {
   width: auto;
@@ -662,9 +673,6 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
 .pm-boxed-grid :is(.pm-name, .pm-price) {
   font-size: 15px;
   line-height: 1.15;
-}
-.pm-boxed-grid .pm-add {
-  margin-block: -9px;
 }
 
 /* Something Sweet: the small BUILD YOUR OWN, and LITTLE ŚOLES across the page */
@@ -925,7 +933,7 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
 
 /* ───────── one page at a time ───────── */
 
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .mpage {
     padding-top: 14px;
   }
@@ -1056,13 +1064,13 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
     font-size: 11px;
   }
   .pm-sheet .pm-add {
-    width: 36px;
-    height: 36px;
-    margin-block: -9px;
     opacity: 0.85;
   }
-  .pm-sheet .pm-add::before {
-    inset: 6px;
+  .pm-sheet .pm-add::after {
+    inset: -7px -9px -7px -5px;
+  }
+  .pm-row:has(> .pm-add) {
+    min-height: 32px;
   }
   .pm-sheet .pm-col + .pm-col {
     margin-top: 0;
@@ -1170,7 +1178,7 @@ body:has(.mb) .nav[data-solid]:not([data-glass]) {
     animation: none !important;
   }
 }
-@media (prefers-reduced-motion: reduce) and (max-width: 1023px) {
+@media (prefers-reduced-motion: reduce) and (max-width: 1279px) {
   .mb-book[data-spread="0"] {
     transform: none;
   }

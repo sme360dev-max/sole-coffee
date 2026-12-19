@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useLayoutEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import { business } from "@/lib/content";
 import { type BookItem, type BookPage, type BookSection, footnotes, journey, legend, printPrice, wineKey, winePrice } from "@/lib/menu-book";
 import { AddButton } from "@/components/AddButton";
@@ -73,8 +73,8 @@ function Line({ item, onOpen, number, found }: LineProps) {
       <div className="pm-row">
         {number !== undefined && <span className="pm-no">{two(number)}</span>}
         <Name item={item} onOpen={onOpen} />
-        <Add item={item} />
         <Price item={item} />
+        <Add item={item} />
       </div>
       {item.desc && <p className="pm-desc">{item.desc}</p>}
       {item.addons && <p className="pm-addons">{item.addons}</p>}
@@ -88,8 +88,8 @@ function DeliLine({ item, onOpen, number = 1, found }: LineProps) {
     <li className="pm-deli" data-item={item.key} data-found={found === item.key || undefined}>
       <div className="pm-deli-top">
         <span className="pm-no">{two(number)}</span>
-        <Add item={item} />
         <Price item={item} />
+        <Add item={item} />
       </div>
       <Name item={item} onOpen={onOpen} />
       {item.desc && <p className="pm-desc">{item.desc}</p>}
@@ -205,54 +205,6 @@ const LAYOUT: Record<string, Layout> = {
   bar: { top: ["wine"], left: ["cocktails"], right: ["mocktails", "spirits", "beers-and-seltzers"] },
 };
 
-/**
- * Scales a printed page's content down as one piece (CSS zoom, never a transform: a transform inside
- * the 3D book throws off where clicks land) until it fits the page, like a page set smaller in print.
- * Only on the open book; one page at a time on a phone, the page is as long as it needs to be.
- */
-function useFit() {
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const fitRef = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const sheet = sheetRef.current;
-    const fit = fitRef.current;
-    if (!sheet || !fit) return;
-    const wide = window.matchMedia("(min-width: 1024px)");
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      fit.style.zoom = "";
-      fit.style.minHeight = "";
-      sheet.style.removeProperty("--fit");
-      if (!wide.matches) return;
-      const style = getComputedStyle(sheet);
-      const room = sheet.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-      const need = fit.scrollHeight;
-      if (room <= 0 || need <= 0) return;
-      const zoom = Math.min(1, Math.floor((room / need) * 1000) / 1000);
-      if (zoom < 1) fit.style.zoom = String(zoom);
-      fit.style.minHeight = `${room / zoom}px`;
-      sheet.dataset.zoom = String(zoom);
-      // the "+" keeps its full 32px target on a page set smaller
-      sheet.style.setProperty("--fit", String(zoom));
-    };
-    const later = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
-    };
-    measure();
-    const observer = new ResizeObserver(later);
-    observer.observe(sheet);
-    wide.addEventListener("change", later);
-    document.fonts?.ready.then(later);
-    return () => {
-      observer.disconnect();
-      wide.removeEventListener("change", later);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-  return { sheetRef, fitRef };
-}
-
 function Foot({ page }: { page: BookPage }) {
   if (!page.footnote && !page.legend) return null;
   return (
@@ -301,7 +253,6 @@ function DeliBody({ page, onOpen, found }: { page: BookPage; onOpen: Open; found
 }
 
 export function PrintedPage({ page, onOpen, found }: { page: BookPage; onOpen: Open; found: string }) {
-  const { sheetRef, fitRef } = useFit();
   const draw = (section: BookSection) => <Section key={section.id ?? "note"} section={section} page={page.page} onOpen={onOpen} found={found} />;
   const layout = LAYOUT[page.page];
   const pick = (ids: string[] = []) => ids.map((id) => page.sections.find((section) => section.id === id)).filter((section): section is BookSection => section !== undefined);
@@ -309,8 +260,8 @@ export function PrintedPage({ page, onOpen, found }: { page: BookPage; onOpen: O
   // anything the layout does not name (a section added in the admin) goes under the columns
   const extra = page.sections.filter((section) => !placed.has(section.id ?? ""));
   return (
-    <div className="pm-sheet" data-page={page.page} ref={sheetRef}>
-      <div className="pm-fit" ref={fitRef}>
+    <div className="pm-sheet" data-page={page.page}>
+      <div className="pm-fit">
         {page.page === "deli" ? (
           <DeliBody page={page} onOpen={onOpen} found={found} />
         ) : (

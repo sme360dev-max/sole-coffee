@@ -128,7 +128,7 @@ export function CartDrawer() {
                 return (
                   <li key={line.id} className="drawer-line" data-testid={`cart-line-${line.id}`}>
                     <div className="drawer-thumb">
-                      {item.tile ? <Picture image={item.tile} sizes="56px" alt="" /> : <span aria-hidden="true">{item.name.charAt(0)}</span>}
+                      {item.thumb ? <Picture image={item.thumb} sizes="56px" alt="" /> : <span aria-hidden="true">{item.name.charAt(0)}</span>}
                     </div>
                     <div className="drawer-line-main">
                       <p className="drawer-line-name">{item.name}</p>
